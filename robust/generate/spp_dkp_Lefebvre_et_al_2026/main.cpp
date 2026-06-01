@@ -96,7 +96,7 @@ std::pair<Model, Robust::Description> create_uncertain_ctr_model(const Model& t_
         unc_name[0] = 'u';
         for (const auto& unc_var : uncertainty_set.vars()) {
             if (unc_var.name() == unc_name) {
-                robust_description.set_uncertain_mat_coeff(c, var, .1 * deterministic_model.get_var_obj(var) * unc_var);
+                robust_description.set_uncertain_mat_coeff(c, var, -.1 * deterministic_model.get_var_obj(var) * unc_var);
                 break;
             }
         }
