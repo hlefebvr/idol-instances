@@ -1,0 +1,23 @@
+NAME /Users/henri/Research/solvers/instances/idol-instances/robust/collection/mkp_Lefebvre_et_al/instance_mkp_N15_K3_H100_A50__1/uncertainty_sets/budgeted-4_00
+ROWS
+ N  OBJ
+ L  budget
+COLUMNS
+    MARKER    'MARKER'                 'INTORG'
+    u_0        OBJ        0
+    u_0        budget     1
+    u_1        OBJ        0
+    u_1        budget     1
+    u_2        OBJ        0
+    u_2        budget     1
+    MARKER    'MARKER'                 'INTEND'
+RHS
+    RHS       budget     4
+BOUNDS
+ LI BND       u_0        0
+ UI BND       u_0        1
+ LI BND       u_1        0
+ UI BND       u_1        1
+ LI BND       u_2        0
+ UI BND       u_2        1
+ENDATA
