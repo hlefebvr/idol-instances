@@ -2,6 +2,7 @@
 // Created by Henri on 22/05/2026.
 //
 #include <iostream>
+#include <optional>
 #include <random>
 
 #include "../to_files.h"
@@ -64,51 +65,72 @@ struct Instance {
 
 };
 
+// Capital budgeting of Subramanyam et al. (2020), Sections 4.2 and 4.3 (maximization, written as a minimization):
+//   max_{x (, x0)} min_{xi in [-1,1]^4} max_{y (, y0)}  r(xi)^T (x + kappa y) [ - lambda (x0 + mu y0) ]
+//   s.t. c(xi)^T (x + y) <= B [ + x0 + y0 ],  [ c(xi)^T x <= B + x0, ]  x + y <= e,
+// with c_i(xi) = (1 + Phi_i^T xi / 2) c0_i (costs) and r_i(xi) = (1 + Psi_i^T xi / 2) r0_i (profits).
+// With t_loans = true, the company may borrow x0 >= 0 before and y0 >= 0 after observing xi, at unit costs
+// lambda = 0.12 and lambda mu = 0.12 * 1.2 (Section 4.3, same instances).
 std::tuple<Model, Robust::Description, Bilevel::Description>
-build_uncertain_technology_matrix_model(Env& t_env, const unsigned int t_n, std::mt19937& t_engine) {
+build_model(Env& t_env, const Instance& t_instance, bool t_loans) {
 
-    const Instance instance(t_n, t_engine);
+    const unsigned int n = t_instance.c0.size();
+    const double lambda = 0.12, mu = 1.2;
 
     Model model(t_env);
     Model uncertainty_set(t_env);
 
-    // Create variables here
-    const auto& x = model.add_vars(Dim<1>(t_n), 0, 1, Binary, 0., "x");
-    const auto& y = model.add_vars(Dim<1>(t_n), 0, 1, Binary, 0., "y");
+    const auto& x = model.add_vars(Dim<1>(n), 0, 1, Binary, 0., "x");
+    const auto& y = model.add_vars(Dim<1>(n), 0, 1, Binary, 0., "y");
     const auto& u = uncertainty_set.add_vars(Dim<1>(4), -1., 1., Continuous, 0., "u");
 
     Bilevel::Description bilevel_description(t_env);
     Robust::Description robust_description(uncertainty_set);
 
-    // Capacity constraints
-    const auto c = model.add_ctr(
-        idol_Sum(i, Range(t_n),  instance.r0[i] * (x[i] + y[i])) <= instance.B,
-      "capacity"
-    );
-    for (auto i : Range(t_n)) {
-        const auto uncertain_coefficient = instance.r0[i] * idol_Sum(j, Range(4), instance.Psi[i][j] * u[j]) * .5;
-        robust_description.set_uncertain_mat_coeff(c, x[i], uncertain_coefficient);
-        robust_description.set_uncertain_mat_coeff(c, y[i], uncertain_coefficient);
+    const auto cost_deviation = [&](unsigned int i) {
+        return t_instance.c0[i] * idol_Sum(j, Range(4), t_instance.Phi[i][j] * u[j]) * .5;
+    };
+    const auto profit_deviation = [&](unsigned int i) {
+        return t_instance.r0[i] * idol_Sum(j, Range(4), t_instance.Psi[i][j] * u[j]) * .5;
+    };
+
+    // Budget constraint(s)
+    AffExpr<Var> total_cost = idol_Sum(i, Range(n), t_instance.c0[i] * (x[i] + y[i]));
+    std::optional<Var> x0, y0;
+    if (t_loans) {
+        x0 = model.add_var(0, Inf, Continuous, 0., "x0");
+        y0 = model.add_var(0, Inf, Continuous, 0., "y0");
+        total_cost -= *x0 + *y0;
+        const auto first = model.add_ctr(idol_Sum(i, Range(n), t_instance.c0[i] * x[i]) - *x0 <= t_instance.B, "first_stage_budget");
+        for (auto i : Range(n)) {
+            robust_description.set_uncertain_mat_coeff(first, x[i], cost_deviation(i));
+        }
+    }
+    const auto c = model.add_ctr(std::move(total_cost) <= t_instance.B, "budget");
+    for (auto i : Range(n)) {
+        robust_description.set_uncertain_mat_coeff(c, x[i], cost_deviation(i));
+        robust_description.set_uncertain_mat_coeff(c, y[i], cost_deviation(i));
     }
 
-    // Interdiction constraints
-    for (auto i : Range(t_n)) {
+    // Each project is invested in at most once
+    for (auto i : Range(n)) {
         model.add_ctr(x[i] + y[i] <= 1, "invest_once_" + std::to_string(i));
     }
 
-    // Objective function (remember it is a maximization problem!)
-    model.set_obj_expr(
-        -1. * idol_Sum(i, Range(t_n),  instance.c0[i] * (x[i] + instance.kappa * y[i]))
-    );
-    for (auto i : Range(t_n)) {
-        const auto uncertain_coefficient = instance.c0[i] * idol_Sum(j, Range(4), instance.Phi[i][j] * u[j]) * .5;
-        robust_description.set_uncertain_obj(x[i], -uncertain_coefficient);
-        robust_description.set_uncertain_obj(y[i], -instance.kappa * uncertain_coefficient);
+    // Objective function (maximization problem, hence the minus signs)
+    AffExpr<Var> objective = -1. * idol_Sum(i, Range(n), t_instance.r0[i] * (x[i] + t_instance.kappa * y[i]));
+    if (t_loans) {
+        objective += lambda * *x0 + lambda * mu * *y0;
+    }
+    model.set_obj_expr(std::move(objective));
+    for (auto i : Range(n)) {
+        robust_description.set_uncertain_obj(x[i], -1. * profit_deviation(i));
+        robust_description.set_uncertain_obj(y[i], -t_instance.kappa * profit_deviation(i));
     }
 
-    // Variables y are second-stage variables
+    // Variables y (and y0) are second-stage variables
     for (const auto& var : model.vars()) {
-        if (!var.name().starts_with('x')) {
+        if (var.name().starts_with('y')) {
             bilevel_description.make_lower_level(var);
         }
     }
@@ -142,7 +164,9 @@ int main(int t_argc, const char** t_argv) {
             const auto& instance_name = "cbp_N" + std::to_string(n) + "_" + std::to_string(index);
             const auto instance_folder = destination_folder + "/" + instance_name;
 
-            to_files(build_uncertain_technology_matrix_model(env, n, engine), instance_folder + "/models/uncertain_obj_and_matrix/");
+            const Instance instance(n, engine);
+            to_files(build_model(env, instance, false), instance_folder + "/models/uncertain_obj_and_matrix/");
+            to_files(build_model(env, instance, true), instance_folder + "/models/uncertain_obj_and_matrix_loans/");
 
             // Create uncertainty sets
             generate_box_uncertainty_set_files(

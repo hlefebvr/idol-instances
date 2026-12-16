@@ -1,9 +1,9 @@
 title = "Capital budgeting (Subramanyam et al., 2020)"
 application = "cbp"
 application_name = "Capital budgeting"
-summary = "Projects are invested in now (x) or later (y), after the uncertain costs and profits, driven by four risk factors, are revealed. Variant without loans."
+summary = "Projects are invested in now (x) or later (y), after the uncertain costs and profits, driven by four risk factors, are revealed; with or without the option to take loans."
 provenance = "reproduced"
-provenance_note = "Generated with a fixed seed (0) following the generation process of Subramanyam et al. (2020), variant without loans. Instance names are cbp_N<n>_<k>."
+provenance_note = "Generated with a fixed seed (0) following the generation process of Subramanyam et al. (2020), 20 instances per N in {5, 10, ..., 30} (the paper uses 100). As in the paper, the variant with loans (Section 4.3) uses the same instances. Instance names are cbp_N<n>_<k>."
 
 [[references]]
 role = "source"
@@ -13,6 +13,18 @@ venue = "Mathematical Programming Computation 12:193-224"
 year = 2020
 doi = "10.1007/s12532-019-00174-2"
 
+[[references]]
+role = "problem"
+authors = "G. A. Hanasusanto, D. Kuhn, W. Wiesemann"
+title = "K-adaptability in two-stage robust binary programming"
+venue = "Operations Research"
+year = 2015
+doi = "10.1287/opre.2015.1392"
+
 [models.uncertain_obj_and_matrix]
-description = "Uncertain profits (objective) and uncertain costs in the budget constraint, for both first- and second-stage investments."
+description = "Without loans (Section 4.2): uncertain profits (objective) and uncertain costs in the budget constraint, for both first- and second-stage investments."
+complete_recourse = false
+
+[models.uncertain_obj_and_matrix_loans]
+description = "With loans (Section 4.3): loans x0 (first stage, unit cost 0.12) and y0 (second stage, unit cost 0.12 * 1.2) increase the budget; the first-stage investments must also fit the budget plus x0."
 complete_recourse = false

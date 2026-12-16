@@ -1,36 +1,33 @@
 This set of instances is taken from the paper by [Subramanyam et al. (2020)](https://doi.org/10.1007/s12532-019-00174-2) on
-K-adaptability for two-stage robust mixed-integer problems.
-
-It corresponds to the capital budgeting problem (without loan).
-
+K-adaptability for two-stage robust mixed-integer problems (Sections 4.2 and 4.3). The capital budgeting problem was
+introduced by [Hanasusanto et al. (2015)](https://doi.org/10.1287/opre.2015.1392).
 
 ## Models
 
-### Uncertain Technology Matrix
-
-The problem can be modeled as
-
-$$
-    \min_{x\in\{0,1\}^n} \ 
-    \max_{u\in [-1,1]^4} \
-    \min_{y\in Y(x,u) } - \sum_{i=1}^n c_i(u)(x + \kappa y).
-$$
-
-Here, $Y(x,u)$ denotes the second-stage feasible space given by
+A company invests in project $i$ either now ($x_i = 1$) or after observing the risk factors $u$ ($y_i = 1$), in which
+case it only earns a fraction $\kappa = 0.8$ of the profit. Costs and profits follow the factor models
 
 ```math
-\begin{align}
-    & \sum_{i=1}^n r_i(u)(x + y) \le B, \\
-    & x_i + y_i \le 1, \quad\text{for all }i=1,...,n, \\
-    & y_i \in \{0,1\}, \quad\text{for all }i=1,...,n.
-\end{align}
+c_i(u) = \left(1 + \tfrac{1}{2}\Phi_i^\top u\right)c^0_i, \qquad r_i(u) = \left(1 + \tfrac{1}{2}\Psi_i^\top u\right)r^0_i,
+\qquad u \in [-1,1]^4,
 ```
 
-with 
+with $c^0$ uniform in $[0,10]^n$, $r^0 = c^0/5$, $B = e^\top c^0/2$, and rows of $\Phi$ and $\Psi$ uniform on the unit simplex.
+
+### Without loans (`uncertain_obj_and_matrix`)
 
 ```math
-\begin{align}
-    & c_i(u) = (1 + \Phi_i^\top u)c^0_i, \quad\text{for all }i=1,...,n, \\
-    & r_i(u) = (1 + \Psi_i^\top u)r^0_i, \quad\text{for all }i=1,...,n.
-\end{align}
+\max_{x\in\{0,1\}^n} \ \min_{u\in [-1,1]^4} \ \max_{y\in\{0,1\}^n} \left\{ r(u)^\top (x + \kappa y) \ :\ c(u)^\top (x + y) \le B, \ x + y \le e \right\}.
 ```
+
+### With loans (`uncertain_obj_and_matrix_loans`)
+
+The company may borrow $x_0 \ge 0$ before and $y_0 \ge 0$ after observing $u$, at unit costs $\lambda = 0.12$ and
+$\lambda\mu$ with $\mu = 1.2$:
+
+```math
+\max_{x_0 \ge 0, x\in\{0,1\}^n} \ \min_{u\in [-1,1]^4} \ \max_{y_0\ge 0, y\in\{0,1\}^n} \left\{ r(u)^\top (x + \kappa y) - \lambda(x_0 + \mu y_0) \ :\
+c(u)^\top x \le B + x_0, \ c(u)^\top (x + y) \le B + x_0 + y_0, \ x + y \le e \right\}.
+```
+
+Both problems are written as minimization problems in the files (the objective is negated).

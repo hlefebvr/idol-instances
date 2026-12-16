@@ -36,6 +36,7 @@ COLLECTIONS=(
   "cflp_Subramanyam_2022|cflp_Subramanyam_2022/cflp_Subramanyam_2022|$HERE/cflp_Subramanyam_2022/src"
   "rap_Lefebvre_et_al_2025|rap_Lefebvre_et_al_2025/rap_Lefebvre_et_al_2025|$HERE/rap_Lefebvre_et_al_2025/src"
   "rcpsp_Bold_Goerigk_2021|rcpsp_Bold_Goerigk_2021/rcpsp_Bold_Goerigk_2021|$HERE/rcpsp_Bold_Goerigk_2021/src"
+  "wntj_Clautiaux_et_al_2023|wntj_Clautiaux_et_al_2023/wntj_Clautiaux_et_al_2023|$HERE/wntj_Clautiaux_et_al_2023/src"
 )
 
 for entry in "${COLLECTIONS[@]}"; do

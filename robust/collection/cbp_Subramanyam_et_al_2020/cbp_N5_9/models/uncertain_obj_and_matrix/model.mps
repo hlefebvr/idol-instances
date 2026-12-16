@@ -1,7 +1,7 @@
 NAME model
 ROWS
  N  OBJ
- L  capacity
+ L  budget
  L  invest_once_0
  L  invest_once_1
  L  invest_once_2
@@ -9,39 +9,39 @@ ROWS
  L  invest_once_4
 COLUMNS
     MARKER    'MARKER'                 'INTORG'
-    x_0        OBJ        -0.559658304448618
+    x_0        OBJ        -0.111931660889724
     x_0        invest_once_0 1
-    x_0        capacity   0.111931660889724
-    x_1        OBJ        -0.86532489938359
+    x_0        budget     0.559658304448618
+    x_1        OBJ        -0.173064979876718
     x_1        invest_once_1 1
-    x_1        capacity   0.173064979876718
-    x_2        OBJ        -2.37173290511766
+    x_1        budget     0.86532489938359
+    x_2        OBJ        -0.474346581023533
     x_2        invest_once_2 1
-    x_2        capacity   0.474346581023533
-    x_3        OBJ        -8.39512971140087
+    x_2        budget     2.37173290511766
+    x_3        OBJ        -1.67902594228017
     x_3        invest_once_3 1
-    x_3        capacity   1.67902594228017
-    x_4        OBJ        -5.22370532628399
+    x_3        budget     8.39512971140087
+    x_4        OBJ        -1.0447410652568
     x_4        invest_once_4 1
-    x_4        capacity   1.0447410652568
-    y_0        OBJ        -0.447726643558894
+    x_4        budget     5.22370532628399
+    y_0        OBJ        -0.0895453287117788
     y_0        invest_once_0 1
-    y_0        capacity   0.111931660889724
-    y_1        OBJ        -0.692259919506872
+    y_0        budget     0.559658304448618
+    y_1        OBJ        -0.138451983901374
     y_1        invest_once_1 1
-    y_1        capacity   0.173064979876718
-    y_2        OBJ        -1.89738632409413
+    y_1        budget     0.86532489938359
+    y_2        OBJ        -0.379477264818826
     y_2        invest_once_2 1
-    y_2        capacity   0.474346581023533
-    y_3        OBJ        -6.71610376912069
+    y_2        budget     2.37173290511766
+    y_3        OBJ        -1.34322075382414
     y_3        invest_once_3 1
-    y_3        capacity   1.67902594228017
-    y_4        OBJ        -4.17896426102719
+    y_3        budget     8.39512971140087
+    y_4        OBJ        -0.835792852205438
     y_4        invest_once_4 1
-    y_4        capacity   1.0447410652568
+    y_4        budget     5.22370532628399
     MARKER    'MARKER'                 'INTEND'
 RHS
-    RHS       capacity   8.70777557331736
+    RHS       budget     8.70777557331736
     RHS       invest_once_0 1
     RHS       invest_once_1 1
     RHS       invest_once_2 1

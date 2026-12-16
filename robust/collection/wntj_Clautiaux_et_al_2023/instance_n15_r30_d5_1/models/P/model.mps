@@ -1,0 +1,579 @@
+NAME model
+ROWS
+ N  OBJ
+ L  linking_0
+ L  linking_1
+ L  linking_2
+ L  linking_3
+ L  linking_4
+ L  linking_5
+ L  linking_6
+ L  linking_7
+ L  linking_8
+ L  linking_9
+ L  linking_10
+ L  linking_11
+ L  linking_12
+ L  linking_13
+ L  linking_14
+ L  fix_if_scheduled_0
+ L  deadline_0
+ G  release_date_0
+ L  fix_if_scheduled_1
+ L  deadline_1
+ G  non_overlap_1
+ G  release_date_1
+ L  fix_if_scheduled_2
+ L  deadline_2
+ G  non_overlap_2
+ G  release_date_2
+ L  fix_if_scheduled_3
+ L  deadline_3
+ G  non_overlap_3
+ G  release_date_3
+ L  fix_if_scheduled_4
+ L  deadline_4
+ G  non_overlap_4
+ G  release_date_4
+ L  fix_if_scheduled_5
+ L  deadline_5
+ G  non_overlap_5
+ G  release_date_5
+ L  fix_if_scheduled_6
+ L  deadline_6
+ G  non_overlap_6
+ G  release_date_6
+ L  fix_if_scheduled_7
+ L  deadline_7
+ G  non_overlap_7
+ G  release_date_7
+ L  fix_if_scheduled_8
+ L  deadline_8
+ G  non_overlap_8
+ G  release_date_8
+ L  fix_if_scheduled_9
+ L  deadline_9
+ G  non_overlap_9
+ G  release_date_9
+ L  fix_if_scheduled_10
+ L  deadline_10
+ G  non_overlap_10
+ G  release_date_10
+ L  fix_if_scheduled_11
+ L  deadline_11
+ G  non_overlap_11
+ G  release_date_11
+ L  fix_if_scheduled_12
+ L  deadline_12
+ G  non_overlap_12
+ G  release_date_12
+ L  fix_if_scheduled_13
+ L  deadline_13
+ G  non_overlap_13
+ G  release_date_13
+ L  fix_if_scheduled_14
+ L  deadline_14
+ G  non_overlap_14
+ G  release_date_14
+ L  fix_if_scheduled_15
+ L  deadline_15
+ G  non_overlap_15
+ G  release_date_15
+ L  fix_if_scheduled_16
+ L  deadline_16
+ G  non_overlap_16
+ G  release_date_16
+ L  fix_if_scheduled_17
+ L  deadline_17
+ G  non_overlap_17
+ G  release_date_17
+COLUMNS
+    __constant OBJ        1
+    t_0        OBJ        0
+    t_0        non_overlap_1 -1
+    t_0        release_date_0 1
+    t_0        deadline_0 1
+    t_1        OBJ        0
+    t_1        release_date_1 1
+    t_1        non_overlap_1 1
+    t_1        non_overlap_2 -1
+    t_1        deadline_1 1
+    t_2        OBJ        0
+    t_2        release_date_2 1
+    t_2        non_overlap_2 1
+    t_2        non_overlap_3 -1
+    t_2        deadline_2 1
+    t_3        OBJ        0
+    t_3        release_date_3 1
+    t_3        non_overlap_3 1
+    t_3        non_overlap_4 -1
+    t_3        deadline_3 1
+    t_4        OBJ        0
+    t_4        release_date_4 1
+    t_4        non_overlap_4 1
+    t_4        non_overlap_5 -1
+    t_4        deadline_4 1
+    t_5        OBJ        0
+    t_5        release_date_5 1
+    t_5        non_overlap_5 1
+    t_5        non_overlap_6 -1
+    t_5        deadline_5 1
+    t_6        OBJ        0
+    t_6        release_date_6 1
+    t_6        non_overlap_6 1
+    t_6        non_overlap_7 -1
+    t_6        deadline_6 1
+    t_7        OBJ        0
+    t_7        release_date_7 1
+    t_7        non_overlap_7 1
+    t_7        non_overlap_8 -1
+    t_7        deadline_7 1
+    t_8        OBJ        0
+    t_8        release_date_8 1
+    t_8        non_overlap_8 1
+    t_8        non_overlap_9 -1
+    t_8        deadline_8 1
+    t_9        OBJ        0
+    t_9        release_date_9 1
+    t_9        non_overlap_9 1
+    t_9        non_overlap_10 -1
+    t_9        deadline_9 1
+    t_10       OBJ        0
+    t_10       release_date_10 1
+    t_10       non_overlap_10 1
+    t_10       non_overlap_11 -1
+    t_10       deadline_10 1
+    t_11       OBJ        0
+    t_11       release_date_11 1
+    t_11       non_overlap_11 1
+    t_11       non_overlap_12 -1
+    t_11       deadline_11 1
+    t_12       OBJ        0
+    t_12       release_date_12 1
+    t_12       non_overlap_12 1
+    t_12       non_overlap_13 -1
+    t_12       deadline_12 1
+    t_13       OBJ        0
+    t_13       release_date_13 1
+    t_13       non_overlap_13 1
+    t_13       non_overlap_14 -1
+    t_13       deadline_13 1
+    t_14       OBJ        0
+    t_14       release_date_14 1
+    t_14       non_overlap_14 1
+    t_14       non_overlap_15 -1
+    t_14       deadline_14 1
+    t_15       OBJ        0
+    t_15       release_date_15 1
+    t_15       non_overlap_15 1
+    t_15       non_overlap_16 -1
+    t_15       deadline_15 1
+    t_16       OBJ        0
+    t_16       release_date_16 1
+    t_16       non_overlap_16 1
+    t_16       non_overlap_17 -1
+    t_16       deadline_16 1
+    t_17       OBJ        0
+    t_17       release_date_17 1
+    t_17       non_overlap_17 1
+    t_17       deadline_17 1
+    MARKER    'MARKER'                 'INTORG'
+    U_0        OBJ        -26
+    U_0        linking_0  1
+    U_1        OBJ        87
+    U_1        linking_1  1
+    U_2        OBJ        61
+    U_2        linking_2  1
+    U_3        OBJ        -50
+    U_3        linking_3  1
+    U_4        OBJ        -16
+    U_4        linking_4  1
+    U_5        OBJ        40
+    U_5        linking_5  1
+    U_6        OBJ        37
+    U_6        linking_6  1
+    U_7        OBJ        -21
+    U_7        linking_7  1
+    U_8        OBJ        17
+    U_8        linking_8  1
+    U_9        OBJ        5
+    U_9        linking_9  1
+    U_10       OBJ        -21
+    U_10       linking_10 1
+    U_11       OBJ        76
+    U_11       linking_11 1
+    U_12       OBJ        -35
+    U_12       linking_12 1
+    U_13       OBJ        19
+    U_13       linking_13 1
+    U_14       OBJ        -9
+    U_14       linking_14 1
+    y_0        OBJ        -53
+    y_0        fix_if_scheduled_0 -1
+    y_0        release_date_0 -86
+    y_0        linking_12 1
+    y_1        OBJ        -70
+    y_1        release_date_1 -72
+    y_1        non_overlap_1 -19
+    y_1        fix_if_scheduled_1 -1
+    y_1        linking_3  1
+    y_2        OBJ        -53
+    y_2        release_date_2 -86
+    y_2        non_overlap_2 -86
+    y_2        fix_if_scheduled_2 -1
+    y_2        linking_12 1
+    y_3        OBJ        -43
+    y_3        release_date_3 -51
+    y_3        fix_if_scheduled_3 -1
+    y_3        non_overlap_3 -51
+    y_3        linking_13 1
+    y_4        OBJ        -42
+    y_4        release_date_4 -39
+    y_4        fix_if_scheduled_4 -1
+    y_4        non_overlap_4 -39
+    y_4        linking_7  1
+    y_5        OBJ        -22
+    y_5        release_date_5 -68
+    y_5        non_overlap_5 -68
+    y_5        fix_if_scheduled_5 -1
+    y_5        linking_5  1
+    y_6        OBJ        -62
+    y_6        release_date_6 -96
+    y_6        non_overlap_6 -96
+    y_6        fix_if_scheduled_6 -1
+    y_6        linking_9  1
+    y_7        OBJ        -92
+    y_7        non_overlap_7 -76
+    y_7        fix_if_scheduled_7 -1
+    y_7        release_date_7 -84
+    y_7        linking_10 1
+    y_8        OBJ        -8
+    y_8        release_date_8 -68
+    y_8        fix_if_scheduled_8 -1
+    y_8        non_overlap_8 -63
+    y_8        linking_8  1
+    y_9        OBJ        -14
+    y_9        release_date_9 -98
+    y_9        non_overlap_9 -62
+    y_9        fix_if_scheduled_9 -1
+    y_9        linking_11 1
+    y_10       OBJ        -18
+    y_10       release_date_10 -85
+    y_10       fix_if_scheduled_10 -1
+    y_10       non_overlap_10 -85
+    y_10       linking_6  1
+    y_11       OBJ        -80
+    y_11       release_date_11 -82
+    y_11       non_overlap_11 -58
+    y_11       fix_if_scheduled_11 -1
+    y_11       linking_14 1
+    y_12       OBJ        -18
+    y_12       release_date_12 -85
+    y_12       non_overlap_12 -85
+    y_12       fix_if_scheduled_12 -1
+    y_12       linking_6  1
+    y_13       OBJ        -21
+    y_13       release_date_13 -48
+    y_13       non_overlap_13 -48
+    y_13       fix_if_scheduled_13 -1
+    y_13       linking_2  1
+    y_14       OBJ        -31
+    y_14       release_date_14 -94
+    y_14       non_overlap_14 -25
+    y_14       fix_if_scheduled_14 -1
+    y_14       linking_4  1
+    y_15       OBJ        -21
+    y_15       non_overlap_15 -48
+    y_15       fix_if_scheduled_15 -1
+    y_15       release_date_15 -48
+    y_15       linking_2  1
+    y_16       OBJ        -5
+    y_16       non_overlap_16 -66
+    y_16       fix_if_scheduled_16 -1
+    y_16       release_date_16 -66
+    y_16       linking_1  1
+    y_17       OBJ        -93
+    y_17       non_overlap_17 -55
+    y_17       fix_if_scheduled_17 -1
+    y_17       release_date_17 -55
+    y_17       linking_0  1
+    z_0        OBJ        0
+    z_0        release_date_0 -2
+    z_0        fix_if_scheduled_0 1
+    z_1        OBJ        0
+    z_1        release_date_1 -18
+    z_1        non_overlap_1 -18
+    z_1        fix_if_scheduled_1 1
+    z_2        OBJ        0
+    z_2        release_date_2 -2
+    z_2        non_overlap_2 -2
+    z_2        fix_if_scheduled_2 1
+    z_3        OBJ        0
+    z_3        release_date_3 -50
+    z_3        non_overlap_3 -50
+    z_3        fix_if_scheduled_3 1
+    z_4        OBJ        0
+    z_4        release_date_4 -51
+    z_4        non_overlap_4 -51
+    z_4        fix_if_scheduled_4 1
+    z_5        OBJ        0
+    z_5        release_date_5 -40
+    z_5        non_overlap_5 -40
+    z_5        fix_if_scheduled_5 1
+    z_6        OBJ        0
+    z_6        fix_if_scheduled_6 1
+    z_7        OBJ        0
+    z_7        release_date_7 -9
+    z_7        non_overlap_7 -9
+    z_7        fix_if_scheduled_7 1
+    z_8        OBJ        0
+    z_8        release_date_8 -18
+    z_8        non_overlap_8 -18
+    z_8        fix_if_scheduled_8 1
+    z_9        OBJ        0
+    z_9        release_date_9 -14
+    z_9        non_overlap_9 -14
+    z_9        fix_if_scheduled_9 1
+    z_10       OBJ        0
+    z_10       release_date_10 -76
+    z_10       non_overlap_10 -76
+    z_10       fix_if_scheduled_10 1
+    z_11       OBJ        0
+    z_11       release_date_11 -56
+    z_11       non_overlap_11 -56
+    z_11       fix_if_scheduled_11 1
+    z_12       OBJ        0
+    z_12       release_date_12 -76
+    z_12       non_overlap_12 -76
+    z_12       fix_if_scheduled_12 1
+    z_13       OBJ        0
+    z_13       release_date_13 -45
+    z_13       non_overlap_13 -45
+    z_13       fix_if_scheduled_13 1
+    z_14       OBJ        0
+    z_14       release_date_14 -2
+    z_14       non_overlap_14 -2
+    z_14       fix_if_scheduled_14 1
+    z_15       OBJ        0
+    z_15       release_date_15 -45
+    z_15       non_overlap_15 -45
+    z_15       fix_if_scheduled_15 1
+    z_16       OBJ        0
+    z_16       release_date_16 -30
+    z_16       non_overlap_16 -30
+    z_16       fix_if_scheduled_16 1
+    z_17       OBJ        0
+    z_17       release_date_17 -44
+    z_17       non_overlap_17 -44
+    z_17       fix_if_scheduled_17 1
+    MARKER    'MARKER'                 'INTEND'
+RHS
+    RHS       linking_0  1
+    RHS       linking_1  1
+    RHS       linking_2  1
+    RHS       linking_3  1
+    RHS       linking_4  1
+    RHS       linking_5  1
+    RHS       linking_6  1
+    RHS       linking_7  1
+    RHS       linking_8  1
+    RHS       linking_9  1
+    RHS       linking_10 1
+    RHS       linking_11 1
+    RHS       linking_12 1
+    RHS       linking_13 1
+    RHS       linking_14 1
+    RHS       fix_if_scheduled_0 -0
+    RHS       deadline_0 150
+    RHS       release_date_0 38
+    RHS       fix_if_scheduled_1 -0
+    RHS       deadline_1 150
+    RHS       non_overlap_1 -0
+    RHS       release_date_1 38
+    RHS       fix_if_scheduled_2 -0
+    RHS       deadline_2 168
+    RHS       non_overlap_2 -0
+    RHS       release_date_2 38
+    RHS       fix_if_scheduled_3 -0
+    RHS       deadline_3 198
+    RHS       non_overlap_3 -0
+    RHS       release_date_3 104
+    RHS       fix_if_scheduled_4 -0
+    RHS       deadline_4 202
+    RHS       non_overlap_4 -0
+    RHS       release_date_4 114
+    RHS       fix_if_scheduled_5 -0
+    RHS       deadline_5 236
+    RHS       non_overlap_5 -0
+    RHS       release_date_5 125
+    RHS       fix_if_scheduled_6 -0
+    RHS       deadline_6 254
+    RHS       non_overlap_6 -0
+    RHS       release_date_6 157
+    RHS       fix_if_scheduled_7 -0
+    RHS       deadline_7 263
+    RHS       non_overlap_7 -0
+    RHS       release_date_7 166
+    RHS       fix_if_scheduled_8 -0
+    RHS       deadline_8 272
+    RHS       non_overlap_8 -0
+    RHS       release_date_8 166
+    RHS       fix_if_scheduled_9 -0
+    RHS       deadline_9 277
+    RHS       non_overlap_9 -0
+    RHS       release_date_9 166
+    RHS       fix_if_scheduled_10 -0
+    RHS       deadline_10 311
+    RHS       non_overlap_10 -0
+    RHS       release_date_10 166
+    RHS       fix_if_scheduled_11 -0
+    RHS       deadline_11 311
+    RHS       non_overlap_11 -0
+    RHS       release_date_11 166
+    RHS       fix_if_scheduled_12 -0
+    RHS       deadline_12 317
+    RHS       non_overlap_12 -0
+    RHS       release_date_12 166
+    RHS       fix_if_scheduled_13 -0
+    RHS       deadline_13 318
+    RHS       non_overlap_13 -0
+    RHS       release_date_13 222
+    RHS       fix_if_scheduled_14 -0
+    RHS       deadline_14 318
+    RHS       non_overlap_14 -0
+    RHS       release_date_14 222
+    RHS       fix_if_scheduled_15 -0
+    RHS       deadline_15 342
+    RHS       non_overlap_15 -0
+    RHS       release_date_15 222
+    RHS       fix_if_scheduled_16 -0
+    RHS       deadline_16 498
+    RHS       non_overlap_16 -0
+    RHS       release_date_16 403
+    RHS       fix_if_scheduled_17 -0
+    RHS       deadline_17 510
+    RHS       non_overlap_17 -0
+    RHS       release_date_17 403
+BOUNDS
+ FX BND       __constant 654
+ LI BND       U_0        0
+ UI BND       U_0        1
+ LI BND       U_1        0
+ UI BND       U_1        1
+ LI BND       U_2        0
+ UI BND       U_2        1
+ LI BND       U_3        0
+ UI BND       U_3        1
+ LI BND       U_4        0
+ UI BND       U_4        1
+ LI BND       U_5        0
+ UI BND       U_5        1
+ LI BND       U_6        0
+ UI BND       U_6        1
+ LI BND       U_7        0
+ UI BND       U_7        1
+ LI BND       U_8        0
+ UI BND       U_8        1
+ LI BND       U_9        0
+ UI BND       U_9        1
+ LI BND       U_10       0
+ UI BND       U_10       1
+ LI BND       U_11       0
+ UI BND       U_11       1
+ LI BND       U_12       0
+ UI BND       U_12       1
+ LI BND       U_13       0
+ UI BND       U_13       1
+ LI BND       U_14       0
+ UI BND       U_14       1
+ LI BND       y_0        0
+ UI BND       y_0        1
+ LI BND       y_1        0
+ UI BND       y_1        1
+ LI BND       y_2        0
+ UI BND       y_2        1
+ LI BND       y_3        0
+ UI BND       y_3        1
+ LI BND       y_4        0
+ UI BND       y_4        1
+ LI BND       y_5        0
+ UI BND       y_5        1
+ LI BND       y_6        0
+ UI BND       y_6        1
+ LI BND       y_7        0
+ UI BND       y_7        1
+ LI BND       y_8        0
+ UI BND       y_8        1
+ LI BND       y_9        0
+ UI BND       y_9        1
+ LI BND       y_10       0
+ UI BND       y_10       1
+ LI BND       y_11       0
+ UI BND       y_11       1
+ LI BND       y_12       0
+ UI BND       y_12       1
+ LI BND       y_13       0
+ UI BND       y_13       1
+ LI BND       y_14       0
+ UI BND       y_14       1
+ LI BND       y_15       0
+ UI BND       y_15       1
+ LI BND       y_16       0
+ UI BND       y_16       1
+ LI BND       y_17       0
+ UI BND       y_17       1
+ LI BND       z_0        0
+ UI BND       z_0        1
+ LI BND       z_1        0
+ UI BND       z_1        1
+ LI BND       z_2        0
+ UI BND       z_2        1
+ LI BND       z_3        0
+ UI BND       z_3        1
+ LI BND       z_4        0
+ UI BND       z_4        1
+ LI BND       z_5        0
+ UI BND       z_5        1
+ LI BND       z_6        0
+ UI BND       z_6        1
+ LI BND       z_7        0
+ UI BND       z_7        1
+ LI BND       z_8        0
+ UI BND       z_8        1
+ LI BND       z_9        0
+ UI BND       z_9        1
+ LI BND       z_10       0
+ UI BND       z_10       1
+ LI BND       z_11       0
+ UI BND       z_11       1
+ LI BND       z_12       0
+ UI BND       z_12       1
+ LI BND       z_13       0
+ UI BND       z_13       1
+ LI BND       z_14       0
+ UI BND       z_14       1
+ LI BND       z_15       0
+ UI BND       z_15       1
+ LI BND       z_16       0
+ UI BND       z_16       1
+ LI BND       z_17       0
+ UI BND       z_17       1
+ LO BND       t_0        0
+ LO BND       t_1        0
+ LO BND       t_2        0
+ LO BND       t_3        0
+ LO BND       t_4        0
+ LO BND       t_5        0
+ LO BND       t_6        0
+ LO BND       t_7        0
+ LO BND       t_8        0
+ LO BND       t_9        0
+ LO BND       t_10       0
+ LO BND       t_11       0
+ LO BND       t_12       0
+ LO BND       t_13       0
+ LO BND       t_14       0
+ LO BND       t_15       0
+ LO BND       t_16       0
+ LO BND       t_17       0
+ENDATA

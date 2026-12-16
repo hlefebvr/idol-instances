@@ -1,7 +1,7 @@
 NAME model
 ROWS
  N  OBJ
- L  capacity
+ L  budget
  L  invest_once_0
  L  invest_once_1
  L  invest_once_2
@@ -29,159 +29,159 @@ ROWS
  L  invest_once_24
 COLUMNS
     MARKER    'MARKER'                 'INTORG'
-    x_0        OBJ        -4.87101667114071
+    x_0        OBJ        -0.974203334228143
     x_0        invest_once_0 1
-    x_0        capacity   0.974203334228143
-    x_1        OBJ        -2.57297451181807
+    x_0        budget     4.87101667114071
+    x_1        OBJ        -0.514594902363613
     x_1        invest_once_1 1
-    x_1        capacity   0.514594902363613
-    x_2        OBJ        -0.86003943370538
+    x_1        budget     2.57297451181807
+    x_2        OBJ        -0.172007886741076
     x_2        invest_once_2 1
-    x_2        capacity   0.172007886741076
-    x_3        OBJ        -8.3116820107832
+    x_2        budget     0.86003943370538
+    x_3        OBJ        -1.66233640215664
     x_3        invest_once_3 1
-    x_3        capacity   1.66233640215664
-    x_4        OBJ        -8.14025915880319
+    x_3        budget     8.3116820107832
+    x_4        OBJ        -1.62805183176064
     x_4        invest_once_4 1
-    x_4        capacity   1.62805183176064
-    x_5        OBJ        -4.08721567510081
+    x_4        budget     8.14025915880319
+    x_5        OBJ        -0.817443135020163
     x_5        invest_once_5 1
-    x_5        capacity   0.817443135020163
-    x_6        OBJ        -1.763870467487
+    x_5        budget     4.08721567510081
+    x_6        OBJ        -0.3527740934974
     x_6        invest_once_6 1
-    x_6        capacity   0.3527740934974
-    x_7        OBJ        -4.53197583423643
+    x_6        budget     1.763870467487
+    x_7        OBJ        -0.906395166847286
     x_7        invest_once_7 1
-    x_7        capacity   0.906395166847286
-    x_8        OBJ        -2.86854538502343
+    x_7        budget     4.53197583423643
+    x_8        OBJ        -0.573709077004685
     x_8        invest_once_8 1
-    x_8        capacity   0.573709077004685
-    x_9        OBJ        -5.08854281552731
+    x_8        budget     2.86854538502343
+    x_9        OBJ        -1.01770856310546
     x_9        invest_once_9 1
-    x_9        capacity   1.01770856310546
-    x_10       OBJ        -4.19310504886924
+    x_9        budget     5.08854281552731
+    x_10       OBJ        -0.838621009773848
     x_10       invest_once_10 1
-    x_10       capacity   0.838621009773848
-    x_11       OBJ        -5.50343447448601
+    x_10       budget     4.19310504886924
+    x_11       OBJ        -1.1006868948972
     x_11       invest_once_11 1
-    x_11       capacity   1.1006868948972
-    x_12       OBJ        -6.45017092905889
+    x_11       budget     5.50343447448601
+    x_12       OBJ        -1.29003418581178
     x_12       invest_once_12 1
-    x_12       capacity   1.29003418581178
-    x_13       OBJ        -2.52658957420514
+    x_12       budget     6.45017092905889
+    x_13       OBJ        -0.505317914841028
     x_13       invest_once_13 1
-    x_13       capacity   0.505317914841028
-    x_14       OBJ        -4.35118102943982
+    x_13       budget     2.52658957420514
+    x_14       OBJ        -0.870236205887963
     x_14       invest_once_14 1
-    x_14       capacity   0.870236205887963
-    x_15       OBJ        -5.4129786501177
+    x_14       budget     4.35118102943982
+    x_15       OBJ        -1.08259573002354
     x_15       invest_once_15 1
-    x_15       capacity   1.08259573002354
-    x_16       OBJ        -1.5615727344064
+    x_15       budget     5.4129786501177
+    x_16       OBJ        -0.31231454688128
     x_16       invest_once_16 1
-    x_16       capacity   0.31231454688128
-    x_17       OBJ        -4.42980699307045
+    x_16       budget     1.5615727344064
+    x_17       OBJ        -0.885961398614089
     x_17       invest_once_17 1
-    x_17       capacity   0.885961398614089
-    x_18       OBJ        -3.2509820685918
+    x_17       budget     4.42980699307045
+    x_18       OBJ        -0.65019641371836
     x_18       invest_once_18 1
-    x_18       capacity   0.65019641371836
-    x_19       OBJ        -7.57494941375894
+    x_18       budget     3.2509820685918
+    x_19       OBJ        -1.51498988275179
     x_19       invest_once_19 1
-    x_19       capacity   1.51498988275179
-    x_20       OBJ        -3.67074658485596
+    x_19       budget     7.57494941375894
+    x_20       OBJ        -0.734149316971191
     x_20       invest_once_20 1
-    x_20       capacity   0.734149316971191
-    x_21       OBJ        -1.98444906067536
+    x_20       budget     3.67074658485596
+    x_21       OBJ        -0.396889812135072
     x_21       invest_once_21 1
-    x_21       capacity   0.396889812135072
-    x_22       OBJ        -2.18571090123416
+    x_21       budget     1.98444906067536
+    x_22       OBJ        -0.437142180246832
     x_22       invest_once_22 1
-    x_22       capacity   0.437142180246832
-    x_23       OBJ        -3.92211733501937
+    x_22       budget     2.18571090123416
+    x_23       OBJ        -0.784423467003875
     x_23       invest_once_23 1
-    x_23       capacity   0.784423467003875
-    x_24       OBJ        -5.2428934728856
+    x_23       budget     3.92211733501937
+    x_24       OBJ        -1.04857869457712
     x_24       invest_once_24 1
-    x_24       capacity   1.04857869457712
-    y_0        OBJ        -3.89681333691257
+    x_24       budget     5.2428934728856
+    y_0        OBJ        -0.779362667382514
     y_0        invest_once_0 1
-    y_0        capacity   0.974203334228143
-    y_1        OBJ        -2.05837960945445
+    y_0        budget     4.87101667114071
+    y_1        OBJ        -0.411675921890891
     y_1        invest_once_1 1
-    y_1        capacity   0.514594902363613
-    y_2        OBJ        -0.688031546964304
+    y_1        budget     2.57297451181807
+    y_2        OBJ        -0.137606309392861
     y_2        invest_once_2 1
-    y_2        capacity   0.172007886741076
-    y_3        OBJ        -6.64934560862656
+    y_2        budget     0.86003943370538
+    y_3        OBJ        -1.32986912172531
     y_3        invest_once_3 1
-    y_3        capacity   1.66233640215664
-    y_4        OBJ        -6.51220732704255
+    y_3        budget     8.3116820107832
+    y_4        OBJ        -1.30244146540851
     y_4        invest_once_4 1
-    y_4        capacity   1.62805183176064
-    y_5        OBJ        -3.26977254008065
+    y_4        budget     8.14025915880319
+    y_5        OBJ        -0.65395450801613
     y_5        invest_once_5 1
-    y_5        capacity   0.817443135020163
-    y_6        OBJ        -1.4110963739896
+    y_5        budget     4.08721567510081
+    y_6        OBJ        -0.28221927479792
     y_6        invest_once_6 1
-    y_6        capacity   0.3527740934974
-    y_7        OBJ        -3.62558066738914
+    y_6        budget     1.763870467487
+    y_7        OBJ        -0.725116133477829
     y_7        invest_once_7 1
-    y_7        capacity   0.906395166847286
-    y_8        OBJ        -2.29483630801874
+    y_7        budget     4.53197583423643
+    y_8        OBJ        -0.458967261603748
     y_8        invest_once_8 1
-    y_8        capacity   0.573709077004685
-    y_9        OBJ        -4.07083425242185
+    y_8        budget     2.86854538502343
+    y_9        OBJ        -0.814166850484369
     y_9        invest_once_9 1
-    y_9        capacity   1.01770856310546
-    y_10       OBJ        -3.35448403909539
+    y_9        budget     5.08854281552731
+    y_10       OBJ        -0.670896807819079
     y_10       invest_once_10 1
-    y_10       capacity   0.838621009773848
-    y_11       OBJ        -4.40274757958881
+    y_10       budget     4.19310504886924
+    y_11       OBJ        -0.880549515917762
     y_11       invest_once_11 1
-    y_11       capacity   1.1006868948972
-    y_12       OBJ        -5.16013674324712
+    y_11       budget     5.50343447448601
+    y_12       OBJ        -1.03202734864942
     y_12       invest_once_12 1
-    y_12       capacity   1.29003418581178
-    y_13       OBJ        -2.02127165936411
+    y_12       budget     6.45017092905889
+    y_13       OBJ        -0.404254331872822
     y_13       invest_once_13 1
-    y_13       capacity   0.505317914841028
-    y_14       OBJ        -3.48094482355185
+    y_13       budget     2.52658957420514
+    y_14       OBJ        -0.696188964710371
     y_14       invest_once_14 1
-    y_14       capacity   0.870236205887963
-    y_15       OBJ        -4.33038292009416
+    y_14       budget     4.35118102943982
+    y_15       OBJ        -0.866076584018832
     y_15       invest_once_15 1
-    y_15       capacity   1.08259573002354
-    y_16       OBJ        -1.24925818752512
+    y_15       budget     5.4129786501177
+    y_16       OBJ        -0.249851637505024
     y_16       invest_once_16 1
-    y_16       capacity   0.31231454688128
-    y_17       OBJ        -3.54384559445636
+    y_16       budget     1.5615727344064
+    y_17       OBJ        -0.708769118891271
     y_17       invest_once_17 1
-    y_17       capacity   0.885961398614089
-    y_18       OBJ        -2.60078565487344
+    y_17       budget     4.42980699307045
+    y_18       OBJ        -0.520157130974688
     y_18       invest_once_18 1
-    y_18       capacity   0.65019641371836
-    y_19       OBJ        -6.05995953100716
+    y_18       budget     3.2509820685918
+    y_19       OBJ        -1.21199190620143
     y_19       invest_once_19 1
-    y_19       capacity   1.51498988275179
-    y_20       OBJ        -2.93659726788476
+    y_19       budget     7.57494941375894
+    y_20       OBJ        -0.587319453576953
     y_20       invest_once_20 1
-    y_20       capacity   0.734149316971191
-    y_21       OBJ        -1.58755924854029
+    y_20       budget     3.67074658485596
+    y_21       OBJ        -0.317511849708058
     y_21       invest_once_21 1
-    y_21       capacity   0.396889812135072
-    y_22       OBJ        -1.74856872098733
+    y_21       budget     1.98444906067536
+    y_22       OBJ        -0.349713744197466
     y_22       invest_once_22 1
-    y_22       capacity   0.437142180246832
-    y_23       OBJ        -3.1376938680155
+    y_22       budget     2.18571090123416
+    y_23       OBJ        -0.6275387736031
     y_23       invest_once_23 1
-    y_23       capacity   0.784423467003875
-    y_24       OBJ        -4.19431477830848
+    y_23       budget     3.92211733501937
+    y_24       OBJ        -0.838862955661696
     y_24       invest_once_24 1
-    y_24       capacity   1.04857869457712
+    y_24       budget     5.2428934728856
     MARKER    'MARKER'                 'INTEND'
 RHS
-    RHS       capacity   52.6784051171502
+    RHS       budget     52.6784051171502
     RHS       invest_once_0 1
     RHS       invest_once_1 1
     RHS       invest_once_2 1
