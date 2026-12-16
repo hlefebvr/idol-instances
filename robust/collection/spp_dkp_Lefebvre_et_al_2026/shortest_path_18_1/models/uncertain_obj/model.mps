@@ -1,0 +1,1275 @@
+NAME model
+ROWS
+ N  OBJ
+ E  flow_cons_inner_nodes_0
+ E  flow_cons_inner_nodes_1
+ E  flow_cons_inner_nodes_2
+ E  flow_cons_inner_nodes_3
+ E  flow_cons_source
+ E  flow_cons_inner_nodes_5
+ E  flow_cons_inner_nodes_6
+ E  flow_cons_inner_nodes_7
+ E  flow_cons_inner_nodes_8
+ E  flow_cons_inner_nodes_9
+ E  flow_cons_inner_nodes_10
+ E  flow_cons_inner_nodes_11
+ E  flow_cons_inner_nodes_12
+ E  flow_cons_target
+ E  flow_cons_inner_nodes_14
+ E  flow_cons_inner_nodes_15
+ E  flow_cons_inner_nodes_16
+ E  flow_cons_inner_nodes_17
+COLUMNS
+    MARKER    'MARKER'                 'INTORG'
+    y_0_2      OBJ        26.93
+    y_0_2      flow_cons_inner_nodes_2 1
+    y_0_2      flow_cons_inner_nodes_0 -1
+    y_0_3      OBJ        65.19
+    y_0_3      flow_cons_inner_nodes_3 1
+    y_0_3      flow_cons_inner_nodes_0 -1
+    y_0_5      OBJ        23.41
+    y_0_5      flow_cons_inner_nodes_5 1
+    y_0_5      flow_cons_inner_nodes_0 -1
+    y_0_6      OBJ        76.9
+    y_0_6      flow_cons_inner_nodes_6 1
+    y_0_6      flow_cons_inner_nodes_0 -1
+    y_0_7      OBJ        80.53
+    y_0_7      flow_cons_inner_nodes_7 1
+    y_0_7      flow_cons_inner_nodes_0 -1
+    y_0_8      OBJ        63.89
+    y_0_8      flow_cons_inner_nodes_8 1
+    y_0_8      flow_cons_inner_nodes_0 -1
+    y_0_9      OBJ        69.87
+    y_0_9      flow_cons_inner_nodes_9 1
+    y_0_9      flow_cons_inner_nodes_0 -1
+    y_0_12     OBJ        48.08
+    y_0_12     flow_cons_inner_nodes_12 1
+    y_0_12     flow_cons_inner_nodes_0 -1
+    y_0_13     OBJ        23.19
+    y_0_13     flow_cons_target 1
+    y_0_13     flow_cons_inner_nodes_0 -1
+    y_0_14     OBJ        16.28
+    y_0_14     flow_cons_inner_nodes_14 1
+    y_0_14     flow_cons_inner_nodes_0 -1
+    y_0_15     OBJ        28.3
+    y_0_15     flow_cons_inner_nodes_15 1
+    y_0_15     flow_cons_inner_nodes_0 -1
+    y_0_16     OBJ        33.12
+    y_0_16     flow_cons_inner_nodes_16 1
+    y_0_16     flow_cons_inner_nodes_0 -1
+    y_0_17     OBJ        62.3
+    y_0_17     flow_cons_inner_nodes_17 1
+    y_0_17     flow_cons_inner_nodes_0 -1
+    y_1_2      OBJ        80.53
+    y_1_2      flow_cons_inner_nodes_2 1
+    y_1_2      flow_cons_inner_nodes_1 -1
+    y_1_3      OBJ        43.68
+    y_1_3      flow_cons_inner_nodes_3 1
+    y_1_3      flow_cons_inner_nodes_1 -1
+    y_1_4      OBJ        4
+    y_1_4      flow_cons_source -1
+    y_1_4      flow_cons_inner_nodes_1 -1
+    y_1_6      OBJ        36.4
+    y_1_6      flow_cons_inner_nodes_6 1
+    y_1_6      flow_cons_inner_nodes_1 -1
+    y_1_8      OBJ        48.37
+    y_1_8      flow_cons_inner_nodes_8 1
+    y_1_8      flow_cons_inner_nodes_1 -1
+    y_1_9      OBJ        52.5
+    y_1_9      flow_cons_inner_nodes_9 1
+    y_1_9      flow_cons_inner_nodes_1 -1
+    y_1_10     OBJ        28.79
+    y_1_10     flow_cons_inner_nodes_10 1
+    y_1_10     flow_cons_inner_nodes_1 -1
+    y_1_11     OBJ        42.58
+    y_1_11     flow_cons_inner_nodes_11 1
+    y_1_11     flow_cons_inner_nodes_1 -1
+    y_1_16     OBJ        76.06
+    y_1_16     flow_cons_inner_nodes_16 1
+    y_1_16     flow_cons_inner_nodes_1 -1
+    y_2_0      OBJ        26.93
+    y_2_0      flow_cons_inner_nodes_2 -1
+    y_2_0      flow_cons_inner_nodes_0 1
+    y_2_1      OBJ        80.53
+    y_2_1      flow_cons_inner_nodes_2 -1
+    y_2_1      flow_cons_inner_nodes_1 1
+    y_2_3      OBJ        38.95
+    y_2_3      flow_cons_inner_nodes_3 1
+    y_2_3      flow_cons_inner_nodes_2 -1
+    y_2_5      OBJ        6.08
+    y_2_5      flow_cons_inner_nodes_5 1
+    y_2_5      flow_cons_inner_nodes_2 -1
+    y_2_6      OBJ        58.14
+    y_2_6      flow_cons_inner_nodes_6 1
+    y_2_6      flow_cons_inner_nodes_2 -1
+    y_2_8      OBJ        47.17
+    y_2_8      flow_cons_inner_nodes_8 1
+    y_2_8      flow_cons_inner_nodes_2 -1
+    y_2_9      OBJ        56.29
+    y_2_9      flow_cons_inner_nodes_9 1
+    y_2_9      flow_cons_inner_nodes_2 -1
+    y_2_10     OBJ        61.98
+    y_2_10     flow_cons_inner_nodes_10 1
+    y_2_10     flow_cons_inner_nodes_2 -1
+    y_2_11     OBJ        78.1
+    y_2_11     flow_cons_inner_nodes_11 1
+    y_2_11     flow_cons_inner_nodes_2 -1
+    y_2_12     OBJ        48.92
+    y_2_12     flow_cons_inner_nodes_12 1
+    y_2_12     flow_cons_inner_nodes_2 -1
+    y_2_13     OBJ        47.3
+    y_2_13     flow_cons_target 1
+    y_2_13     flow_cons_inner_nodes_2 -1
+    y_2_14     OBJ        11.4
+    y_2_14     flow_cons_inner_nodes_14 1
+    y_2_14     flow_cons_inner_nodes_2 -1
+    y_2_15     OBJ        47.01
+    y_2_15     flow_cons_inner_nodes_15 1
+    y_2_15     flow_cons_inner_nodes_2 -1
+    y_2_16     OBJ        6.32
+    y_2_16     flow_cons_inner_nodes_16 1
+    y_2_16     flow_cons_inner_nodes_2 -1
+    y_2_17     OBJ        62.24
+    y_2_17     flow_cons_inner_nodes_17 1
+    y_2_17     flow_cons_inner_nodes_2 -1
+    y_3_0      OBJ        65.19
+    y_3_0      flow_cons_inner_nodes_3 -1
+    y_3_0      flow_cons_inner_nodes_0 1
+    y_3_1      OBJ        43.68
+    y_3_1      flow_cons_inner_nodes_3 -1
+    y_3_1      flow_cons_inner_nodes_1 1
+    y_3_2      OBJ        38.95
+    y_3_2      flow_cons_inner_nodes_3 -1
+    y_3_2      flow_cons_inner_nodes_2 1
+    y_3_4      OBJ        44.94
+    y_3_4      flow_cons_source -1
+    y_3_4      flow_cons_inner_nodes_3 -1
+    y_3_5      OBJ        44.2
+    y_3_5      flow_cons_inner_nodes_5 1
+    y_3_5      flow_cons_inner_nodes_3 -1
+    y_3_6      OBJ        36.4
+    y_3_6      flow_cons_inner_nodes_6 1
+    y_3_6      flow_cons_inner_nodes_3 -1
+    y_3_8      OBJ        34.99
+    y_3_8      flow_cons_inner_nodes_8 1
+    y_3_8      flow_cons_inner_nodes_3 -1
+    y_3_9      OBJ        46.04
+    y_3_9      flow_cons_inner_nodes_9 1
+    y_3_9      flow_cons_inner_nodes_3 -1
+    y_3_10     OBJ        35.34
+    y_3_10     flow_cons_inner_nodes_10 1
+    y_3_10     flow_cons_inner_nodes_3 -1
+    y_3_11     OBJ        57.45
+    y_3_11     flow_cons_inner_nodes_11 1
+    y_3_11     flow_cons_inner_nodes_3 -1
+    y_3_12     OBJ        63.07
+    y_3_12     flow_cons_inner_nodes_12 1
+    y_3_12     flow_cons_inner_nodes_3 -1
+    y_3_14     OBJ        48.92
+    y_3_14     flow_cons_inner_nodes_14 1
+    y_3_14     flow_cons_inner_nodes_3 -1
+    y_3_15     OBJ        78.19
+    y_3_15     flow_cons_inner_nodes_15 1
+    y_3_15     flow_cons_inner_nodes_3 -1
+    y_3_16     OBJ        33.6
+    y_3_16     flow_cons_inner_nodes_16 1
+    y_3_16     flow_cons_inner_nodes_3 -1
+    y_3_17     OBJ        70.83
+    y_3_17     flow_cons_inner_nodes_17 1
+    y_3_17     flow_cons_inner_nodes_3 -1
+    y_4_1      OBJ        4
+    y_4_1      flow_cons_source 1
+    y_4_1      flow_cons_inner_nodes_1 1
+    y_4_3      OBJ        44.94
+    y_4_3      flow_cons_source 1
+    y_4_3      flow_cons_inner_nodes_3 1
+    y_4_6      OBJ        40.16
+    y_4_6      flow_cons_inner_nodes_6 1
+    y_4_6      flow_cons_source 1
+    y_4_8      OBJ        51.88
+    y_4_8      flow_cons_inner_nodes_8 1
+    y_4_8      flow_cons_source 1
+    y_4_9      OBJ        56.32
+    y_4_9      flow_cons_inner_nodes_9 1
+    y_4_9      flow_cons_source 1
+    y_4_10     OBJ        32.57
+    y_4_10     flow_cons_inner_nodes_10 1
+    y_4_10     flow_cons_source 1
+    y_4_11     OBJ        46.53
+    y_4_11     flow_cons_inner_nodes_11 1
+    y_4_11     flow_cons_source 1
+    y_4_16     OBJ        77.83
+    y_4_16     flow_cons_inner_nodes_16 1
+    y_4_16     flow_cons_source 1
+    y_5_0      OBJ        23.41
+    y_5_0      flow_cons_inner_nodes_5 -1
+    y_5_0      flow_cons_inner_nodes_0 1
+    y_5_2      OBJ        6.08
+    y_5_2      flow_cons_inner_nodes_5 -1
+    y_5_2      flow_cons_inner_nodes_2 1
+    y_5_3      OBJ        44.2
+    y_5_3      flow_cons_inner_nodes_5 -1
+    y_5_3      flow_cons_inner_nodes_3 1
+    y_5_6      OBJ        64.2
+    y_5_6      flow_cons_inner_nodes_6 1
+    y_5_6      flow_cons_inner_nodes_5 -1
+    y_5_8      OBJ        53.08
+    y_5_8      flow_cons_inner_nodes_8 1
+    y_5_8      flow_cons_inner_nodes_5 -1
+    y_5_9      OBJ        61.98
+    y_5_9      flow_cons_inner_nodes_9 1
+    y_5_9      flow_cons_inner_nodes_5 -1
+    y_5_10     OBJ        68.07
+    y_5_10     flow_cons_inner_nodes_10 1
+    y_5_10     flow_cons_inner_nodes_5 -1
+    y_5_12     OBJ        52.35
+    y_5_12     flow_cons_inner_nodes_12 1
+    y_5_12     flow_cons_inner_nodes_5 -1
+    y_5_13     OBJ        45.28
+    y_5_13     flow_cons_target 1
+    y_5_13     flow_cons_inner_nodes_5 -1
+    y_5_14     OBJ        10.44
+    y_5_14     flow_cons_inner_nodes_14 1
+    y_5_14     flow_cons_inner_nodes_5 -1
+    y_5_15     OBJ        46.53
+    y_5_15     flow_cons_inner_nodes_15 1
+    y_5_15     flow_cons_inner_nodes_5 -1
+    y_5_16     OBJ        10.63
+    y_5_16     flow_cons_inner_nodes_16 1
+    y_5_16     flow_cons_inner_nodes_5 -1
+    y_5_17     OBJ        66.07
+    y_5_17     flow_cons_inner_nodes_17 1
+    y_5_17     flow_cons_inner_nodes_5 -1
+    y_6_0      OBJ        76.9
+    y_6_0      flow_cons_inner_nodes_6 -1
+    y_6_0      flow_cons_inner_nodes_0 1
+    y_6_1      OBJ        36.4
+    y_6_1      flow_cons_inner_nodes_6 -1
+    y_6_1      flow_cons_inner_nodes_1 1
+    y_6_2      OBJ        58.14
+    y_6_2      flow_cons_inner_nodes_6 -1
+    y_6_2      flow_cons_inner_nodes_2 1
+    y_6_3      OBJ        36.4
+    y_6_3      flow_cons_inner_nodes_6 -1
+    y_6_3      flow_cons_inner_nodes_3 1
+    y_6_4      OBJ        40.16
+    y_6_4      flow_cons_inner_nodes_6 -1
+    y_6_4      flow_cons_source -1
+    y_6_5      OBJ        64.2
+    y_6_5      flow_cons_inner_nodes_6 -1
+    y_6_5      flow_cons_inner_nodes_5 1
+    y_6_7      OBJ        61.01
+    y_6_7      flow_cons_inner_nodes_7 1
+    y_6_7      flow_cons_inner_nodes_6 -1
+    y_6_8      OBJ        13.6
+    y_6_8      flow_cons_inner_nodes_8 1
+    y_6_8      flow_cons_inner_nodes_6 -1
+    y_6_9      OBJ        16.28
+    y_6_9      flow_cons_inner_nodes_9 1
+    y_6_9      flow_cons_inner_nodes_6 -1
+    y_6_10     OBJ        7.62
+    y_6_10     flow_cons_inner_nodes_10 1
+    y_6_10     flow_cons_inner_nodes_6 -1
+    y_6_11     OBJ        21.54
+    y_6_11     flow_cons_inner_nodes_11 1
+    y_6_11     flow_cons_inner_nodes_6 -1
+    y_6_12     OBJ        48.55
+    y_6_12     flow_cons_inner_nodes_12 1
+    y_6_12     flow_cons_inner_nodes_6 -1
+    y_6_14     OBJ        62.82
+    y_6_14     flow_cons_inner_nodes_14 1
+    y_6_14     flow_cons_inner_nodes_6 -1
+    y_6_15     OBJ        76.49
+    y_6_15     flow_cons_inner_nodes_15 1
+    y_6_15     flow_cons_inner_nodes_6 -1
+    y_6_16     OBJ        56.04
+    y_6_16     flow_cons_inner_nodes_16 1
+    y_6_16     flow_cons_inner_nodes_6 -1
+    y_6_17     OBJ        48.76
+    y_6_17     flow_cons_inner_nodes_17 1
+    y_6_17     flow_cons_inner_nodes_6 -1
+    y_7_0      OBJ        80.53
+    y_7_0      flow_cons_inner_nodes_7 -1
+    y_7_0      flow_cons_inner_nodes_0 1
+    y_7_6      OBJ        61.01
+    y_7_6      flow_cons_inner_nodes_7 -1
+    y_7_6      flow_cons_inner_nodes_6 1
+    y_7_8      OBJ        54.34
+    y_7_8      flow_cons_inner_nodes_8 1
+    y_7_8      flow_cons_inner_nodes_7 -1
+    y_7_9      OBJ        45.18
+    y_7_9      flow_cons_inner_nodes_9 1
+    y_7_9      flow_cons_inner_nodes_7 -1
+    y_7_10     OBJ        68.03
+    y_7_10     flow_cons_inner_nodes_10 1
+    y_7_10     flow_cons_inner_nodes_7 -1
+    y_7_11     OBJ        56.3
+    y_7_11     flow_cons_inner_nodes_11 1
+    y_7_11     flow_cons_inner_nodes_7 -1
+    y_7_12     OBJ        33.6
+    y_7_12     flow_cons_inner_nodes_12 1
+    y_7_12     flow_cons_inner_nodes_7 -1
+    y_7_13     OBJ        70.86
+    y_7_13     flow_cons_target 1
+    y_7_13     flow_cons_inner_nodes_7 -1
+    y_7_14     OBJ        77.2
+    y_7_14     flow_cons_inner_nodes_14 1
+    y_7_14     flow_cons_inner_nodes_7 -1
+    y_7_15     OBJ        58.86
+    y_7_15     flow_cons_inner_nodes_15 1
+    y_7_15     flow_cons_inner_nodes_7 -1
+    y_7_17     OBJ        19.8
+    y_7_17     flow_cons_inner_nodes_17 1
+    y_7_17     flow_cons_inner_nodes_7 -1
+    y_8_0      OBJ        63.89
+    y_8_0      flow_cons_inner_nodes_8 -1
+    y_8_0      flow_cons_inner_nodes_0 1
+    y_8_1      OBJ        48.37
+    y_8_1      flow_cons_inner_nodes_8 -1
+    y_8_1      flow_cons_inner_nodes_1 1
+    y_8_2      OBJ        47.17
+    y_8_2      flow_cons_inner_nodes_8 -1
+    y_8_2      flow_cons_inner_nodes_2 1
+    y_8_3      OBJ        34.99
+    y_8_3      flow_cons_inner_nodes_8 -1
+    y_8_3      flow_cons_inner_nodes_3 1
+    y_8_4      OBJ        51.88
+    y_8_4      flow_cons_inner_nodes_8 -1
+    y_8_4      flow_cons_source -1
+    y_8_5      OBJ        53.08
+    y_8_5      flow_cons_inner_nodes_8 -1
+    y_8_5      flow_cons_inner_nodes_5 1
+    y_8_6      OBJ        13.6
+    y_8_6      flow_cons_inner_nodes_8 -1
+    y_8_6      flow_cons_inner_nodes_6 1
+    y_8_7      OBJ        54.34
+    y_8_7      flow_cons_inner_nodes_8 -1
+    y_8_7      flow_cons_inner_nodes_7 1
+    y_8_9      OBJ        11.31
+    y_8_9      flow_cons_inner_nodes_9 1
+    y_8_9      flow_cons_inner_nodes_8 -1
+    y_8_10     OBJ        20.52
+    y_8_10     flow_cons_inner_nodes_10 1
+    y_8_10     flow_cons_inner_nodes_8 -1
+    y_8_11     OBJ        31
+    y_8_11     flow_cons_inner_nodes_11 1
+    y_8_11     flow_cons_inner_nodes_8 -1
+    y_8_12     OBJ        36.25
+    y_8_12     flow_cons_inner_nodes_12 1
+    y_8_12     flow_cons_inner_nodes_8 -1
+    y_8_13     OBJ        71.61
+    y_8_13     flow_cons_target 1
+    y_8_13     flow_cons_inner_nodes_8 -1
+    y_8_14     OBJ        50.49
+    y_8_14     flow_cons_inner_nodes_14 1
+    y_8_14     flow_cons_inner_nodes_8 -1
+    y_8_15     OBJ        62.97
+    y_8_15     flow_cons_inner_nodes_15 1
+    y_8_15     flow_cons_inner_nodes_8 -1
+    y_8_16     OBJ        46.1
+    y_8_16     flow_cons_inner_nodes_16 1
+    y_8_16     flow_cons_inner_nodes_8 -1
+    y_8_17     OBJ        39.05
+    y_8_17     flow_cons_inner_nodes_17 1
+    y_8_17     flow_cons_inner_nodes_8 -1
+    y_9_0      OBJ        69.87
+    y_9_0      flow_cons_inner_nodes_9 -1
+    y_9_0      flow_cons_inner_nodes_0 1
+    y_9_1      OBJ        52.5
+    y_9_1      flow_cons_inner_nodes_9 -1
+    y_9_1      flow_cons_inner_nodes_1 1
+    y_9_2      OBJ        56.29
+    y_9_2      flow_cons_inner_nodes_9 -1
+    y_9_2      flow_cons_inner_nodes_2 1
+    y_9_3      OBJ        46.04
+    y_9_3      flow_cons_inner_nodes_9 -1
+    y_9_3      flow_cons_inner_nodes_3 1
+    y_9_4      OBJ        56.32
+    y_9_4      flow_cons_inner_nodes_9 -1
+    y_9_4      flow_cons_source -1
+    y_9_5      OBJ        61.98
+    y_9_5      flow_cons_inner_nodes_9 -1
+    y_9_5      flow_cons_inner_nodes_5 1
+    y_9_6      OBJ        16.28
+    y_9_6      flow_cons_inner_nodes_9 -1
+    y_9_6      flow_cons_inner_nodes_6 1
+    y_9_7      OBJ        45.18
+    y_9_7      flow_cons_inner_nodes_9 -1
+    y_9_7      flow_cons_inner_nodes_7 1
+    y_9_8      OBJ        11.31
+    y_9_8      flow_cons_inner_nodes_9 -1
+    y_9_8      flow_cons_inner_nodes_8 1
+    y_9_10     OBJ        23.77
+    y_9_10     flow_cons_inner_nodes_10 1
+    y_9_10     flow_cons_inner_nodes_9 -1
+    y_9_11     OBJ        24.35
+    y_9_11     flow_cons_inner_nodes_11 1
+    y_9_11     flow_cons_inner_nodes_9 -1
+    y_9_12     OBJ        33.97
+    y_9_12     flow_cons_inner_nodes_12 1
+    y_9_12     flow_cons_inner_nodes_9 -1
+    y_9_13     OBJ        74.24
+    y_9_13     flow_cons_target 1
+    y_9_13     flow_cons_inner_nodes_9 -1
+    y_9_14     OBJ        58.01
+    y_9_14     flow_cons_inner_nodes_14 1
+    y_9_14     flow_cons_inner_nodes_9 -1
+    y_9_15     OBJ        64.35
+    y_9_15     flow_cons_inner_nodes_15 1
+    y_9_15     flow_cons_inner_nodes_9 -1
+    y_9_16     OBJ        55.97
+    y_9_16     flow_cons_inner_nodes_16 1
+    y_9_16     flow_cons_inner_nodes_9 -1
+    y_9_17     OBJ        32.57
+    y_9_17     flow_cons_inner_nodes_17 1
+    y_9_17     flow_cons_inner_nodes_9 -1
+    y_10_1     OBJ        28.79
+    y_10_1     flow_cons_inner_nodes_10 -1
+    y_10_1     flow_cons_inner_nodes_1 1
+    y_10_2     OBJ        61.98
+    y_10_2     flow_cons_inner_nodes_10 -1
+    y_10_2     flow_cons_inner_nodes_2 1
+    y_10_3     OBJ        35.34
+    y_10_3     flow_cons_inner_nodes_10 -1
+    y_10_3     flow_cons_inner_nodes_3 1
+    y_10_4     OBJ        32.57
+    y_10_4     flow_cons_inner_nodes_10 -1
+    y_10_4     flow_cons_source -1
+    y_10_5     OBJ        68.07
+    y_10_5     flow_cons_inner_nodes_10 -1
+    y_10_5     flow_cons_inner_nodes_5 1
+    y_10_6     OBJ        7.62
+    y_10_6     flow_cons_inner_nodes_10 -1
+    y_10_6     flow_cons_inner_nodes_6 1
+    y_10_7     OBJ        68.03
+    y_10_7     flow_cons_inner_nodes_10 -1
+    y_10_7     flow_cons_inner_nodes_7 1
+    y_10_8     OBJ        20.52
+    y_10_8     flow_cons_inner_nodes_10 -1
+    y_10_8     flow_cons_inner_nodes_8 1
+    y_10_9     OBJ        23.77
+    y_10_9     flow_cons_inner_nodes_10 -1
+    y_10_9     flow_cons_inner_nodes_9 1
+    y_10_11    OBJ        22.67
+    y_10_11    flow_cons_inner_nodes_11 1
+    y_10_11    flow_cons_inner_nodes_10 -1
+    y_10_12    OBJ        56.08
+    y_10_12    flow_cons_inner_nodes_12 1
+    y_10_12    flow_cons_inner_nodes_10 -1
+    y_10_14    OBJ        67.68
+    y_10_14    flow_cons_inner_nodes_14 1
+    y_10_14    flow_cons_inner_nodes_10 -1
+    y_10_16    OBJ        59.21
+    y_10_16    flow_cons_inner_nodes_16 1
+    y_10_16    flow_cons_inner_nodes_10 -1
+    y_10_17    OBJ        56.32
+    y_10_17    flow_cons_inner_nodes_17 1
+    y_10_17    flow_cons_inner_nodes_10 -1
+    y_11_1     OBJ        42.58
+    y_11_1     flow_cons_inner_nodes_11 -1
+    y_11_1     flow_cons_inner_nodes_1 1
+    y_11_2     OBJ        78.1
+    y_11_2     flow_cons_inner_nodes_11 -1
+    y_11_2     flow_cons_inner_nodes_2 1
+    y_11_3     OBJ        57.45
+    y_11_3     flow_cons_inner_nodes_11 -1
+    y_11_3     flow_cons_inner_nodes_3 1
+    y_11_4     OBJ        46.53
+    y_11_4     flow_cons_inner_nodes_11 -1
+    y_11_4     flow_cons_source -1
+    y_11_6     OBJ        21.54
+    y_11_6     flow_cons_inner_nodes_11 -1
+    y_11_6     flow_cons_inner_nodes_6 1
+    y_11_7     OBJ        56.3
+    y_11_7     flow_cons_inner_nodes_11 -1
+    y_11_7     flow_cons_inner_nodes_7 1
+    y_11_8     OBJ        31
+    y_11_8     flow_cons_inner_nodes_11 -1
+    y_11_8     flow_cons_inner_nodes_8 1
+    y_11_9     OBJ        24.35
+    y_11_9     flow_cons_inner_nodes_11 -1
+    y_11_9     flow_cons_inner_nodes_9 1
+    y_11_10    OBJ        22.67
+    y_11_10    flow_cons_inner_nodes_11 -1
+    y_11_10    flow_cons_inner_nodes_10 1
+    y_11_12    OBJ        56.61
+    y_11_12    flow_cons_inner_nodes_12 1
+    y_11_12    flow_cons_inner_nodes_11 -1
+    y_11_14    OBJ        81.3
+    y_11_14    flow_cons_inner_nodes_14 1
+    y_11_14    flow_cons_inner_nodes_11 -1
+    y_11_16    OBJ        76.66
+    y_11_16    flow_cons_inner_nodes_16 1
+    y_11_16    flow_cons_inner_nodes_11 -1
+    y_11_17    OBJ        51.09
+    y_11_17    flow_cons_inner_nodes_17 1
+    y_11_17    flow_cons_inner_nodes_11 -1
+    y_12_0     OBJ        48.08
+    y_12_0     flow_cons_inner_nodes_12 -1
+    y_12_0     flow_cons_inner_nodes_0 1
+    y_12_2     OBJ        48.92
+    y_12_2     flow_cons_inner_nodes_12 -1
+    y_12_2     flow_cons_inner_nodes_2 1
+    y_12_3     OBJ        63.07
+    y_12_3     flow_cons_inner_nodes_12 -1
+    y_12_3     flow_cons_inner_nodes_3 1
+    y_12_5     OBJ        52.35
+    y_12_5     flow_cons_inner_nodes_12 -1
+    y_12_5     flow_cons_inner_nodes_5 1
+    y_12_6     OBJ        48.55
+    y_12_6     flow_cons_inner_nodes_12 -1
+    y_12_6     flow_cons_inner_nodes_6 1
+    y_12_7     OBJ        33.6
+    y_12_7     flow_cons_inner_nodes_12 -1
+    y_12_7     flow_cons_inner_nodes_7 1
+    y_12_8     OBJ        36.25
+    y_12_8     flow_cons_inner_nodes_12 -1
+    y_12_8     flow_cons_inner_nodes_8 1
+    y_12_9     OBJ        33.97
+    y_12_9     flow_cons_inner_nodes_12 -1
+    y_12_9     flow_cons_inner_nodes_9 1
+    y_12_10    OBJ        56.08
+    y_12_10    flow_cons_inner_nodes_12 -1
+    y_12_10    flow_cons_inner_nodes_10 1
+    y_12_11    OBJ        56.61
+    y_12_11    flow_cons_inner_nodes_12 -1
+    y_12_11    flow_cons_inner_nodes_11 1
+    y_12_13    OBJ        43.93
+    y_12_13    flow_cons_target 1
+    y_12_13    flow_cons_inner_nodes_12 -1
+    y_12_14    OBJ        43.6
+    y_12_14    flow_cons_inner_nodes_14 1
+    y_12_14    flow_cons_inner_nodes_12 -1
+    y_12_15    OBJ        32.57
+    y_12_15    flow_cons_inner_nodes_15 1
+    y_12_15    flow_cons_inner_nodes_12 -1
+    y_12_16    OBJ        52.43
+    y_12_16    flow_cons_inner_nodes_16 1
+    y_12_16    flow_cons_inner_nodes_12 -1
+    y_12_17    OBJ        14.32
+    y_12_17    flow_cons_inner_nodes_17 1
+    y_12_17    flow_cons_inner_nodes_12 -1
+    y_13_0     OBJ        23.19
+    y_13_0     flow_cons_target -1
+    y_13_0     flow_cons_inner_nodes_0 1
+    y_13_2     OBJ        47.3
+    y_13_2     flow_cons_target -1
+    y_13_2     flow_cons_inner_nodes_2 1
+    y_13_5     OBJ        45.28
+    y_13_5     flow_cons_target -1
+    y_13_5     flow_cons_inner_nodes_5 1
+    y_13_7     OBJ        70.86
+    y_13_7     flow_cons_target -1
+    y_13_7     flow_cons_inner_nodes_7 1
+    y_13_8     OBJ        71.61
+    y_13_8     flow_cons_target -1
+    y_13_8     flow_cons_inner_nodes_8 1
+    y_13_9     OBJ        74.24
+    y_13_9     flow_cons_target -1
+    y_13_9     flow_cons_inner_nodes_9 1
+    y_13_12    OBJ        43.93
+    y_13_12    flow_cons_target -1
+    y_13_12    flow_cons_inner_nodes_12 1
+    y_13_14    OBJ        35.9
+    y_13_14    flow_cons_inner_nodes_14 1
+    y_13_14    flow_cons_target -1
+    y_13_15    OBJ        12.04
+    y_13_15    flow_cons_inner_nodes_15 1
+    y_13_15    flow_cons_target -1
+    y_13_16    OBJ        53.6
+    y_13_16    flow_cons_inner_nodes_16 1
+    y_13_16    flow_cons_target -1
+    y_13_17    OBJ        56.08
+    y_13_17    flow_cons_inner_nodes_17 1
+    y_13_17    flow_cons_target -1
+    y_14_0     OBJ        16.28
+    y_14_0     flow_cons_inner_nodes_14 -1
+    y_14_0     flow_cons_inner_nodes_0 1
+    y_14_2     OBJ        11.4
+    y_14_2     flow_cons_inner_nodes_14 -1
+    y_14_2     flow_cons_inner_nodes_2 1
+    y_14_3     OBJ        48.92
+    y_14_3     flow_cons_inner_nodes_14 -1
+    y_14_3     flow_cons_inner_nodes_3 1
+    y_14_5     OBJ        10.44
+    y_14_5     flow_cons_inner_nodes_14 -1
+    y_14_5     flow_cons_inner_nodes_5 1
+    y_14_6     OBJ        62.82
+    y_14_6     flow_cons_inner_nodes_14 -1
+    y_14_6     flow_cons_inner_nodes_6 1
+    y_14_7     OBJ        77.2
+    y_14_7     flow_cons_inner_nodes_14 -1
+    y_14_7     flow_cons_inner_nodes_7 1
+    y_14_8     OBJ        50.49
+    y_14_8     flow_cons_inner_nodes_14 -1
+    y_14_8     flow_cons_inner_nodes_8 1
+    y_14_9     OBJ        58.01
+    y_14_9     flow_cons_inner_nodes_14 -1
+    y_14_9     flow_cons_inner_nodes_9 1
+    y_14_10    OBJ        67.68
+    y_14_10    flow_cons_inner_nodes_14 -1
+    y_14_10    flow_cons_inner_nodes_10 1
+    y_14_11    OBJ        81.3
+    y_14_11    flow_cons_inner_nodes_14 -1
+    y_14_11    flow_cons_inner_nodes_11 1
+    y_14_12    OBJ        43.6
+    y_14_12    flow_cons_inner_nodes_14 -1
+    y_14_12    flow_cons_inner_nodes_12 1
+    y_14_13    OBJ        35.9
+    y_14_13    flow_cons_inner_nodes_14 -1
+    y_14_13    flow_cons_target 1
+    y_14_15    OBJ        36.22
+    y_14_15    flow_cons_inner_nodes_15 1
+    y_14_15    flow_cons_inner_nodes_14 -1
+    y_14_16    OBJ        17.72
+    y_14_16    flow_cons_inner_nodes_16 1
+    y_14_16    flow_cons_inner_nodes_14 -1
+    y_14_17    OBJ        57.69
+    y_14_17    flow_cons_inner_nodes_17 1
+    y_14_17    flow_cons_inner_nodes_14 -1
+    y_15_0     OBJ        28.3
+    y_15_0     flow_cons_inner_nodes_15 -1
+    y_15_0     flow_cons_inner_nodes_0 1
+    y_15_2     OBJ        47.01
+    y_15_2     flow_cons_inner_nodes_15 -1
+    y_15_2     flow_cons_inner_nodes_2 1
+    y_15_3     OBJ        78.19
+    y_15_3     flow_cons_inner_nodes_15 -1
+    y_15_3     flow_cons_inner_nodes_3 1
+    y_15_5     OBJ        46.53
+    y_15_5     flow_cons_inner_nodes_15 -1
+    y_15_5     flow_cons_inner_nodes_5 1
+    y_15_6     OBJ        76.49
+    y_15_6     flow_cons_inner_nodes_15 -1
+    y_15_6     flow_cons_inner_nodes_6 1
+    y_15_7     OBJ        58.86
+    y_15_7     flow_cons_inner_nodes_15 -1
+    y_15_7     flow_cons_inner_nodes_7 1
+    y_15_8     OBJ        62.97
+    y_15_8     flow_cons_inner_nodes_15 -1
+    y_15_8     flow_cons_inner_nodes_8 1
+    y_15_9     OBJ        64.35
+    y_15_9     flow_cons_inner_nodes_15 -1
+    y_15_9     flow_cons_inner_nodes_9 1
+    y_15_12    OBJ        32.57
+    y_15_12    flow_cons_inner_nodes_15 -1
+    y_15_12    flow_cons_inner_nodes_12 1
+    y_15_13    OBJ        12.04
+    y_15_13    flow_cons_inner_nodes_15 -1
+    y_15_13    flow_cons_target 1
+    y_15_14    OBJ        36.22
+    y_15_14    flow_cons_inner_nodes_15 -1
+    y_15_14    flow_cons_inner_nodes_14 1
+    y_15_16    OBJ        53.01
+    y_15_16    flow_cons_inner_nodes_16 1
+    y_15_16    flow_cons_inner_nodes_15 -1
+    y_15_17    OBJ        44.18
+    y_15_17    flow_cons_inner_nodes_17 1
+    y_15_17    flow_cons_inner_nodes_15 -1
+    y_16_0     OBJ        33.12
+    y_16_0     flow_cons_inner_nodes_16 -1
+    y_16_0     flow_cons_inner_nodes_0 1
+    y_16_1     OBJ        76.06
+    y_16_1     flow_cons_inner_nodes_16 -1
+    y_16_1     flow_cons_inner_nodes_1 1
+    y_16_2     OBJ        6.32
+    y_16_2     flow_cons_inner_nodes_16 -1
+    y_16_2     flow_cons_inner_nodes_2 1
+    y_16_3     OBJ        33.6
+    y_16_3     flow_cons_inner_nodes_16 -1
+    y_16_3     flow_cons_inner_nodes_3 1
+    y_16_4     OBJ        77.83
+    y_16_4     flow_cons_inner_nodes_16 -1
+    y_16_4     flow_cons_source -1
+    y_16_5     OBJ        10.63
+    y_16_5     flow_cons_inner_nodes_16 -1
+    y_16_5     flow_cons_inner_nodes_5 1
+    y_16_6     OBJ        56.04
+    y_16_6     flow_cons_inner_nodes_16 -1
+    y_16_6     flow_cons_inner_nodes_6 1
+    y_16_8     OBJ        46.1
+    y_16_8     flow_cons_inner_nodes_16 -1
+    y_16_8     flow_cons_inner_nodes_8 1
+    y_16_9     OBJ        55.97
+    y_16_9     flow_cons_inner_nodes_16 -1
+    y_16_9     flow_cons_inner_nodes_9 1
+    y_16_10    OBJ        59.21
+    y_16_10    flow_cons_inner_nodes_16 -1
+    y_16_10    flow_cons_inner_nodes_10 1
+    y_16_11    OBJ        76.66
+    y_16_11    flow_cons_inner_nodes_16 -1
+    y_16_11    flow_cons_inner_nodes_11 1
+    y_16_12    OBJ        52.43
+    y_16_12    flow_cons_inner_nodes_16 -1
+    y_16_12    flow_cons_inner_nodes_12 1
+    y_16_13    OBJ        53.6
+    y_16_13    flow_cons_inner_nodes_16 -1
+    y_16_13    flow_cons_target 1
+    y_16_14    OBJ        17.72
+    y_16_14    flow_cons_inner_nodes_16 -1
+    y_16_14    flow_cons_inner_nodes_14 1
+    y_16_15    OBJ        53.01
+    y_16_15    flow_cons_inner_nodes_16 -1
+    y_16_15    flow_cons_inner_nodes_15 1
+    y_16_17    OBJ        65.19
+    y_16_17    flow_cons_inner_nodes_17 1
+    y_16_17    flow_cons_inner_nodes_16 -1
+    y_17_0     OBJ        62.3
+    y_17_0     flow_cons_inner_nodes_17 -1
+    y_17_0     flow_cons_inner_nodes_0 1
+    y_17_2     OBJ        62.24
+    y_17_2     flow_cons_inner_nodes_17 -1
+    y_17_2     flow_cons_inner_nodes_2 1
+    y_17_3     OBJ        70.83
+    y_17_3     flow_cons_inner_nodes_17 -1
+    y_17_3     flow_cons_inner_nodes_3 1
+    y_17_5     OBJ        66.07
+    y_17_5     flow_cons_inner_nodes_17 -1
+    y_17_5     flow_cons_inner_nodes_5 1
+    y_17_6     OBJ        48.76
+    y_17_6     flow_cons_inner_nodes_17 -1
+    y_17_6     flow_cons_inner_nodes_6 1
+    y_17_7     OBJ        19.8
+    y_17_7     flow_cons_inner_nodes_17 -1
+    y_17_7     flow_cons_inner_nodes_7 1
+    y_17_8     OBJ        39.05
+    y_17_8     flow_cons_inner_nodes_17 -1
+    y_17_8     flow_cons_inner_nodes_8 1
+    y_17_9     OBJ        32.57
+    y_17_9     flow_cons_inner_nodes_17 -1
+    y_17_9     flow_cons_inner_nodes_9 1
+    y_17_10    OBJ        56.32
+    y_17_10    flow_cons_inner_nodes_17 -1
+    y_17_10    flow_cons_inner_nodes_10 1
+    y_17_11    OBJ        51.09
+    y_17_11    flow_cons_inner_nodes_17 -1
+    y_17_11    flow_cons_inner_nodes_11 1
+    y_17_12    OBJ        14.32
+    y_17_12    flow_cons_inner_nodes_17 -1
+    y_17_12    flow_cons_inner_nodes_12 1
+    y_17_13    OBJ        56.08
+    y_17_13    flow_cons_inner_nodes_17 -1
+    y_17_13    flow_cons_target 1
+    y_17_14    OBJ        57.69
+    y_17_14    flow_cons_inner_nodes_17 -1
+    y_17_14    flow_cons_inner_nodes_14 1
+    y_17_15    OBJ        44.18
+    y_17_15    flow_cons_inner_nodes_17 -1
+    y_17_15    flow_cons_inner_nodes_15 1
+    y_17_16    OBJ        65.19
+    y_17_16    flow_cons_inner_nodes_17 -1
+    y_17_16    flow_cons_inner_nodes_16 1
+    MARKER    'MARKER'                 'INTEND'
+RHS
+    RHS       flow_cons_inner_nodes_0 -0
+    RHS       flow_cons_inner_nodes_1 -0
+    RHS       flow_cons_inner_nodes_2 -0
+    RHS       flow_cons_inner_nodes_3 -0
+    RHS       flow_cons_source 1
+    RHS       flow_cons_inner_nodes_5 -0
+    RHS       flow_cons_inner_nodes_6 -0
+    RHS       flow_cons_inner_nodes_7 -0
+    RHS       flow_cons_inner_nodes_8 -0
+    RHS       flow_cons_inner_nodes_9 -0
+    RHS       flow_cons_inner_nodes_10 -0
+    RHS       flow_cons_inner_nodes_11 -0
+    RHS       flow_cons_inner_nodes_12 -0
+    RHS       flow_cons_target 1
+    RHS       flow_cons_inner_nodes_14 -0
+    RHS       flow_cons_inner_nodes_15 -0
+    RHS       flow_cons_inner_nodes_16 -0
+    RHS       flow_cons_inner_nodes_17 -0
+BOUNDS
+ LI BND       y_0_2      0
+ UI BND       y_0_2      1
+ LI BND       y_0_3      0
+ UI BND       y_0_3      1
+ LI BND       y_0_5      0
+ UI BND       y_0_5      1
+ LI BND       y_0_6      0
+ UI BND       y_0_6      1
+ LI BND       y_0_7      0
+ UI BND       y_0_7      1
+ LI BND       y_0_8      0
+ UI BND       y_0_8      1
+ LI BND       y_0_9      0
+ UI BND       y_0_9      1
+ LI BND       y_0_12     0
+ UI BND       y_0_12     1
+ LI BND       y_0_13     0
+ UI BND       y_0_13     1
+ LI BND       y_0_14     0
+ UI BND       y_0_14     1
+ LI BND       y_0_15     0
+ UI BND       y_0_15     1
+ LI BND       y_0_16     0
+ UI BND       y_0_16     1
+ LI BND       y_0_17     0
+ UI BND       y_0_17     1
+ LI BND       y_1_2      0
+ UI BND       y_1_2      1
+ LI BND       y_1_3      0
+ UI BND       y_1_3      1
+ LI BND       y_1_4      0
+ UI BND       y_1_4      1
+ LI BND       y_1_6      0
+ UI BND       y_1_6      1
+ LI BND       y_1_8      0
+ UI BND       y_1_8      1
+ LI BND       y_1_9      0
+ UI BND       y_1_9      1
+ LI BND       y_1_10     0
+ UI BND       y_1_10     1
+ LI BND       y_1_11     0
+ UI BND       y_1_11     1
+ LI BND       y_1_16     0
+ UI BND       y_1_16     1
+ LI BND       y_2_0      0
+ UI BND       y_2_0      1
+ LI BND       y_2_1      0
+ UI BND       y_2_1      1
+ LI BND       y_2_3      0
+ UI BND       y_2_3      1
+ LI BND       y_2_5      0
+ UI BND       y_2_5      1
+ LI BND       y_2_6      0
+ UI BND       y_2_6      1
+ LI BND       y_2_8      0
+ UI BND       y_2_8      1
+ LI BND       y_2_9      0
+ UI BND       y_2_9      1
+ LI BND       y_2_10     0
+ UI BND       y_2_10     1
+ LI BND       y_2_11     0
+ UI BND       y_2_11     1
+ LI BND       y_2_12     0
+ UI BND       y_2_12     1
+ LI BND       y_2_13     0
+ UI BND       y_2_13     1
+ LI BND       y_2_14     0
+ UI BND       y_2_14     1
+ LI BND       y_2_15     0
+ UI BND       y_2_15     1
+ LI BND       y_2_16     0
+ UI BND       y_2_16     1
+ LI BND       y_2_17     0
+ UI BND       y_2_17     1
+ LI BND       y_3_0      0
+ UI BND       y_3_0      1
+ LI BND       y_3_1      0
+ UI BND       y_3_1      1
+ LI BND       y_3_2      0
+ UI BND       y_3_2      1
+ LI BND       y_3_4      0
+ UI BND       y_3_4      1
+ LI BND       y_3_5      0
+ UI BND       y_3_5      1
+ LI BND       y_3_6      0
+ UI BND       y_3_6      1
+ LI BND       y_3_8      0
+ UI BND       y_3_8      1
+ LI BND       y_3_9      0
+ UI BND       y_3_9      1
+ LI BND       y_3_10     0
+ UI BND       y_3_10     1
+ LI BND       y_3_11     0
+ UI BND       y_3_11     1
+ LI BND       y_3_12     0
+ UI BND       y_3_12     1
+ LI BND       y_3_14     0
+ UI BND       y_3_14     1
+ LI BND       y_3_15     0
+ UI BND       y_3_15     1
+ LI BND       y_3_16     0
+ UI BND       y_3_16     1
+ LI BND       y_3_17     0
+ UI BND       y_3_17     1
+ LI BND       y_4_1      0
+ UI BND       y_4_1      1
+ LI BND       y_4_3      0
+ UI BND       y_4_3      1
+ LI BND       y_4_6      0
+ UI BND       y_4_6      1
+ LI BND       y_4_8      0
+ UI BND       y_4_8      1
+ LI BND       y_4_9      0
+ UI BND       y_4_9      1
+ LI BND       y_4_10     0
+ UI BND       y_4_10     1
+ LI BND       y_4_11     0
+ UI BND       y_4_11     1
+ LI BND       y_4_16     0
+ UI BND       y_4_16     1
+ LI BND       y_5_0      0
+ UI BND       y_5_0      1
+ LI BND       y_5_2      0
+ UI BND       y_5_2      1
+ LI BND       y_5_3      0
+ UI BND       y_5_3      1
+ LI BND       y_5_6      0
+ UI BND       y_5_6      1
+ LI BND       y_5_8      0
+ UI BND       y_5_8      1
+ LI BND       y_5_9      0
+ UI BND       y_5_9      1
+ LI BND       y_5_10     0
+ UI BND       y_5_10     1
+ LI BND       y_5_12     0
+ UI BND       y_5_12     1
+ LI BND       y_5_13     0
+ UI BND       y_5_13     1
+ LI BND       y_5_14     0
+ UI BND       y_5_14     1
+ LI BND       y_5_15     0
+ UI BND       y_5_15     1
+ LI BND       y_5_16     0
+ UI BND       y_5_16     1
+ LI BND       y_5_17     0
+ UI BND       y_5_17     1
+ LI BND       y_6_0      0
+ UI BND       y_6_0      1
+ LI BND       y_6_1      0
+ UI BND       y_6_1      1
+ LI BND       y_6_2      0
+ UI BND       y_6_2      1
+ LI BND       y_6_3      0
+ UI BND       y_6_3      1
+ LI BND       y_6_4      0
+ UI BND       y_6_4      1
+ LI BND       y_6_5      0
+ UI BND       y_6_5      1
+ LI BND       y_6_7      0
+ UI BND       y_6_7      1
+ LI BND       y_6_8      0
+ UI BND       y_6_8      1
+ LI BND       y_6_9      0
+ UI BND       y_6_9      1
+ LI BND       y_6_10     0
+ UI BND       y_6_10     1
+ LI BND       y_6_11     0
+ UI BND       y_6_11     1
+ LI BND       y_6_12     0
+ UI BND       y_6_12     1
+ LI BND       y_6_14     0
+ UI BND       y_6_14     1
+ LI BND       y_6_15     0
+ UI BND       y_6_15     1
+ LI BND       y_6_16     0
+ UI BND       y_6_16     1
+ LI BND       y_6_17     0
+ UI BND       y_6_17     1
+ LI BND       y_7_0      0
+ UI BND       y_7_0      1
+ LI BND       y_7_6      0
+ UI BND       y_7_6      1
+ LI BND       y_7_8      0
+ UI BND       y_7_8      1
+ LI BND       y_7_9      0
+ UI BND       y_7_9      1
+ LI BND       y_7_10     0
+ UI BND       y_7_10     1
+ LI BND       y_7_11     0
+ UI BND       y_7_11     1
+ LI BND       y_7_12     0
+ UI BND       y_7_12     1
+ LI BND       y_7_13     0
+ UI BND       y_7_13     1
+ LI BND       y_7_14     0
+ UI BND       y_7_14     1
+ LI BND       y_7_15     0
+ UI BND       y_7_15     1
+ LI BND       y_7_17     0
+ UI BND       y_7_17     1
+ LI BND       y_8_0      0
+ UI BND       y_8_0      1
+ LI BND       y_8_1      0
+ UI BND       y_8_1      1
+ LI BND       y_8_2      0
+ UI BND       y_8_2      1
+ LI BND       y_8_3      0
+ UI BND       y_8_3      1
+ LI BND       y_8_4      0
+ UI BND       y_8_4      1
+ LI BND       y_8_5      0
+ UI BND       y_8_5      1
+ LI BND       y_8_6      0
+ UI BND       y_8_6      1
+ LI BND       y_8_7      0
+ UI BND       y_8_7      1
+ LI BND       y_8_9      0
+ UI BND       y_8_9      1
+ LI BND       y_8_10     0
+ UI BND       y_8_10     1
+ LI BND       y_8_11     0
+ UI BND       y_8_11     1
+ LI BND       y_8_12     0
+ UI BND       y_8_12     1
+ LI BND       y_8_13     0
+ UI BND       y_8_13     1
+ LI BND       y_8_14     0
+ UI BND       y_8_14     1
+ LI BND       y_8_15     0
+ UI BND       y_8_15     1
+ LI BND       y_8_16     0
+ UI BND       y_8_16     1
+ LI BND       y_8_17     0
+ UI BND       y_8_17     1
+ LI BND       y_9_0      0
+ UI BND       y_9_0      1
+ LI BND       y_9_1      0
+ UI BND       y_9_1      1
+ LI BND       y_9_2      0
+ UI BND       y_9_2      1
+ LI BND       y_9_3      0
+ UI BND       y_9_3      1
+ LI BND       y_9_4      0
+ UI BND       y_9_4      1
+ LI BND       y_9_5      0
+ UI BND       y_9_5      1
+ LI BND       y_9_6      0
+ UI BND       y_9_6      1
+ LI BND       y_9_7      0
+ UI BND       y_9_7      1
+ LI BND       y_9_8      0
+ UI BND       y_9_8      1
+ LI BND       y_9_10     0
+ UI BND       y_9_10     1
+ LI BND       y_9_11     0
+ UI BND       y_9_11     1
+ LI BND       y_9_12     0
+ UI BND       y_9_12     1
+ LI BND       y_9_13     0
+ UI BND       y_9_13     1
+ LI BND       y_9_14     0
+ UI BND       y_9_14     1
+ LI BND       y_9_15     0
+ UI BND       y_9_15     1
+ LI BND       y_9_16     0
+ UI BND       y_9_16     1
+ LI BND       y_9_17     0
+ UI BND       y_9_17     1
+ LI BND       y_10_1     0
+ UI BND       y_10_1     1
+ LI BND       y_10_2     0
+ UI BND       y_10_2     1
+ LI BND       y_10_3     0
+ UI BND       y_10_3     1
+ LI BND       y_10_4     0
+ UI BND       y_10_4     1
+ LI BND       y_10_5     0
+ UI BND       y_10_5     1
+ LI BND       y_10_6     0
+ UI BND       y_10_6     1
+ LI BND       y_10_7     0
+ UI BND       y_10_7     1
+ LI BND       y_10_8     0
+ UI BND       y_10_8     1
+ LI BND       y_10_9     0
+ UI BND       y_10_9     1
+ LI BND       y_10_11    0
+ UI BND       y_10_11    1
+ LI BND       y_10_12    0
+ UI BND       y_10_12    1
+ LI BND       y_10_14    0
+ UI BND       y_10_14    1
+ LI BND       y_10_16    0
+ UI BND       y_10_16    1
+ LI BND       y_10_17    0
+ UI BND       y_10_17    1
+ LI BND       y_11_1     0
+ UI BND       y_11_1     1
+ LI BND       y_11_2     0
+ UI BND       y_11_2     1
+ LI BND       y_11_3     0
+ UI BND       y_11_3     1
+ LI BND       y_11_4     0
+ UI BND       y_11_4     1
+ LI BND       y_11_6     0
+ UI BND       y_11_6     1
+ LI BND       y_11_7     0
+ UI BND       y_11_7     1
+ LI BND       y_11_8     0
+ UI BND       y_11_8     1
+ LI BND       y_11_9     0
+ UI BND       y_11_9     1
+ LI BND       y_11_10    0
+ UI BND       y_11_10    1
+ LI BND       y_11_12    0
+ UI BND       y_11_12    1
+ LI BND       y_11_14    0
+ UI BND       y_11_14    1
+ LI BND       y_11_16    0
+ UI BND       y_11_16    1
+ LI BND       y_11_17    0
+ UI BND       y_11_17    1
+ LI BND       y_12_0     0
+ UI BND       y_12_0     1
+ LI BND       y_12_2     0
+ UI BND       y_12_2     1
+ LI BND       y_12_3     0
+ UI BND       y_12_3     1
+ LI BND       y_12_5     0
+ UI BND       y_12_5     1
+ LI BND       y_12_6     0
+ UI BND       y_12_6     1
+ LI BND       y_12_7     0
+ UI BND       y_12_7     1
+ LI BND       y_12_8     0
+ UI BND       y_12_8     1
+ LI BND       y_12_9     0
+ UI BND       y_12_9     1
+ LI BND       y_12_10    0
+ UI BND       y_12_10    1
+ LI BND       y_12_11    0
+ UI BND       y_12_11    1
+ LI BND       y_12_13    0
+ UI BND       y_12_13    1
+ LI BND       y_12_14    0
+ UI BND       y_12_14    1
+ LI BND       y_12_15    0
+ UI BND       y_12_15    1
+ LI BND       y_12_16    0
+ UI BND       y_12_16    1
+ LI BND       y_12_17    0
+ UI BND       y_12_17    1
+ LI BND       y_13_0     0
+ UI BND       y_13_0     1
+ LI BND       y_13_2     0
+ UI BND       y_13_2     1
+ LI BND       y_13_5     0
+ UI BND       y_13_5     1
+ LI BND       y_13_7     0
+ UI BND       y_13_7     1
+ LI BND       y_13_8     0
+ UI BND       y_13_8     1
+ LI BND       y_13_9     0
+ UI BND       y_13_9     1
+ LI BND       y_13_12    0
+ UI BND       y_13_12    1
+ LI BND       y_13_14    0
+ UI BND       y_13_14    1
+ LI BND       y_13_15    0
+ UI BND       y_13_15    1
+ LI BND       y_13_16    0
+ UI BND       y_13_16    1
+ LI BND       y_13_17    0
+ UI BND       y_13_17    1
+ LI BND       y_14_0     0
+ UI BND       y_14_0     1
+ LI BND       y_14_2     0
+ UI BND       y_14_2     1
+ LI BND       y_14_3     0
+ UI BND       y_14_3     1
+ LI BND       y_14_5     0
+ UI BND       y_14_5     1
+ LI BND       y_14_6     0
+ UI BND       y_14_6     1
+ LI BND       y_14_7     0
+ UI BND       y_14_7     1
+ LI BND       y_14_8     0
+ UI BND       y_14_8     1
+ LI BND       y_14_9     0
+ UI BND       y_14_9     1
+ LI BND       y_14_10    0
+ UI BND       y_14_10    1
+ LI BND       y_14_11    0
+ UI BND       y_14_11    1
+ LI BND       y_14_12    0
+ UI BND       y_14_12    1
+ LI BND       y_14_13    0
+ UI BND       y_14_13    1
+ LI BND       y_14_15    0
+ UI BND       y_14_15    1
+ LI BND       y_14_16    0
+ UI BND       y_14_16    1
+ LI BND       y_14_17    0
+ UI BND       y_14_17    1
+ LI BND       y_15_0     0
+ UI BND       y_15_0     1
+ LI BND       y_15_2     0
+ UI BND       y_15_2     1
+ LI BND       y_15_3     0
+ UI BND       y_15_3     1
+ LI BND       y_15_5     0
+ UI BND       y_15_5     1
+ LI BND       y_15_6     0
+ UI BND       y_15_6     1
+ LI BND       y_15_7     0
+ UI BND       y_15_7     1
+ LI BND       y_15_8     0
+ UI BND       y_15_8     1
+ LI BND       y_15_9     0
+ UI BND       y_15_9     1
+ LI BND       y_15_12    0
+ UI BND       y_15_12    1
+ LI BND       y_15_13    0
+ UI BND       y_15_13    1
+ LI BND       y_15_14    0
+ UI BND       y_15_14    1
+ LI BND       y_15_16    0
+ UI BND       y_15_16    1
+ LI BND       y_15_17    0
+ UI BND       y_15_17    1
+ LI BND       y_16_0     0
+ UI BND       y_16_0     1
+ LI BND       y_16_1     0
+ UI BND       y_16_1     1
+ LI BND       y_16_2     0
+ UI BND       y_16_2     1
+ LI BND       y_16_3     0
+ UI BND       y_16_3     1
+ LI BND       y_16_4     0
+ UI BND       y_16_4     1
+ LI BND       y_16_5     0
+ UI BND       y_16_5     1
+ LI BND       y_16_6     0
+ UI BND       y_16_6     1
+ LI BND       y_16_8     0
+ UI BND       y_16_8     1
+ LI BND       y_16_9     0
+ UI BND       y_16_9     1
+ LI BND       y_16_10    0
+ UI BND       y_16_10    1
+ LI BND       y_16_11    0
+ UI BND       y_16_11    1
+ LI BND       y_16_12    0
+ UI BND       y_16_12    1
+ LI BND       y_16_13    0
+ UI BND       y_16_13    1
+ LI BND       y_16_14    0
+ UI BND       y_16_14    1
+ LI BND       y_16_15    0
+ UI BND       y_16_15    1
+ LI BND       y_16_17    0
+ UI BND       y_16_17    1
+ LI BND       y_17_0     0
+ UI BND       y_17_0     1
+ LI BND       y_17_2     0
+ UI BND       y_17_2     1
+ LI BND       y_17_3     0
+ UI BND       y_17_3     1
+ LI BND       y_17_5     0
+ UI BND       y_17_5     1
+ LI BND       y_17_6     0
+ UI BND       y_17_6     1
+ LI BND       y_17_7     0
+ UI BND       y_17_7     1
+ LI BND       y_17_8     0
+ UI BND       y_17_8     1
+ LI BND       y_17_9     0
+ UI BND       y_17_9     1
+ LI BND       y_17_10    0
+ UI BND       y_17_10    1
+ LI BND       y_17_11    0
+ UI BND       y_17_11    1
+ LI BND       y_17_12    0
+ UI BND       y_17_12    1
+ LI BND       y_17_13    0
+ UI BND       y_17_13    1
+ LI BND       y_17_14    0
+ UI BND       y_17_14    1
+ LI BND       y_17_15    0
+ UI BND       y_17_15    1
+ LI BND       y_17_16    0
+ UI BND       y_17_16    1
+ENDATA

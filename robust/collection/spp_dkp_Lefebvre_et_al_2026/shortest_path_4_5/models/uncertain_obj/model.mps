@@ -1,21 +1,21 @@
 NAME model
 ROWS
  N  OBJ
- E  flow_cons_inner_nodes_1
- E  flow_cons_inner_nodes_3
  E  flow_cons_source
+ E  flow_cons_inner_nodes_1
  E  flow_cons_target
+ E  flow_cons_inner_nodes_3
 COLUMNS
     MARKER    'MARKER'                 'INTORG'
     y_0_1      OBJ        62.8
-    y_0_1      flow_cons_source 1
     y_0_1      flow_cons_inner_nodes_1 1
+    y_0_1      flow_cons_source 1
     y_0_3      OBJ        24.08
-    y_0_3      flow_cons_source 1
     y_0_3      flow_cons_inner_nodes_3 1
+    y_0_3      flow_cons_source 1
     y_1_0      OBJ        62.8
-    y_1_0      flow_cons_source -1
     y_1_0      flow_cons_inner_nodes_1 -1
+    y_1_0      flow_cons_source -1
     y_1_2      OBJ        4.24
     y_1_2      flow_cons_target 1
     y_1_2      flow_cons_inner_nodes_1 -1
@@ -26,23 +26,23 @@ COLUMNS
     y_2_1      flow_cons_target -1
     y_2_1      flow_cons_inner_nodes_1 1
     y_2_3      OBJ        43.66
-    y_2_3      flow_cons_target -1
     y_2_3      flow_cons_inner_nodes_3 1
+    y_2_3      flow_cons_target -1
     y_3_0      OBJ        24.08
-    y_3_0      flow_cons_source -1
     y_3_0      flow_cons_inner_nodes_3 -1
+    y_3_0      flow_cons_source -1
     y_3_1      OBJ        39.85
     y_3_1      flow_cons_inner_nodes_3 -1
     y_3_1      flow_cons_inner_nodes_1 1
     y_3_2      OBJ        43.66
-    y_3_2      flow_cons_target 1
     y_3_2      flow_cons_inner_nodes_3 -1
+    y_3_2      flow_cons_target 1
     MARKER    'MARKER'                 'INTEND'
 RHS
-    RHS       flow_cons_inner_nodes_1 -0
-    RHS       flow_cons_inner_nodes_3 -0
     RHS       flow_cons_source 1
+    RHS       flow_cons_inner_nodes_1 -0
     RHS       flow_cons_target 1
+    RHS       flow_cons_inner_nodes_3 -0
 BOUNDS
  LI BND       y_0_1      0
  UI BND       y_0_1      1

@@ -2,13 +2,13 @@ NAME model
 ROWS
  N  OBJ
  E  flow_cons_inner_nodes_0
+ E  flow_cons_source
  E  flow_cons_inner_nodes_2
  E  flow_cons_inner_nodes_3
  E  flow_cons_inner_nodes_4
+ E  flow_cons_target
  E  flow_cons_inner_nodes_6
  E  flow_cons_inner_nodes_7
- E  flow_cons_source
- E  flow_cons_target
  G  epigraph
 COLUMNS
     z          OBJ        1
@@ -47,33 +47,33 @@ COLUMNS
     y_1_0      flow_cons_source 1
     y_1_0      flow_cons_inner_nodes_0 1
     y_1_2      OBJ        0
+    y_1_2      flow_cons_inner_nodes_2 1
     y_1_2      epigraph   -40.02
     y_1_2      flow_cons_source 1
-    y_1_2      flow_cons_inner_nodes_2 1
     y_1_3      OBJ        0
+    y_1_3      flow_cons_inner_nodes_3 1
     y_1_3      epigraph   -12
     y_1_3      flow_cons_source 1
-    y_1_3      flow_cons_inner_nodes_3 1
     y_1_4      OBJ        0
-    y_1_4      flow_cons_source 1
-    y_1_4      epigraph   -53.85
     y_1_4      flow_cons_inner_nodes_4 1
+    y_1_4      epigraph   -53.85
+    y_1_4      flow_cons_source 1
     y_1_6      OBJ        0
     y_1_6      epigraph   -53.49
-    y_1_6      flow_cons_source 1
     y_1_6      flow_cons_inner_nodes_6 1
+    y_1_6      flow_cons_source 1
     y_1_7      OBJ        0
+    y_1_7      flow_cons_inner_nodes_7 1
     y_1_7      epigraph   -60.07
     y_1_7      flow_cons_source 1
-    y_1_7      flow_cons_inner_nodes_7 1
     y_2_0      OBJ        0
     y_2_0      epigraph   -35
     y_2_0      flow_cons_inner_nodes_2 -1
     y_2_0      flow_cons_inner_nodes_0 1
     y_2_1      OBJ        0
+    y_2_1      flow_cons_inner_nodes_2 -1
     y_2_1      epigraph   -40.02
     y_2_1      flow_cons_source -1
-    y_2_1      flow_cons_inner_nodes_2 -1
     y_2_3      OBJ        0
     y_2_3      epigraph   -39.12
     y_2_3      flow_cons_inner_nodes_3 1
@@ -87,9 +87,9 @@ COLUMNS
     y_3_0      flow_cons_inner_nodes_3 -1
     y_3_0      flow_cons_inner_nodes_0 1
     y_3_1      OBJ        0
+    y_3_1      flow_cons_inner_nodes_3 -1
     y_3_1      epigraph   -12
     y_3_1      flow_cons_source -1
-    y_3_1      flow_cons_inner_nodes_3 -1
     y_3_2      OBJ        0
     y_3_2      epigraph   -39.12
     y_3_2      flow_cons_inner_nodes_3 -1
@@ -111,9 +111,9 @@ COLUMNS
     y_4_0      flow_cons_inner_nodes_4 -1
     y_4_0      flow_cons_inner_nodes_0 1
     y_4_1      OBJ        0
-    y_4_1      flow_cons_source -1
-    y_4_1      epigraph   -53.85
     y_4_1      flow_cons_inner_nodes_4 -1
+    y_4_1      epigraph   -53.85
+    y_4_1      flow_cons_source -1
     y_4_2      OBJ        0
     y_4_2      epigraph   -45.19
     y_4_2      flow_cons_inner_nodes_4 -1
@@ -123,91 +123,91 @@ COLUMNS
     y_4_3      flow_cons_inner_nodes_4 -1
     y_4_3      flow_cons_inner_nodes_3 1
     y_4_5      OBJ        0
-    y_4_5      flow_cons_target 1
     y_4_5      epigraph   -24.7
+    y_4_5      flow_cons_target 1
     y_4_5      flow_cons_inner_nodes_4 -1
     y_4_6      OBJ        0
-    y_4_6      flow_cons_inner_nodes_6 1
     y_4_6      epigraph   -39
+    y_4_6      flow_cons_inner_nodes_6 1
     y_4_6      flow_cons_inner_nodes_4 -1
     y_4_7      OBJ        0
-    y_4_7      flow_cons_inner_nodes_7 1
     y_4_7      epigraph   -19.72
+    y_4_7      flow_cons_inner_nodes_7 1
     y_4_7      flow_cons_inner_nodes_4 -1
     y_5_0      OBJ        0
     y_5_0      epigraph   -40.31
     y_5_0      flow_cons_target -1
     y_5_0      flow_cons_inner_nodes_0 1
     y_5_4      OBJ        0
-    y_5_4      flow_cons_target -1
     y_5_4      epigraph   -24.7
+    y_5_4      flow_cons_target -1
     y_5_4      flow_cons_inner_nodes_4 1
     y_5_6      OBJ        0
     y_5_6      epigraph   -37.8
-    y_5_6      flow_cons_target -1
     y_5_6      flow_cons_inner_nodes_6 1
+    y_5_6      flow_cons_target -1
     y_5_7      OBJ        0
     y_5_7      epigraph   -15.26
-    y_5_7      flow_cons_target -1
     y_5_7      flow_cons_inner_nodes_7 1
+    y_5_7      flow_cons_target -1
     y_6_0      OBJ        0
     y_6_0      epigraph   -58.31
     y_6_0      flow_cons_inner_nodes_6 -1
     y_6_0      flow_cons_inner_nodes_0 1
     y_6_1      OBJ        0
     y_6_1      epigraph   -53.49
-    y_6_1      flow_cons_source -1
     y_6_1      flow_cons_inner_nodes_6 -1
+    y_6_1      flow_cons_source -1
     y_6_3      OBJ        0
     y_6_3      epigraph   -42.49
     y_6_3      flow_cons_inner_nodes_6 -1
     y_6_3      flow_cons_inner_nodes_3 1
     y_6_4      OBJ        0
-    y_6_4      flow_cons_inner_nodes_6 -1
     y_6_4      epigraph   -39
+    y_6_4      flow_cons_inner_nodes_6 -1
     y_6_4      flow_cons_inner_nodes_4 1
     y_6_5      OBJ        0
     y_6_5      epigraph   -37.8
-    y_6_5      flow_cons_target 1
     y_6_5      flow_cons_inner_nodes_6 -1
+    y_6_5      flow_cons_target 1
     y_6_7      OBJ        0
-    y_6_7      epigraph   -24.17
     y_6_7      flow_cons_inner_nodes_7 1
+    y_6_7      epigraph   -24.17
     y_6_7      flow_cons_inner_nodes_6 -1
     y_7_0      OBJ        0
     y_7_0      epigraph   -39.4
     y_7_0      flow_cons_inner_nodes_7 -1
     y_7_0      flow_cons_inner_nodes_0 1
     y_7_1      OBJ        0
+    y_7_1      flow_cons_inner_nodes_7 -1
     y_7_1      epigraph   -60.07
     y_7_1      flow_cons_source -1
-    y_7_1      flow_cons_inner_nodes_7 -1
     y_7_3      OBJ        0
     y_7_3      epigraph   -48.09
     y_7_3      flow_cons_inner_nodes_7 -1
     y_7_3      flow_cons_inner_nodes_3 1
     y_7_4      OBJ        0
-    y_7_4      flow_cons_inner_nodes_7 -1
     y_7_4      epigraph   -19.72
+    y_7_4      flow_cons_inner_nodes_7 -1
     y_7_4      flow_cons_inner_nodes_4 1
     y_7_5      OBJ        0
     y_7_5      epigraph   -15.26
-    y_7_5      flow_cons_target 1
     y_7_5      flow_cons_inner_nodes_7 -1
+    y_7_5      flow_cons_target 1
     y_7_6      OBJ        0
-    y_7_6      epigraph   -24.17
     y_7_6      flow_cons_inner_nodes_7 -1
+    y_7_6      epigraph   -24.17
     y_7_6      flow_cons_inner_nodes_6 1
     MARKER    'MARKER'                 'INTEND'
 RHS
     RHS       flow_cons_inner_nodes_0 -0
+    RHS       flow_cons_source 1
     RHS       flow_cons_inner_nodes_2 -0
     RHS       flow_cons_inner_nodes_3 -0
     RHS       flow_cons_inner_nodes_4 -0
+    RHS       flow_cons_target 1
     RHS       flow_cons_inner_nodes_6 -0
     RHS       flow_cons_inner_nodes_7 -0
-    RHS       flow_cons_source 1
-    RHS       flow_cons_target 1
     RHS       epigraph   -0
 BOUNDS
  LI BND       y_0_1      0
@@ -303,5 +303,5 @@ BOUNDS
  LI BND       y_7_6      0
  UI BND       y_7_6      1
  LO BND       z          0
- UP BND       z          2178.242
+ UP BND       z          2700.3
 ENDATA

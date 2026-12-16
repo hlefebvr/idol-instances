@@ -9,12 +9,12 @@ COLUMNS
     z          epigraph   1
     MARKER    'MARKER'                 'INTORG'
     y_0_1      OBJ        0
-    y_0_1      flow_cons_target 1
     y_0_1      epigraph   -28.6
+    y_0_1      flow_cons_target 1
     y_0_1      flow_cons_source 1
     y_1_0      OBJ        0
-    y_1_0      flow_cons_target -1
     y_1_0      epigraph   -28.6
+    y_1_0      flow_cons_target -1
     y_1_0      flow_cons_source -1
     MARKER    'MARKER'                 'INTEND'
 RHS
@@ -27,5 +27,5 @@ BOUNDS
  LI BND       y_1_0      0
  UI BND       y_1_0      1
  LO BND       z          0
- UP BND       z          69.212
+ UP BND       z          85.8
 ENDATA

@@ -1,7 +1,7 @@
 Minimize
- obj: 0 y_0_1
+ obj: + 28.6 y_1_0 + 28.6 y_0_1
 Subject To
- primal_lower: + 11 u_1_0 + 77 u_0_1 - 4.03 y_1_0 - 32.14 y_0_1 <= 77
+ primal_lower: - 32.14 y_0_1 + 77 u_1_0 + 77 u_0_1 - 4.03 y_1_0 <= 77
 Bounds
  0 <= y_0_1 <= 1
  0 <= y_1_0 <= 1

@@ -4,10 +4,10 @@ ROWS
  E  flow_cons_inner_nodes_0
  E  flow_cons_inner_nodes_1
  E  flow_cons_inner_nodes_2
+ E  flow_cons_source
  E  flow_cons_inner_nodes_4
  E  flow_cons_inner_nodes_5
  E  flow_cons_inner_nodes_6
- E  flow_cons_source
  E  flow_cons_target
 COLUMNS
     MARKER    'MARKER'                 'INTORG'
@@ -81,11 +81,11 @@ COLUMNS
     y_3_2      flow_cons_source 1
     y_3_2      flow_cons_inner_nodes_2 1
     y_3_5      OBJ        43.68
-    y_3_5      flow_cons_source 1
     y_3_5      flow_cons_inner_nodes_5 1
+    y_3_5      flow_cons_source 1
     y_3_6      OBJ        14.76
-    y_3_6      flow_cons_source 1
     y_3_6      flow_cons_inner_nodes_6 1
+    y_3_6      flow_cons_source 1
     y_4_0      OBJ        26.25
     y_4_0      flow_cons_inner_nodes_4 -1
     y_4_0      flow_cons_inner_nodes_0 1
@@ -114,8 +114,8 @@ COLUMNS
     y_5_2      flow_cons_inner_nodes_5 -1
     y_5_2      flow_cons_inner_nodes_2 1
     y_5_3      OBJ        43.68
-    y_5_3      flow_cons_source -1
     y_5_3      flow_cons_inner_nodes_5 -1
+    y_5_3      flow_cons_source -1
     y_5_4      OBJ        47.68
     y_5_4      flow_cons_inner_nodes_5 -1
     y_5_4      flow_cons_inner_nodes_4 1
@@ -132,8 +132,8 @@ COLUMNS
     y_6_2      flow_cons_inner_nodes_6 -1
     y_6_2      flow_cons_inner_nodes_2 1
     y_6_3      OBJ        14.76
-    y_6_3      flow_cons_source -1
     y_6_3      flow_cons_inner_nodes_6 -1
+    y_6_3      flow_cons_source -1
     y_6_4      OBJ        53.34
     y_6_4      flow_cons_inner_nodes_6 -1
     y_6_4      flow_cons_inner_nodes_4 1
@@ -154,10 +154,10 @@ RHS
     RHS       flow_cons_inner_nodes_0 -0
     RHS       flow_cons_inner_nodes_1 -0
     RHS       flow_cons_inner_nodes_2 -0
+    RHS       flow_cons_source 1
     RHS       flow_cons_inner_nodes_4 -0
     RHS       flow_cons_inner_nodes_5 -0
     RHS       flow_cons_inner_nodes_6 -0
-    RHS       flow_cons_source 1
     RHS       flow_cons_target 1
 BOUNDS
  LI BND       y_0_1      0
