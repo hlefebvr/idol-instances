@@ -1,0 +1,393 @@
+NAME model
+ROWS
+ N  OBJ
+ E  flow_cons_inner_nodes_0
+ E  flow_cons_source
+ E  flow_cons_inner_nodes_2
+ E  flow_cons_inner_nodes_3
+ E  flow_cons_inner_nodes_4
+ E  flow_cons_target
+ E  flow_cons_inner_nodes_6
+ E  flow_cons_inner_nodes_7
+COLUMNS
+    MARKER    'MARKER'                 'INTORG'
+    y_0_1      OBJ        58.8
+    y_0_1      flow_cons_source -1
+    y_0_1      flow_cons_inner_nodes_0 -1
+    y_0_2      OBJ        35
+    y_0_2      flow_cons_inner_nodes_2 1
+    y_0_2      flow_cons_inner_nodes_0 -1
+    y_0_3      OBJ        50.45
+    y_0_3      flow_cons_inner_nodes_3 1
+    y_0_3      flow_cons_inner_nodes_0 -1
+    y_0_4      OBJ        19.92
+    y_0_4      flow_cons_inner_nodes_4 1
+    y_0_4      flow_cons_inner_nodes_0 -1
+    y_0_5      OBJ        40.31
+    y_0_5      flow_cons_target 1
+    y_0_5      flow_cons_inner_nodes_0 -1
+    y_0_6      OBJ        58.31
+    y_0_6      flow_cons_inner_nodes_6 1
+    y_0_6      flow_cons_inner_nodes_0 -1
+    y_0_7      OBJ        39.4
+    y_0_7      flow_cons_inner_nodes_7 1
+    y_0_7      flow_cons_inner_nodes_0 -1
+    y_1_0      OBJ        58.8
+    y_1_0      flow_cons_source 1
+    y_1_0      flow_cons_inner_nodes_0 1
+    y_1_2      OBJ        40.02
+    y_1_2      flow_cons_inner_nodes_2 1
+    y_1_2      flow_cons_source 1
+    y_1_3      OBJ        12
+    y_1_3      flow_cons_inner_nodes_3 1
+    y_1_3      flow_cons_source 1
+    y_1_4      OBJ        53.85
+    y_1_4      flow_cons_inner_nodes_4 1
+    y_1_4      flow_cons_source 1
+    y_1_6      OBJ        53.49
+    y_1_6      flow_cons_inner_nodes_6 1
+    y_1_6      flow_cons_source 1
+    y_1_7      OBJ        60.07
+    y_1_7      flow_cons_inner_nodes_7 1
+    y_1_7      flow_cons_source 1
+    y_2_0      OBJ        35
+    y_2_0      flow_cons_inner_nodes_2 -1
+    y_2_0      flow_cons_inner_nodes_0 1
+    y_2_1      OBJ        40.02
+    y_2_1      flow_cons_inner_nodes_2 -1
+    y_2_1      flow_cons_source -1
+    y_2_3      OBJ        39.12
+    y_2_3      flow_cons_inner_nodes_3 1
+    y_2_3      flow_cons_inner_nodes_2 -1
+    y_2_4      OBJ        45.19
+    y_2_4      flow_cons_inner_nodes_4 1
+    y_2_4      flow_cons_inner_nodes_2 -1
+    y_3_0      OBJ        50.45
+    y_3_0      flow_cons_inner_nodes_3 -1
+    y_3_0      flow_cons_inner_nodes_0 1
+    y_3_1      OBJ        12
+    y_3_1      flow_cons_inner_nodes_3 -1
+    y_3_1      flow_cons_source -1
+    y_3_2      OBJ        39.12
+    y_3_2      flow_cons_inner_nodes_3 -1
+    y_3_2      flow_cons_inner_nodes_2 1
+    y_3_4      OBJ        42.94
+    y_3_4      flow_cons_inner_nodes_4 1
+    y_3_4      flow_cons_inner_nodes_3 -1
+    y_3_6      OBJ        42.49
+    y_3_6      flow_cons_inner_nodes_6 1
+    y_3_6      flow_cons_inner_nodes_3 -1
+    y_3_7      OBJ        48.09
+    y_3_7      flow_cons_inner_nodes_7 1
+    y_3_7      flow_cons_inner_nodes_3 -1
+    y_4_0      OBJ        19.92
+    y_4_0      flow_cons_inner_nodes_4 -1
+    y_4_0      flow_cons_inner_nodes_0 1
+    y_4_1      OBJ        53.85
+    y_4_1      flow_cons_inner_nodes_4 -1
+    y_4_1      flow_cons_source -1
+    y_4_2      OBJ        45.19
+    y_4_2      flow_cons_inner_nodes_4 -1
+    y_4_2      flow_cons_inner_nodes_2 1
+    y_4_3      OBJ        42.94
+    y_4_3      flow_cons_inner_nodes_4 -1
+    y_4_3      flow_cons_inner_nodes_3 1
+    y_4_5      OBJ        24.7
+    y_4_5      flow_cons_target 1
+    y_4_5      flow_cons_inner_nodes_4 -1
+    y_4_6      OBJ        39
+    y_4_6      flow_cons_inner_nodes_6 1
+    y_4_6      flow_cons_inner_nodes_4 -1
+    y_4_7      OBJ        19.72
+    y_4_7      flow_cons_inner_nodes_7 1
+    y_4_7      flow_cons_inner_nodes_4 -1
+    y_5_0      OBJ        40.31
+    y_5_0      flow_cons_target -1
+    y_5_0      flow_cons_inner_nodes_0 1
+    y_5_4      OBJ        24.7
+    y_5_4      flow_cons_target -1
+    y_5_4      flow_cons_inner_nodes_4 1
+    y_5_6      OBJ        37.8
+    y_5_6      flow_cons_inner_nodes_6 1
+    y_5_6      flow_cons_target -1
+    y_5_7      OBJ        15.26
+    y_5_7      flow_cons_inner_nodes_7 1
+    y_5_7      flow_cons_target -1
+    y_6_0      OBJ        58.31
+    y_6_0      flow_cons_inner_nodes_6 -1
+    y_6_0      flow_cons_inner_nodes_0 1
+    y_6_1      OBJ        53.49
+    y_6_1      flow_cons_inner_nodes_6 -1
+    y_6_1      flow_cons_source -1
+    y_6_3      OBJ        42.49
+    y_6_3      flow_cons_inner_nodes_6 -1
+    y_6_3      flow_cons_inner_nodes_3 1
+    y_6_4      OBJ        39
+    y_6_4      flow_cons_inner_nodes_6 -1
+    y_6_4      flow_cons_inner_nodes_4 1
+    y_6_5      OBJ        37.8
+    y_6_5      flow_cons_inner_nodes_6 -1
+    y_6_5      flow_cons_target 1
+    y_6_7      OBJ        24.17
+    y_6_7      flow_cons_inner_nodes_7 1
+    y_6_7      flow_cons_inner_nodes_6 -1
+    y_7_0      OBJ        39.4
+    y_7_0      flow_cons_inner_nodes_7 -1
+    y_7_0      flow_cons_inner_nodes_0 1
+    y_7_1      OBJ        60.07
+    y_7_1      flow_cons_inner_nodes_7 -1
+    y_7_1      flow_cons_source -1
+    y_7_3      OBJ        48.09
+    y_7_3      flow_cons_inner_nodes_7 -1
+    y_7_3      flow_cons_inner_nodes_3 1
+    y_7_4      OBJ        19.72
+    y_7_4      flow_cons_inner_nodes_7 -1
+    y_7_4      flow_cons_inner_nodes_4 1
+    y_7_5      OBJ        15.26
+    y_7_5      flow_cons_inner_nodes_7 -1
+    y_7_5      flow_cons_target 1
+    y_7_6      OBJ        24.17
+    y_7_6      flow_cons_inner_nodes_7 -1
+    y_7_6      flow_cons_inner_nodes_6 1
+    x_0_1      OBJ        4
+    x_0_2      OBJ        4
+    x_0_3      OBJ        4
+    x_0_4      OBJ        4
+    x_0_5      OBJ        4
+    x_0_6      OBJ        4
+    x_0_7      OBJ        4
+    x_1_0      OBJ        4
+    x_1_2      OBJ        4
+    x_1_3      OBJ        4
+    x_1_4      OBJ        4
+    x_1_6      OBJ        4
+    x_1_7      OBJ        4
+    x_2_0      OBJ        4
+    x_2_1      OBJ        4
+    x_2_3      OBJ        4
+    x_2_4      OBJ        4
+    x_3_0      OBJ        4
+    x_3_1      OBJ        4
+    x_3_2      OBJ        4
+    x_3_4      OBJ        4
+    x_3_6      OBJ        4
+    x_3_7      OBJ        4
+    x_4_0      OBJ        4
+    x_4_1      OBJ        4
+    x_4_2      OBJ        4
+    x_4_3      OBJ        4
+    x_4_5      OBJ        4
+    x_4_6      OBJ        4
+    x_4_7      OBJ        4
+    x_5_0      OBJ        4
+    x_5_4      OBJ        4
+    x_5_6      OBJ        4
+    x_5_7      OBJ        4
+    x_6_0      OBJ        4
+    x_6_1      OBJ        4
+    x_6_3      OBJ        4
+    x_6_4      OBJ        4
+    x_6_5      OBJ        4
+    x_6_7      OBJ        4
+    x_7_0      OBJ        4
+    x_7_1      OBJ        4
+    x_7_3      OBJ        4
+    x_7_4      OBJ        4
+    x_7_5      OBJ        4
+    x_7_6      OBJ        4
+    MARKER    'MARKER'                 'INTEND'
+RHS
+    RHS       flow_cons_inner_nodes_0 -0
+    RHS       flow_cons_source 1
+    RHS       flow_cons_inner_nodes_2 -0
+    RHS       flow_cons_inner_nodes_3 -0
+    RHS       flow_cons_inner_nodes_4 -0
+    RHS       flow_cons_target 1
+    RHS       flow_cons_inner_nodes_6 -0
+    RHS       flow_cons_inner_nodes_7 -0
+BOUNDS
+ LI BND       y_0_1      0
+ UI BND       y_0_1      1
+ LI BND       y_0_2      0
+ UI BND       y_0_2      1
+ LI BND       y_0_3      0
+ UI BND       y_0_3      1
+ LI BND       y_0_4      0
+ UI BND       y_0_4      1
+ LI BND       y_0_5      0
+ UI BND       y_0_5      1
+ LI BND       y_0_6      0
+ UI BND       y_0_6      1
+ LI BND       y_0_7      0
+ UI BND       y_0_7      1
+ LI BND       y_1_0      0
+ UI BND       y_1_0      1
+ LI BND       y_1_2      0
+ UI BND       y_1_2      1
+ LI BND       y_1_3      0
+ UI BND       y_1_3      1
+ LI BND       y_1_4      0
+ UI BND       y_1_4      1
+ LI BND       y_1_6      0
+ UI BND       y_1_6      1
+ LI BND       y_1_7      0
+ UI BND       y_1_7      1
+ LI BND       y_2_0      0
+ UI BND       y_2_0      1
+ LI BND       y_2_1      0
+ UI BND       y_2_1      1
+ LI BND       y_2_3      0
+ UI BND       y_2_3      1
+ LI BND       y_2_4      0
+ UI BND       y_2_4      1
+ LI BND       y_3_0      0
+ UI BND       y_3_0      1
+ LI BND       y_3_1      0
+ UI BND       y_3_1      1
+ LI BND       y_3_2      0
+ UI BND       y_3_2      1
+ LI BND       y_3_4      0
+ UI BND       y_3_4      1
+ LI BND       y_3_6      0
+ UI BND       y_3_6      1
+ LI BND       y_3_7      0
+ UI BND       y_3_7      1
+ LI BND       y_4_0      0
+ UI BND       y_4_0      1
+ LI BND       y_4_1      0
+ UI BND       y_4_1      1
+ LI BND       y_4_2      0
+ UI BND       y_4_2      1
+ LI BND       y_4_3      0
+ UI BND       y_4_3      1
+ LI BND       y_4_5      0
+ UI BND       y_4_5      1
+ LI BND       y_4_6      0
+ UI BND       y_4_6      1
+ LI BND       y_4_7      0
+ UI BND       y_4_7      1
+ LI BND       y_5_0      0
+ UI BND       y_5_0      1
+ LI BND       y_5_4      0
+ UI BND       y_5_4      1
+ LI BND       y_5_6      0
+ UI BND       y_5_6      1
+ LI BND       y_5_7      0
+ UI BND       y_5_7      1
+ LI BND       y_6_0      0
+ UI BND       y_6_0      1
+ LI BND       y_6_1      0
+ UI BND       y_6_1      1
+ LI BND       y_6_3      0
+ UI BND       y_6_3      1
+ LI BND       y_6_4      0
+ UI BND       y_6_4      1
+ LI BND       y_6_5      0
+ UI BND       y_6_5      1
+ LI BND       y_6_7      0
+ UI BND       y_6_7      1
+ LI BND       y_7_0      0
+ UI BND       y_7_0      1
+ LI BND       y_7_1      0
+ UI BND       y_7_1      1
+ LI BND       y_7_3      0
+ UI BND       y_7_3      1
+ LI BND       y_7_4      0
+ UI BND       y_7_4      1
+ LI BND       y_7_5      0
+ UI BND       y_7_5      1
+ LI BND       y_7_6      0
+ UI BND       y_7_6      1
+ LI BND       x_0_1      0
+ UI BND       x_0_1      1
+ LI BND       x_0_2      0
+ UI BND       x_0_2      1
+ LI BND       x_0_3      0
+ UI BND       x_0_3      1
+ LI BND       x_0_4      0
+ UI BND       x_0_4      1
+ LI BND       x_0_5      0
+ UI BND       x_0_5      1
+ LI BND       x_0_6      0
+ UI BND       x_0_6      1
+ LI BND       x_0_7      0
+ UI BND       x_0_7      1
+ LI BND       x_1_0      0
+ UI BND       x_1_0      1
+ LI BND       x_1_2      0
+ UI BND       x_1_2      1
+ LI BND       x_1_3      0
+ UI BND       x_1_3      1
+ LI BND       x_1_4      0
+ UI BND       x_1_4      1
+ LI BND       x_1_6      0
+ UI BND       x_1_6      1
+ LI BND       x_1_7      0
+ UI BND       x_1_7      1
+ LI BND       x_2_0      0
+ UI BND       x_2_0      1
+ LI BND       x_2_1      0
+ UI BND       x_2_1      1
+ LI BND       x_2_3      0
+ UI BND       x_2_3      1
+ LI BND       x_2_4      0
+ UI BND       x_2_4      1
+ LI BND       x_3_0      0
+ UI BND       x_3_0      1
+ LI BND       x_3_1      0
+ UI BND       x_3_1      1
+ LI BND       x_3_2      0
+ UI BND       x_3_2      1
+ LI BND       x_3_4      0
+ UI BND       x_3_4      1
+ LI BND       x_3_6      0
+ UI BND       x_3_6      1
+ LI BND       x_3_7      0
+ UI BND       x_3_7      1
+ LI BND       x_4_0      0
+ UI BND       x_4_0      1
+ LI BND       x_4_1      0
+ UI BND       x_4_1      1
+ LI BND       x_4_2      0
+ UI BND       x_4_2      1
+ LI BND       x_4_3      0
+ UI BND       x_4_3      1
+ LI BND       x_4_5      0
+ UI BND       x_4_5      1
+ LI BND       x_4_6      0
+ UI BND       x_4_6      1
+ LI BND       x_4_7      0
+ UI BND       x_4_7      1
+ LI BND       x_5_0      0
+ UI BND       x_5_0      1
+ LI BND       x_5_4      0
+ UI BND       x_5_4      1
+ LI BND       x_5_6      0
+ UI BND       x_5_6      1
+ LI BND       x_5_7      0
+ UI BND       x_5_7      1
+ LI BND       x_6_0      0
+ UI BND       x_6_0      1
+ LI BND       x_6_1      0
+ UI BND       x_6_1      1
+ LI BND       x_6_3      0
+ UI BND       x_6_3      1
+ LI BND       x_6_4      0
+ UI BND       x_6_4      1
+ LI BND       x_6_5      0
+ UI BND       x_6_5      1
+ LI BND       x_6_7      0
+ UI BND       x_6_7      1
+ LI BND       x_7_0      0
+ UI BND       x_7_0      1
+ LI BND       x_7_1      0
+ UI BND       x_7_1      1
+ LI BND       x_7_3      0
+ UI BND       x_7_3      1
+ LI BND       x_7_4      0
+ UI BND       x_7_4      1
+ LI BND       x_7_5      0
+ UI BND       x_7_5      1
+ LI BND       x_7_6      0
+ UI BND       x_7_6      1
+ENDATA

@@ -1,0 +1,2 @@
+add_executable(spp_db_Lefebvre_et_al_2025 main.cpp)
+target_link_libraries(spp_db_Lefebvre_et_al_2025 PUBLIC idol)
