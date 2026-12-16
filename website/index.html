@@ -75,16 +75,21 @@
     .cls .sw { width: 12px; height: 12px; border-radius: 4px; flex: none; }
     .cls .n { margin-left: auto; font-weight: 600; color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
     .cls .formula { overflow-x: auto; overflow-y: hidden; margin: .4rem 0 .2rem; }
-    .cls .formula .katex { font-size: 1em; }
+    .cls .formula { margin: .8rem 0 .5rem; }
+    .cls .formula .katex { font-size: 1.35em; }
     .cls p { color: var(--muted); font-size: .92rem; margin: 0; }
 
     .coll-list { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); overflow: hidden; margin-bottom: 3.5rem; }
     .coll-row {
-      display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.5fr) 130px 170px;
+      display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.5fr) 130px 210px;
       gap: 1.2rem; align-items: center; padding: .95rem 1.2rem; border-top: 1px solid var(--line-2); color: inherit;
       transition: background .12s;
     }
     .coll-row:first-child { border-top: none; }
+    .coll-row.head { padding-top: .6rem; padding-bottom: .6rem; background: var(--surface-2); font-size: .72rem; font-weight: 700;
+      color: var(--muted); text-transform: uppercase; letter-spacing: .07em; }
+    .coll-row.head:hover { background: var(--surface-2); }
+    .coll-row .cnt .num { white-space: nowrap; min-width: 4.6em; text-align: right; }
     .coll-row:hover { background: var(--surface-2); color: inherit; }
     .coll-row .t { font-weight: 600; color: var(--fg); }
     .coll-row .a { color: var(--muted); font-size: .88rem; }
@@ -211,16 +216,27 @@ loadIndex().then(index => {
     el.querySelector(".n").innerHTML = `<a href="instances.html#class=${cls}">${counts[cls].toLocaleString()} →</a>`;
   });
 
-  const max = Math.max(...index.collections.map(c => c.n_instances));
-  document.getElementById("collections").innerHTML = index.collections.map(c => {
+  // an instance is solved when all its (model, uncertainty set) combinations are solved to optimality
+  const solved = {};
+  const byInstance = {};
+  for (const r of rows) (byInstance[key(r)] ||= []).push(r);
+  for (const [k, rs] of Object.entries(byInstance)) {
+    if (rs.every(r => r.status === "optimal")) solved[rs[0].collection] = (solved[rs[0].collection] || 0) + 1;
+  }
+  document.getElementById("collections").innerHTML =
+    `<div class="coll-row head"><div>Application</div><div>Collection</div><div>Class</div><div>Solved to optimality</div></div>` +
+    index.collections.map(c => {
     const ref = c.references[0];
     const color = CLASS_COLORS[c.classes[0]] || "#64748b";
+    const k = solved[c.name] || 0;
     return `<a class="coll-row" href="collections.html#${encodeURIComponent(c.name)}">
       <div><div class="t">${escapeHtml(c.application_name || c.application)}</div>
         <div class="a">${escapeHtml(ref ? `${ref.authors} (${ref.year})` : c.title)}</div></div>
       <div class="mono a" style="font-size:.8rem">${escapeHtml(c.name)}</div>
       <div>${c.classes.map(classBadge).join(" ")}</div>
-      <div class="cnt"><div class="track"><div class="fill" style="width:${100 * c.n_instances / max}%;background:${color}"></div></div>${c.n_instances}</div>
+      <div class="cnt" title="${k} of ${c.n_instances} instances solved to optimality for all models and uncertainty sets">
+        <div class="track"><div class="fill" style="width:${100 * k / c.n_instances}%;background:${color}"></div></div>
+        <span class="num">${k} / ${c.n_instances}</span></div>
     </a>`;
   }).join("");
 });
