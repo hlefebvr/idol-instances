@@ -1,0 +1,22 @@
+title = "UFLP with facility disruptions (Cheng et al., 2021)"
+application = "uflp"
+application_name = "Uncapacitated facility location with facility disruptions"
+summary = "Facilities are opened in the first stage; up to Gamma of them are disrupted; customers are then served by open, non-disrupted facilities or penalized."
+provenance = "exact"
+provenance_note = "Raw data files Cap_F<F>_C<C> are those of Cheng et al. (2021). The unit penalty is the d-quantile of the transportation costs, d in {0.8, 1} (suffix _d80, _d100). TODO: confirm that d and the values of Gamma match the paper."
+
+[[references]]
+role = "source"
+authors = "C. Cheng, Y. Adulyasak, L.-M. Rousseau"
+title = "Robust facility location under disruptions"
+venue = "INFORMS Journal on Optimization"
+year = 2021
+doi = "10.1287/ijoo.2021.0054"
+
+[models.uncertain_rhs]
+description = "Disruptions enter the right-hand side: y_ij <= 1 - u_i."
+complete_recourse = true
+
+[models.uncertain_technology_matrix]
+description = "Disruptions multiply the first-stage decision: y_ij <= x_i (1 - u_i)."
+complete_recourse = true

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Collections · idol-instances</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script src="assets/common.js"></script>
+</head>
+<body>
+<main class="narrow">
+  <h1>Collections</h1>
+  <p class="lead">
+    A collection gathers the instances of one paper. Each instance comes with one or several models
+    (where the uncertainty enters the problem) and one or several uncertainty sets.
+  </p>
+  <div id="toc"></div>
+  <div id="collections"><p>Loading…</p></div>
+</main>
+<script>
+// GitHub-flavoured math: ```math blocks become display math, $$...$$ and $...$ are kept for KaTeX.
+function renderMarkdown(md) {
+  const blocks = [];
+  const protect = s => { blocks.push(s); return `@@MATH${blocks.length - 1}@@`; };
+  md = md.replace(/```math\n([\s\S]*?)```/g, (_, m) => protect(`$$${m}$$`))
+         .replace(/\$\$([\s\S]*?)\$\$/g, (all) => protect(all))
+         .replace(/\$([^$\n]+?)\$/g, (all) => protect(all));
+  let html = window.marked ? marked.parse(md) : `<pre>${escapeHtml(md)}</pre>`;
+  return html.replace(/@@MATH(\d+)@@/g, (_, i) => escapeHtml(blocks[+i]));
+}
+
+function modelTable(coll) {
+  return `<table class="plain"><thead><tr><th>Model</th><th>Description</th><th>Complete recourse</th></tr></thead><tbody>${
+    Object.entries(coll.models).map(([name, m]) =>
+      `<tr><td><code>${escapeHtml(name)}</code></td><td>${escapeHtml(m.description || "")}</td><td>${fmtBool(m.complete_recourse ?? null)}</td></tr>`).join("")
+  }</tbody></table>`;
+}
+
+loadIndex().then(index => {
+  document.getElementById("toc").innerHTML = `<table class="plain">
+    <thead><tr><th>Collection</th><th>Application</th><th>Class</th><th class="num">Instances</th><th>Provenance</th></tr></thead>
+    <tbody>${index.collections.map(c => `<tr>
+      <td><a href="#${escapeHtml(c.name)}">${escapeHtml(c.name)}</a></td>
+      <td>${escapeHtml(c.application)}</td>
+      <td>${c.classes.map(classBadge).join(" ")}</td>
+      <td class="num">${c.n_instances}</td>
+      <td>${provenanceBadge(c.provenance)}</td></tr>`).join("")}</tbody></table>`;
+
+  document.getElementById("collections").innerHTML = index.collections.map(c => `
+    <section class="card" id="${escapeHtml(c.name)}">
+      <h3>${escapeHtml(c.title)}</h3>
+      <p>${c.classes.map(classBadge).join(" ")} ${provenanceBadge(c.provenance)} <code>${escapeHtml(c.name)}</code></p>
+      <p>${escapeHtml(c.summary)}</p>
+      <dl class="kv">
+        <dt>Application</dt><dd>${escapeHtml(c.application_name || c.application)}</dd>
+        <dt>Instances</dt><dd>${c.n_instances} instances, ${c.n_rows} rows ·
+          <a href="instances.html#collection=${encodeURIComponent(c.name)}">browse</a> ·
+          <a href="downloads/${encodeURIComponent(c.name)}.tar.gz">download</a> ·
+          <a href="${index.meta.source_url}/${encodeURIComponent(c.name)}">GitHub</a></dd>
+        <dt>Uncertainty sets</dt><dd>${c.uncertainty_families.map(escapeHtml).join(", ")}</dd>
+        <dt>Provenance</dt><dd>${escapeHtml(c.provenance_label)}. <span class="hint">${escapeHtml(c.provenance_note)}</span></dd>
+        <dt>References</dt><dd><ul class="refs">${c.references.map(r => `<li>${formatReference(r)} <span class="hint">(${escapeHtml(r.role)})</span></li>`).join("") || '<li class="na">to be added</li>'}</ul></dd>
+      </dl>
+      ${modelTable(c)}
+      ${c.readme ? `<details class="readme"><summary>Description of the models</summary>${renderMarkdown(c.readme)}</details>` : ""}
+    </section>`).join("");
+
+  if (window.renderMathInElement) {
+    renderMathInElement(document.getElementById("collections"), {
+      delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }],
+      throwOnError: false,
+    });
+  }
+  if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+});
+</script>
+</body>
+</html>

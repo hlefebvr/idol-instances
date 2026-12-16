@@ -1,0 +1,12 @@
+title = "Shortest path with decision-dependent knapsack uncertainty (Lefebvre et al., 2026)"
+application = "spp"
+application_name = "Shortest path with decision-dependent uncertainty"
+summary = "Static robust shortest path in which the arc costs deviate; the set of possible deviations is a knapsack set whose capacity depends on the chosen path."
+provenance = "exact"
+provenance_note = "TODO: add the reference paper and confirm the provenance."
+
+[models.uncertain_obj]
+description = "The arc-cost deviations enter the objective function."
+
+[models.uncertain_matrix]
+description = "Epigraph reformulation: the arc-cost deviations enter the constraint matrix."

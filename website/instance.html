@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Instance · idol-instances</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/common.js"></script>
+</head>
+<body>
+<main id="content"><p>Loading…</p></main>
+<script>
+function fmtKinds(c, b, i) {
+  const parts = [];
+  if (c) parts.push(`${c} C`);
+  if (b) parts.push(`${b} B`);
+  if (i) parts.push(`${i} I`);
+  return parts.join(", ");
+}
+
+Promise.all([loadIndex(), loadInstances()]).then(([index, instances]) => {
+  const id = decodeURIComponent(location.hash.slice(1));
+  const [collName, instName] = id.split("/");
+  const inst = instances[id];
+  const coll = index.collectionsByName[collName];
+  const main = document.getElementById("content");
+  if (!inst || !coll) {
+    main.innerHTML = `<h1>Instance not found</h1><p><a href="instances.html">Back to the instances</a></p>`;
+    return;
+  }
+  document.title = `${instName} · idol-instances`;
+  const rows = index.records.filter(r => r.collection === collName && r.instance === instName);
+  const byModel = {};
+  for (const r of rows) (byModel[r.model] ||= []).push(r);
+  const meta = index.meta;
+  const folder = `${meta.source_url}/${collName}/${instName}`;
+  const raw = `${meta.raw_url}/${collName}/${instName}`;
+  const fileLink = f => `<a href="${raw}/${f}" title="view raw file">${escapeHtml(f.split("/").pop())}</a>`;
+
+  const classes = [...new Set(rows.map(r => r.class))];
+  const models = inst.models.map(m => {
+    const r = byModel[m][0];
+    const desc = (coll.models[m] || {}).description || "";
+    const files = inst.files.filter(f => f.startsWith(`models/${m}/`));
+    return `<tr>
+      <td><strong>${escapeHtml(m)}</strong><br><span class="hint">${escapeHtml(desc)}</span></td>
+      <td>${classBadge(r.class)}</td>
+      <td class="num">${r.n_x}<br><span class="hint">${fmtKinds(r.n_x_c, r.n_x_b, r.n_x_i)}</span></td>
+      <td class="num">${r.m_x}${r.m_x_eq ? `<br><span class="hint">${r.m_x_eq} =</span>` : ""}</td>
+      <td class="num">${r.n_y}<br><span class="hint">${fmtKinds(r.n_y_c, r.n_y_b, r.n_y_i)}</span></td>
+      <td class="num">${r.m_y}${r.m_y_eq ? `<br><span class="hint">${r.m_y_eq} =</span>` : ""}</td>
+      <td>${uncertaintyLocation(r)}</td>
+      <td>${fmtBool(r.complete_recourse)}</td>
+      <td>${fmtBool(r.big_m)}</td>
+      <td>${files.map(fileLink).join("<br>")}</td>
+    </tr>`;
+  }).join("");
+
+  const sets = inst.uncertainty_sets.map(s => {
+    const param = s.family === "budgeted" ? `Γ = ${s.param}` : s.family === "box" ? `[${s.param[0]}, ${s.param[1]}]` : "";
+    return `<tr>
+      <td>${fileLink(`uncertainty_sets/${s.file}`)}</td>
+      <td>${escapeHtml(s.family)}</td>
+      <td>${escapeHtml(param)}</td>
+      <td class="num">${s.n_u}<br><span class="hint">${fmtKinds(s.n_u_c, s.n_u_b, s.n_u_i)}</span></td>
+      <td class="num">${s.m_u}</td>
+    </tr>`;
+  }).join("");
+
+  const results = rows.map(r => {
+    const objs = r.best_objective || [];
+    const labels = r.unc_family === "budgeted" ? r.unc_params.map(g => `Γ = ${g}`)
+                 : r.unc_family === "box" ? r.unc_params.map(([l, u]) => `[${l}, ${u}]`) : [r.unc_family];
+    return labels.map((label, i) => `<tr>
+        <td>${escapeHtml(r.model)}</td><td>${escapeHtml(r.unc_family)}</td><td>${escapeHtml(label)}</td>
+        <td>${r.decision_dependent ? '<span class="badge">decision-dependent</span>' : ""}</td>
+        <td>${objs[i] ?? '<span class="na">unknown</span>'}</td>
+      </tr>`).join("");
+  }).join("");
+
+  const firstModel = inst.models[0];
+  const firstSet = inst.uncertainty_sets[0];
+  const hasAux = inst.files.includes(`models/${firstModel}/stages.aux`);
+  const command = `idol_cl robust solve models/${firstModel}/model.mps \\\n` +
+    (hasAux ? `    --aux models/${firstModel}/stages.aux \\\n` : "") +
+    `    --par models/${firstModel}/uncertainty.par \\\n    --unc uncertainty_sets/${firstSet.file}`;
+
+  main.innerHTML = `
+    <p class="hint"><a href="instances.html">Instances</a> › <a href="collections.html#${escapeHtml(collName)}">${escapeHtml(collName)}</a></p>
+    <h1>${escapeHtml(instName)}</h1>
+    <p>${classes.map(classBadge).join(" ")} ${provenanceBadge(coll.provenance)}</p>
+    <dl class="kv">
+      <dt>Application</dt><dd>${escapeHtml(coll.application_name || coll.application)}</dd>
+      <dt>Collection</dt><dd><a href="collections.html#${escapeHtml(collName)}">${escapeHtml(coll.title)}</a></dd>
+      <dt>Provenance</dt><dd>${escapeHtml(coll.provenance_label)}. <span class="hint">${escapeHtml(coll.provenance_note)}</span></dd>
+      <dt>References</dt><dd><ul class="refs">${coll.references.map(ref => `<li>${formatReference(ref)} <span class="hint">(${escapeHtml(ref.role)})</span></li>`).join("")}</ul></dd>
+      <dt>Download</dt><dd><a class="button" href="downloads/instances/${encodeURIComponent(collName)}/${encodeURIComponent(instName)}.zip">${escapeHtml(instName)}.zip</a>
+        <span class="hint">all models and uncertainty sets · <a href="${folder}">browse on GitHub</a></span></dd>
+    </dl>
+
+    <h2>Models</h2>
+    <div class="table-wrap"><table class="plain" style="width:100%">
+      <thead><tr><th>Model</th><th>Class</th><th class="num">n<sub>x</sub></th><th class="num">m<sub>x</sub></th>
+        <th class="num">n<sub>y</sub></th><th class="num">m<sub>y</sub></th><th>Uncertainty enters</th>
+        <th>Complete recourse</th><th>Big-M</th><th>Files</th></tr></thead>
+      <tbody>${models}</tbody>
+    </table></div>
+
+    <h2>Uncertainty sets</h2>
+    <p class="hint">Every model can be combined with every uncertainty set of the instance.</p>
+    <table class="plain">
+      <thead><tr><th>File</th><th>Family</th><th>Parameters</th><th class="num">n<sub>u</sub></th><th class="num">m<sub>u</sub></th></tr></thead>
+      <tbody>${sets}</tbody>
+    </table>
+
+    <h2>Best known solutions</h2>
+    <table class="plain">
+      <thead><tr><th>Model</th><th>Set</th><th>Parameters</th><th></th><th>Best objective</th></tr></thead>
+      <tbody>${results}</tbody>
+    </table>
+
+    <h2>Solve with idol</h2>
+    <p>From the folder of the instance (see <a href="format.html">the file format</a>):</p>
+    <pre><code>${escapeHtml(command)}</code></pre>
+  `;
+});
+</script>
+</body>
+</html>

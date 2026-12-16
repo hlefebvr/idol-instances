@@ -1,0 +1,18 @@
+title = "Knapsack with repair (Arslan & Detienne, 2021)"
+application = "kp"
+application_name = "Knapsack with uncertain profits and repair"
+summary = "Items are selected in the first stage; after the profit degradations are revealed, items can be dropped or repaired."
+provenance = "exact"
+provenance_note = "Exactly the instances of Arslan and Detienne, with their original names. The budget Gamma of the paper is included among the uncertainty sets."
+
+[[references]]
+role = "source"
+authors = "A. N. Arslan, B. Detienne"
+title = "Decomposition-based approaches for a class of two-stage robust binary optimization problems"
+venue = "INFORMS Journal on Computing 34(2):857-871"
+year = 2021
+doi = "10.1287/ijoc.2021.1061"
+
+[models.uncertain_obj]
+description = "The uncertain profit degradations enter the objective function."
+complete_recourse = true

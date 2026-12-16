@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Instances · idol-instances</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/common.js"></script>
+  <script src="assets/table.js" defer></script>
+</head>
+<body>
+<main>
+  <h1>Instances</h1>
+  <p class="lead">
+    Each row is an instance with one of its models and one family of uncertainty sets
+    (e.g. all budgeted sets of the instance, whatever the value of Γ).
+    Click on a column header to sort; type in the masks below the headers to filter
+    (e.g. <code>&gt;100</code>, <code>&lt;=50</code>, <code>10-20</code>, <code>=0</code>; combine with commas).
+  </p>
+
+  <form class="filters" id="filters" autocomplete="off">
+    <label>Search
+      <input type="search" name="q" placeholder="instance, collection, model…">
+    </label>
+    <label>Class
+      <select name="class">
+        <option value="">any</option>
+        <option value="static">static</option>
+        <option value="two-stage">two-stage</option>
+        <option value="wait-and-see">wait-and-see follower</option>
+      </select>
+    </label>
+    <label>Application
+      <select name="application"><option value="">any</option></select>
+    </label>
+    <label>Collection
+      <select name="collection"><option value="">any</option></select>
+    </label>
+    <label>Uncertainty enters
+      <select name="unc_in">
+        <option value="">anywhere</option>
+        <option value="only_obj">the objective only</option>
+        <option value="only_rhs">the right-hand side only</option>
+        <option value="only_mat_x">the technology matrix only</option>
+        <option value="fixed_recourse">not the recourse matrix (fixed recourse)</option>
+        <option value="obj">the objective (and possibly elsewhere)</option>
+        <option value="rhs">the right-hand side (and possibly elsewhere)</option>
+        <option value="mat_x">the technology matrix (and possibly elsewhere)</option>
+        <option value="mat_y">the recourse matrix (and possibly elsewhere)</option>
+      </select>
+    </label>
+    <label>Uncertainty set
+      <select name="family">
+        <option value="">any</option>
+        <option value="budgeted">budgeted</option>
+        <option value="box">box</option>
+        <option value="__other">other (instance-specific)</option>
+      </select>
+    </label>
+    <label>Uncertain parameters
+      <select name="u_type">
+        <option value="">any</option>
+        <option value="binary">binary</option>
+        <option value="integer">integer (incl. binary)</option>
+        <option value="continuous">continuous</option>
+        <option value="mixed">mixed</option>
+      </select>
+    </label>
+    <label>Decision-dependent set
+      <select name="decision_dependent"><option value="">any</option><option value="yes">yes</option><option value="no">no</option></select>
+    </label>
+    <label>Second-stage variables
+      <select name="y_type">
+        <option value="">any</option>
+        <option value="continuous">continuous</option>
+        <option value="binary">binary</option>
+        <option value="mixed">mixed-integer</option>
+        <option value="integer">pure integer (incl. binary)</option>
+      </select>
+    </label>
+    <label>Second-stage equality constraints
+      <select name="y_eq"><option value="">any</option><option value="yes">yes</option><option value="no">no</option></select>
+    </label>
+    <label>Complete recourse
+      <select name="complete_recourse"><option value="">any</option><option value="yes">yes</option><option value="no">no</option></select>
+    </label>
+    <label>Valid big-M (KKT) available
+      <select name="big_m"><option value="">any</option><option value="yes">yes</option><option value="no">no</option></select>
+    </label>
+    <label>Provenance
+      <select name="provenance">
+        <option value="">any</option>
+        <option value="exact">exact instances of the paper</option>
+        <option value="reproduced">same generator as the paper</option>
+        <option value="adapted">adapted generator</option>
+      </select>
+    </label>
+    <label>Status
+      <select name="status">
+        <option value="">any</option>
+        <option value="unknown">unknown</option>
+        <option value="partial">partially solved</option>
+        <option value="optimal">optimal</option>
+      </select>
+    </label>
+  </form>
+
+  <div class="toolbar">
+    <span class="count" id="count">Loading…</span>
+    <span class="spacer"></span>
+    <button type="button" id="reset">Reset filters</button>
+    <button type="button" id="export-csv" title="Download the statistics of the filtered rows">Export CSV</button>
+    <button type="button" id="export-sh" title="Shell script downloading the filtered instances">Download script</button>
+    <details class="columns">
+      <summary class="button">Columns</summary>
+      <div class="menu" id="column-menu"></div>
+    </details>
+  </div>
+
+  <div class="table-wrap">
+    <table class="data" id="table">
+      <thead></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <div class="pager" id="pager"></div>
+
+  <p class="hint">
+    Uncertainty enters — OBJ: objective; RHS: right-hand side; TECH: technology matrix (coefficients of first-stage
+    variables); REC: recourse matrix (coefficients of second-stage variables).
+    For static problems, all variables are first-stage variables.
+    Variables are counted as C (continuous), B (binary) and I (general integer).
+    A decision-dependent uncertainty set contains decision variables of the model; they are not counted in n<sub>u</sub>.
+  </p>
+</main>
+</body>
+</html>

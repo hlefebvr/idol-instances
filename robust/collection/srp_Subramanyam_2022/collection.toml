@@ -1,0 +1,18 @@
+title = "Staff rostering (Subramanyam, 2022)"
+application = "srp"
+application_name = "Staff rostering with uncertain demand"
+summary = "Regular staff are rostered in the first stage; part-time staff and overtime are decided once the demand is revealed."
+provenance = "reproduced"
+provenance_note = "Generated with the authors' code (https://github.com/Subramanyam-Lab/RobustOptLagrangianDual.jl, see generate.jl). Instance names are srp_I<i>_J<j>_T<t>_<k>."
+
+[[references]]
+role = "source"
+authors = "A. Subramanyam"
+title = "A Lagrangian dual method for two-stage robust optimization with binary uncertainties"
+venue = "Optimization and Engineering"
+year = 2022
+doi = "10.1007/s11081-022-09710-x"
+
+[models.uncertain_rhs]
+description = "The uncertain demand enters the right-hand side of the demand constraints."
+complete_recourse = true

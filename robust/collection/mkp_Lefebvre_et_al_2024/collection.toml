@@ -1,0 +1,18 @@
+title = "Multiple knapsack with uncertain weights (Lefebvre et al., 2024)"
+application = "mkp"
+application_name = "Multiple knapsack with uncertain weights"
+summary = "Items are assigned to knapsacks in the first stage; once the weight deviations are revealed, items are packed in the second stage."
+provenance = "exact"
+provenance_note = "Exactly the instances of Lefebvre, Malaguti and Monaci (2024), with their original names."
+
+[[references]]
+role = "source"
+authors = "H. Lefebvre, E. Malaguti, M. Monaci"
+title = "Adjustable Robust Optimization with Discrete Uncertainty"
+venue = "INFORMS Journal on Computing 36(1):78-96"
+year = 2024
+doi = "10.1287/ijoc.2022.0086"
+
+[models.uncertain_rhs]
+description = "The product of the binary uncertain deviation u_j and the packing decision y_jk is linearized, so that u enters the right-hand side only."
+complete_recourse = true

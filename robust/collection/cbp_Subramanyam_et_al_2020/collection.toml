@@ -1,0 +1,18 @@
+title = "Capital budgeting (Subramanyam et al., 2020)"
+application = "cbp"
+application_name = "Capital budgeting"
+summary = "Projects are invested in now (x) or later (y), after the uncertain costs and profits, driven by four risk factors, are revealed. Variant without loans."
+provenance = "reproduced"
+provenance_note = "Generated with a fixed seed (0) following the generation process of Subramanyam et al. (2020), variant without loans. Instance names are cbp_N<n>_<k>."
+
+[[references]]
+role = "source"
+authors = "A. Subramanyam, C. E. Gounaris, W. Wiesemann"
+title = "K-adaptability in two-stage mixed-integer robust optimization"
+venue = "Mathematical Programming Computation 12:193-224"
+year = 2020
+doi = "10.1007/s12532-019-00174-2"
+
+[models.uncertain_obj_and_matrix]
+description = "Uncertain profits (objective) and uncertain costs in the budget constraint, for both first- and second-stage investments."
+complete_recourse = false

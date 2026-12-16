@@ -1,0 +1,30 @@
+title = "UFLP with a wait-and-see follower (Lefebvre & Thürauf, 2026)"
+application = "uflp"
+application_name = "Uncapacitated facility location with facility disruptions"
+summary = "Robust bilevel facility location: the leader opens facilities, up to Gamma of them are disrupted, then a follower with its own costs assigns customers to open, non-disrupted facilities."
+provenance = "exact"
+provenance_note = "Exactly the instances of Lefebvre and Thürauf (2026). Base instances Cap_F<F>_C<C> are built from the 49-site data set of Daskin (2011) following Cheng et al. (2021), with unlimited capacities; follower costs perturb the leader's costs with multiplicative Gaussian noise of standard deviation s. Instance names are uflp_F<F>_C<C>_d<d>_s<s>_<k>."
+
+[[references]]
+role = "source"
+authors = "H. Lefebvre, J. Thürauf"
+title = "Robust Bilevel Optimization with a Wait-and-See Follower: A Column-and-Constraint Generation Approach"
+venue = "Optimization Online (preprint)"
+year = 2026
+url = "https://optimization-online.org/?p=34583"
+
+[[references]]
+role = "related"
+authors = "C. Cheng, Y. Adulyasak, L.-M. Rousseau"
+title = "Robust facility location under disruptions"
+venue = "INFORMS Journal on Optimization"
+year = 2021
+doi = "10.1287/ijoo.2021.0054"
+
+[models.uncertain_technology_matrix]
+description = "Disruptions multiply the first-stage decision: y_ij <= x_i (1 - u_i). Model used in the paper."
+complete_recourse = true
+
+[models.uncertain_rhs]
+description = "Linearized version: y_ij <= x_i and y_ij <= 1 - u_i."
+complete_recourse = true

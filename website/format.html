@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>File format · idol-instances</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/common.js"></script>
+</head>
+<body>
+<main class="narrow">
+  <h1>File format</h1>
+  <p class="lead">
+    Instances are stored in the format read by <a href="https://henrilefebvre.com/idol">idol</a>.
+    It extends the MPS/AUX format of <a href="https://bobilib.org">BOBILib</a> and
+    <a href="https://github.com/coin-or/MibS">MibS</a> with two files describing the uncertainty.
+  </p>
+
+  <h2>Folder structure</h2>
+<pre><code>robust/collection/
+└── &lt;collection&gt;/                    e.g. uflp_Cheng_et_al_2021
+    ├── README.md                     description of the models
+    ├── collection.toml               metadata (references, provenance, ...)
+    └── &lt;instance&gt;/                   e.g. Cap_F10_C10_d100
+        ├── models/
+        │   └── &lt;model&gt;/              e.g. uncertain_rhs
+        │       ├── model.mps         deterministic model
+        │       ├── stages.aux        second-stage variables and constraints (not for static problems)
+        │       ├── uncertainty.par   where the uncertainty enters the model
+        │       └── [dual_bounds.txt] valid big-M values for KKT reformulations (when available)
+        └── uncertainty_sets/
+            ├── budgeted-2.mps        generic sets, named after their family and parameters
+            ├── box-l-1-u1.mps
+            └── &lt;name&gt;.lp            instance-specific sets</code></pre>
+  <p>Any model of an instance can be combined with any of its uncertainty sets.</p>
+
+  <h2>The deterministic model (<code>model.mps</code>)</h2>
+  <p>
+    A free MPS file containing the nominal problem, i.e., the problem obtained for \(u = 0\). For two-stage problems,
+    it contains both first- and second-stage variables and constraints, and the objective function of the
+    decision maker (leader).
+  </p>
+
+  <h2>The uncertainty set (<code>*.mps</code> or <code>*.lp</code>)</h2>
+  <p>
+    An MPS or LP file whose variables are the uncertain parameters \(u\) and whose feasible region is
+    the uncertainty set \(U\); its objective function is ignored. For example, the budgeted set
+    \(\{u\in\{0,1\}^2 : u_1 + u_2 \le 1\}\) reads, in LP format,
+  </p>
+<pre><code>Minimize
+ obj: 0 u_1
+Subject To
+ budget: + 1 u_1 + 1 u_2 &lt;= 1
+Bounds
+ 0 &lt;= u_1 &lt;= 1
+ 0 &lt;= u_2 &lt;= 1
+Generals
+ u_1
+ u_2
+End</code></pre>
+  <p>
+    If the uncertainty set contains variables of the deterministic model, the uncertainty set is
+    <em>decision-dependent</em>.
+  </p>
+
+  <h2>The parameterization (<code>uncertainty.par</code>)</h2>
+  <p>A plain text file with three sections, each possibly empty:</p>
+  <table class="plain">
+    <thead><tr><th>Section</th><th>Meaning</th><th>Line format</th></tr></thead>
+    <tbody>
+      <tr><td><code>@RHS</code></td><td>uncertain right-hand sides</td><td><code>&lt;ctr&gt; &lt;u&gt; &lt;coeff&gt;</code></td></tr>
+      <tr><td><code>@OBJ</code></td><td>uncertain objective coefficients</td><td><code>&lt;var&gt; &lt;u&gt; &lt;coeff&gt;</code></td></tr>
+      <tr><td><code>@MAT</code></td><td>uncertain matrix coefficients</td><td><code>&lt;ctr&gt; &lt;var&gt; &lt;u&gt; &lt;coeff&gt;</code></td></tr>
+    </tbody>
+  </table>
+  <p>
+    A line <code>c x u_1 2</code> in <code>@MAT</code> means that the coefficient of <code>x</code> in
+    constraint <code>c</code> is its nominal value plus \(2u_1\). Contributions on the same entry add up.
+    For example, the constraint \(x + y \ge 5 + u\) is stored as \(x + y \ge 5\) in <code>model.mps</code> and
+  </p>
+<pre><code>@RHS
+demand u 1
+@OBJ
+@MAT</code></pre>
+
+  <h2>The stages (<code>stages.aux</code>)</h2>
+  <p>
+    The AUX file of the BOBILib/MibS format lists the second-stage variables (with their coefficient in the
+    follower's objective) and the second-stage constraints. All other variables and constraints are first-stage.
+  </p>
+<pre><code>@NUMVARS
+1
+@NUMCONSTRS
+1
+@VARSBEGIN
+y 0
+@VARSEND
+@CONSTRSBEGIN
+demand
+@CONSTRSEND
+@NAME
+model
+@MPS
+model.mps</code></pre>
+  <ul>
+    <li>If all coefficients are zero, the problem is a <strong>two-stage robust</strong> problem: the second-stage
+      decisions minimize the objective of <code>model.mps</code>.</li>
+    <li>If some coefficient is non-zero, the problem is a <strong>robust bilevel problem with a wait-and-see
+      follower</strong>: the second-stage decisions are optimal for the follower's objective given in the AUX file,
+      and, among those, best for the leader (optimistic setting).</li>
+    <li>Without an AUX file, the problem is a <strong>static</strong> robust problem.</li>
+  </ul>
+
+  <h2>Reading the files</h2>
+  <p>With idol's command-line interface:</p>
+<pre><code>idol_cl robust solve models/uncertain_rhs/model.mps \
+    --aux models/uncertain_rhs/stages.aux \
+    --par models/uncertain_rhs/uncertainty.par \
+    --unc uncertainty_sets/budgeted-2.mps</code></pre>
+  <p>With idol's C++ library:</p>
+<pre><code>Env env;
+auto [model, bilevel_description] = Bilevel::read_from_file&lt;Gurobi&gt;(env, "stages.aux");
+auto robust_description = Robust::read_from_file(model, "uncertainty.par", "budgeted-2.mps");</code></pre>
+  <p>
+    The statistics shown on this website are computed by
+    <a href="https://github.com/hlefebvr/idol-instances/blob/main/scripts/indexer.py">scripts/indexer.py</a>,
+    which also contains simple Python readers for all these files.
+  </p>
+</main>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  if (window.renderMathInElement) renderMathInElement(document.body, { throwOnError: false });
+  loadIndex();
+});
+</script>
+</body>
+</html>

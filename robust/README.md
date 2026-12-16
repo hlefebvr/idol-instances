@@ -1,44 +1,57 @@
 # Robust Instances
 
-This folder contains robust problem instances and is organized as follows.
+This folder contains robust problem instances — static, two-stage, and robust bilevel problems with a wait-and-see
+follower — in the file format read by [idol](https://henrilefebvre.com/idol).
+They can be browsed on the [website](https://henrilefebvre.com/idol-instances/).
 
-```mermaid
-    flowchart TD
-    
-    _Collection[Collection] --> _SubCollection["Sub Collections"] --> _Instances["Instances"]
-    _Instances --> _Models["Models"] --> _Model["Model"] --> _ModelFiles["Files (.mps, .aux., .par, [.txt])"]
-    _Instances --> _UncertaintySets["Uncertainty Sets"] --> _UncertaintySetFiles["Files (.mps)"]
-    
+```
+robust/
+├── collection/<collection>/            one folder per paper, named <application>_<authors>_<year>
+│   ├── README.md                       description of the models
+│   ├── collection.toml                 metadata: references, provenance, complete recourse, ...
+│   └── <instance>/
+│       ├── models/<model>/             e.g. uncertain_rhs, uncertain_technology_matrix, uncertain_obj
+│       │   ├── model.mps               deterministic model
+│       │   ├── stages.aux              second-stage variables and constraints, follower objective (not for static problems)
+│       │   ├── uncertainty.par         where the uncertain parameters enter the model (@RHS, @OBJ, @MAT)
+│       │   └── [dual_bounds.txt]       valid big-M values for the KKT reformulation of the second stage (when available)
+│       └── uncertainty_sets/
+│           ├── budgeted-<Gamma>.mps    generic budgeted sets
+│           ├── box-l<lb>-u<ub>.mps     generic box sets
+│           └── <name>.lp               instance-specific sets
+├── generate/<collection>/              generators (C++, built against idol main) and their raw data in src/
+└── results/best_known.csv              best known objective values and statuses
 ```
 
-For instance, here is how instances from the `uflp_Cheng_et_al_2021` sub-collection are organized.
+Any model of an instance can be combined with any of its uncertainty sets. The class of a model is
+- **static** if there is no `stages.aux` file,
+- **two-stage** if the follower objective in `stages.aux` is zero,
+- **wait-and-see** otherwise.
 
-```mermaid
-    flowchart TD
-        
-    Collection
-    
-    Collection --> uflp_Cheng_et_al_2021["uflp_Cheng_et_al_2021/"]
-    Collection --> cflp_Cheng_et_al_2021
-    Collection --> dots[...]
-    
-    uflp_Cheng_et_al_2021 --> Cap_F10_C10_0["Cap_F10_C10_0/"]
-    uflp_Cheng_et_al_2021 --> Cap_F10_C10_1["Cap_F10_C10_1/"]
-    uflp_Cheng_et_al_2021 --> dots2[...]
+## Naming conventions
 
-    Cap_F10_C10_0 --> models["models/"]
-    Cap_F10_C10_0 --> uncertainty_sets["uncertainty_sets/"]
-    Cap_F10_C10_1 --> dots5[...]
-    
-    models --> uncertain_rhs["uncertain_rhs/"]
-    uncertain_rhs --> model.mps
-    uncertain_rhs --> stages.aux
-    uncertain_rhs --> uncertainty.par
-    uncertain_rhs --> _["[dual_bounds.txt]"]
-    
-    models --> uncertain_technology_matrix["uncertain_technology_matrix/"] --> dots3[...]
+- Collections: `<application>_<authors>_<year>`, e.g. `uflp_Cheng_et_al_2021`, `mkp_Lefebvre_Thuerauf_2026`.
+- Instances keep their name from the paper when they are exactly the instances of the paper. Otherwise, they are named
+  `<application>_<KEY><value>_..._<index>`, e.g. `cbp_N10_0`.
+- Uncertainty sets: `budgeted-<Gamma>`, `box-l<lb>-u<ub>`, or a descriptive name for instance-specific sets.
 
-    uncertainty_sets --> gamma-2.mps
-    uncertainty_sets --> gamma-3.mps
-    uncertainty_sets --> dots4["..."]
+The provenance of each collection (`exact`: the instances of the paper, `reproduced`: generated with the generator of the
+paper, `adapted`: generated with an adapted generator) is given in its `collection.toml`.
+
+## Regenerating the collections
+
+```shell
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build -j
+robust/generate/generate_all.sh build                       # all collections
+robust/generate/generate_all.sh build robust/collection kp_Arslan_et_al_2021  # one collection
 ```
+
+## Indexing and website
+
+```shell
+python3 scripts/indexer.py --strict        # checks the collections and computes the statistics (Python >= 3.11)
+python3 scripts/build_site.py --out _site  # builds the website and the archives
+```
+
+The website is deployed to GitHub Pages by `.github/workflows/pages.yml` on every push to `main`.

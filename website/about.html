@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About · idol-instances</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/common.js"></script>
+</head>
+<body>
+<main class="narrow">
+  <h1>About</h1>
+
+  <h2>Purpose</h2>
+  <p>
+    This library collects instances of robust optimization problems — static, two-stage, and robust bilevel problems
+    with a wait-and-see follower — in a common <a href="format.html">file format</a>, together with the
+    information needed to choose a solution method: problem class, variable types at each stage,
+    where the uncertainty enters, type of uncertainty set, complete recourse, availability of valid big-M values.
+  </p>
+
+  <h2>Best known solutions</h2>
+  <p>
+    Best known objective values and statuses are stored in
+    <a href="https://github.com/hlefebvr/idol-instances/blob/main/robust/results/best_known.csv">robust/results/best_known.csv</a>.
+    For now, all statuses are unknown. They come from a limited number of sources and should not be considered
+    definitive.
+  </p>
+
+  <h2>Contributing</h2>
+  <p>
+    To add a collection, open a pull request on
+    <a href="https://github.com/hlefebvr/idol-instances">GitHub</a> with
+  </p>
+  <ul>
+    <li>the generator in <code>robust/generate/&lt;collection&gt;/</code> (and its raw data in <code>src/</code>),</li>
+    <li>the generated files in <code>robust/collection/&lt;collection&gt;/</code>,</li>
+    <li>a <code>collection.toml</code> file with the references and provenance, and a <code>README.md</code>
+      describing the models.</li>
+  </ul>
+  <p>
+    Collections are named <code>&lt;application&gt;_&lt;authors&gt;_&lt;year&gt;</code>. Instances keep the name they have in
+    the paper when they are exactly the instances of the paper; otherwise they are named
+    <code>&lt;application&gt;_&lt;KEY&gt;&lt;value&gt;_..._&lt;index&gt;</code>.
+    Better solutions can be reported by pull request on <code>best_known.csv</code>.
+  </p>
+
+  <h2>Maintainer</h2>
+  <p><a href="https://henrilefebvre.com">Henri Lefebvre</a>.</p>
+</main>
+<script>document.addEventListener("DOMContentLoaded", () => loadIndex());</script>
+</body>
+</html>
