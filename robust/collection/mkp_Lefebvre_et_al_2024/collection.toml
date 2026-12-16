@@ -3,7 +3,7 @@ application = "mkp"
 application_name = "Multiple knapsack with uncertain weights"
 summary = "Items are assigned to knapsacks in the first stage; once the weight deviations are revealed, items are packed in the second stage."
 provenance = "exact"
-provenance_note = "Exactly the instances of Lefebvre, Malaguti and Monaci (2024), with their original names."
+provenance_note = "The 180 instances with n in {10, 15} are those of https://github.com/hlefebvr/AC_AdjustableRobustOptimizationWithDiscreteUncertainty (commit 807c096; identical data, the library files add a third header field). The 30 instances with n = 5 come from the authors' private experiment repository and are not reported in the paper. Budgets 1 to 4 as in the paper; round(n/2) and round(sqrt(n)) are additions. The coefficient of z (deviated weight) follows the authors' code (wbar, so a deviated item weighs w + wbar); the paper's model uses wbar - w. See README."
 
 [[references]]
 role = "source"
