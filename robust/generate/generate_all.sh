@@ -37,6 +37,7 @@ COLLECTIONS=(
   "rap_Lefebvre_et_al_2025|rap_Lefebvre_et_al_2025/rap_Lefebvre_et_al_2025|$HERE/rap_Lefebvre_et_al_2025/src"
   "rcpsp_Bold_Goerigk_2021|rcpsp_Bold_Goerigk_2021/rcpsp_Bold_Goerigk_2021|$HERE/rcpsp_Bold_Goerigk_2021/src"
   "wntj_Clautiaux_et_al_2023|wntj_Clautiaux_et_al_2023/wntj_Clautiaux_et_al_2023|$HERE/wntj_Clautiaux_et_al_2023/src"
+  "spp_Hanasusanto_et_al_2015|spp_Hanasusanto_et_al_2015/spp_Hanasusanto_et_al_2015|"
 )
 
 for entry in "${COLLECTIONS[@]}"; do
