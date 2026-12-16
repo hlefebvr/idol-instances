@@ -1,0 +1,1545 @@
+NAME model
+ROWS
+ N  OBJ
+ E  assignment_0
+ E  assignment_1
+ E  assignment_2
+ E  assignment_3
+ E  assignment_4
+ E  assignment_5
+ E  assignment_6
+ E  assignment_7
+ E  assignment_8
+ E  assignment_9
+ E  assignment_10
+ E  assignment_11
+ L  activation_0_0
+ L  activation_0_1
+ L  activation_0_2
+ L  activation_0_3
+ L  activation_0_4
+ L  activation_0_5
+ L  activation_0_6
+ L  activation_0_7
+ L  activation_0_8
+ L  activation_0_9
+ L  activation_0_10
+ L  activation_0_11
+ L  activation_1_0
+ L  activation_1_1
+ L  activation_1_2
+ L  activation_1_3
+ L  activation_1_4
+ L  activation_1_5
+ L  activation_1_6
+ L  activation_1_7
+ L  activation_1_8
+ L  activation_1_9
+ L  activation_1_10
+ L  activation_1_11
+ L  activation_2_0
+ L  activation_2_1
+ L  activation_2_2
+ L  activation_2_3
+ L  activation_2_4
+ L  activation_2_5
+ L  activation_2_6
+ L  activation_2_7
+ L  activation_2_8
+ L  activation_2_9
+ L  activation_2_10
+ L  activation_2_11
+ L  activation_3_0
+ L  activation_3_1
+ L  activation_3_2
+ L  activation_3_3
+ L  activation_3_4
+ L  activation_3_5
+ L  activation_3_6
+ L  activation_3_7
+ L  activation_3_8
+ L  activation_3_9
+ L  activation_3_10
+ L  activation_3_11
+ L  activation_4_0
+ L  activation_4_1
+ L  activation_4_2
+ L  activation_4_3
+ L  activation_4_4
+ L  activation_4_5
+ L  activation_4_6
+ L  activation_4_7
+ L  activation_4_8
+ L  activation_4_9
+ L  activation_4_10
+ L  activation_4_11
+ L  activation_5_0
+ L  activation_5_1
+ L  activation_5_2
+ L  activation_5_3
+ L  activation_5_4
+ L  activation_5_5
+ L  activation_5_6
+ L  activation_5_7
+ L  activation_5_8
+ L  activation_5_9
+ L  activation_5_10
+ L  activation_5_11
+ L  activation_6_0
+ L  activation_6_1
+ L  activation_6_2
+ L  activation_6_3
+ L  activation_6_4
+ L  activation_6_5
+ L  activation_6_6
+ L  activation_6_7
+ L  activation_6_8
+ L  activation_6_9
+ L  activation_6_10
+ L  activation_6_11
+ L  activation_7_0
+ L  activation_7_1
+ L  activation_7_2
+ L  activation_7_3
+ L  activation_7_4
+ L  activation_7_5
+ L  activation_7_6
+ L  activation_7_7
+ L  activation_7_8
+ L  activation_7_9
+ L  activation_7_10
+ L  activation_7_11
+ L  activation_8_0
+ L  activation_8_1
+ L  activation_8_2
+ L  activation_8_3
+ L  activation_8_4
+ L  activation_8_5
+ L  activation_8_6
+ L  activation_8_7
+ L  activation_8_8
+ L  activation_8_9
+ L  activation_8_10
+ L  activation_8_11
+ L  activation_9_0
+ L  activation_9_1
+ L  activation_9_2
+ L  activation_9_3
+ L  activation_9_4
+ L  activation_9_5
+ L  activation_9_6
+ L  activation_9_7
+ L  activation_9_8
+ L  activation_9_9
+ L  activation_9_10
+ L  activation_9_11
+ L  activation_10_0
+ L  activation_10_1
+ L  activation_10_2
+ L  activation_10_3
+ L  activation_10_4
+ L  activation_10_5
+ L  activation_10_6
+ L  activation_10_7
+ L  activation_10_8
+ L  activation_10_9
+ L  activation_10_10
+ L  activation_10_11
+ L  activation_11_0
+ L  activation_11_1
+ L  activation_11_2
+ L  activation_11_3
+ L  activation_11_4
+ L  activation_11_5
+ L  activation_11_6
+ L  activation_11_7
+ L  activation_11_8
+ L  activation_11_9
+ L  activation_11_10
+ L  activation_11_11
+ L  linearized_activation_0_0
+ L  linearized_activation_0_1
+ L  linearized_activation_0_2
+ L  linearized_activation_0_3
+ L  linearized_activation_0_4
+ L  linearized_activation_0_5
+ L  linearized_activation_0_6
+ L  linearized_activation_0_7
+ L  linearized_activation_0_8
+ L  linearized_activation_0_9
+ L  linearized_activation_0_10
+ L  linearized_activation_0_11
+ L  linearized_activation_1_0
+ L  linearized_activation_1_1
+ L  linearized_activation_1_2
+ L  linearized_activation_1_3
+ L  linearized_activation_1_4
+ L  linearized_activation_1_5
+ L  linearized_activation_1_6
+ L  linearized_activation_1_7
+ L  linearized_activation_1_8
+ L  linearized_activation_1_9
+ L  linearized_activation_1_10
+ L  linearized_activation_1_11
+ L  linearized_activation_2_0
+ L  linearized_activation_2_1
+ L  linearized_activation_2_2
+ L  linearized_activation_2_3
+ L  linearized_activation_2_4
+ L  linearized_activation_2_5
+ L  linearized_activation_2_6
+ L  linearized_activation_2_7
+ L  linearized_activation_2_8
+ L  linearized_activation_2_9
+ L  linearized_activation_2_10
+ L  linearized_activation_2_11
+ L  linearized_activation_3_0
+ L  linearized_activation_3_1
+ L  linearized_activation_3_2
+ L  linearized_activation_3_3
+ L  linearized_activation_3_4
+ L  linearized_activation_3_5
+ L  linearized_activation_3_6
+ L  linearized_activation_3_7
+ L  linearized_activation_3_8
+ L  linearized_activation_3_9
+ L  linearized_activation_3_10
+ L  linearized_activation_3_11
+ L  linearized_activation_4_0
+ L  linearized_activation_4_1
+ L  linearized_activation_4_2
+ L  linearized_activation_4_3
+ L  linearized_activation_4_4
+ L  linearized_activation_4_5
+ L  linearized_activation_4_6
+ L  linearized_activation_4_7
+ L  linearized_activation_4_8
+ L  linearized_activation_4_9
+ L  linearized_activation_4_10
+ L  linearized_activation_4_11
+ L  linearized_activation_5_0
+ L  linearized_activation_5_1
+ L  linearized_activation_5_2
+ L  linearized_activation_5_3
+ L  linearized_activation_5_4
+ L  linearized_activation_5_5
+ L  linearized_activation_5_6
+ L  linearized_activation_5_7
+ L  linearized_activation_5_8
+ L  linearized_activation_5_9
+ L  linearized_activation_5_10
+ L  linearized_activation_5_11
+ L  linearized_activation_6_0
+ L  linearized_activation_6_1
+ L  linearized_activation_6_2
+ L  linearized_activation_6_3
+ L  linearized_activation_6_4
+ L  linearized_activation_6_5
+ L  linearized_activation_6_6
+ L  linearized_activation_6_7
+ L  linearized_activation_6_8
+ L  linearized_activation_6_9
+ L  linearized_activation_6_10
+ L  linearized_activation_6_11
+ L  linearized_activation_7_0
+ L  linearized_activation_7_1
+ L  linearized_activation_7_2
+ L  linearized_activation_7_3
+ L  linearized_activation_7_4
+ L  linearized_activation_7_5
+ L  linearized_activation_7_6
+ L  linearized_activation_7_7
+ L  linearized_activation_7_8
+ L  linearized_activation_7_9
+ L  linearized_activation_7_10
+ L  linearized_activation_7_11
+ L  linearized_activation_8_0
+ L  linearized_activation_8_1
+ L  linearized_activation_8_2
+ L  linearized_activation_8_3
+ L  linearized_activation_8_4
+ L  linearized_activation_8_5
+ L  linearized_activation_8_6
+ L  linearized_activation_8_7
+ L  linearized_activation_8_8
+ L  linearized_activation_8_9
+ L  linearized_activation_8_10
+ L  linearized_activation_8_11
+ L  linearized_activation_9_0
+ L  linearized_activation_9_1
+ L  linearized_activation_9_2
+ L  linearized_activation_9_3
+ L  linearized_activation_9_4
+ L  linearized_activation_9_5
+ L  linearized_activation_9_6
+ L  linearized_activation_9_7
+ L  linearized_activation_9_8
+ L  linearized_activation_9_9
+ L  linearized_activation_9_10
+ L  linearized_activation_9_11
+ L  linearized_activation_10_0
+ L  linearized_activation_10_1
+ L  linearized_activation_10_2
+ L  linearized_activation_10_3
+ L  linearized_activation_10_4
+ L  linearized_activation_10_5
+ L  linearized_activation_10_6
+ L  linearized_activation_10_7
+ L  linearized_activation_10_8
+ L  linearized_activation_10_9
+ L  linearized_activation_10_10
+ L  linearized_activation_10_11
+ L  linearized_activation_11_0
+ L  linearized_activation_11_1
+ L  linearized_activation_11_2
+ L  linearized_activation_11_3
+ L  linearized_activation_11_4
+ L  linearized_activation_11_5
+ L  linearized_activation_11_6
+ L  linearized_activation_11_7
+ L  linearized_activation_11_8
+ L  linearized_activation_11_9
+ L  linearized_activation_11_10
+ L  linearized_activation_11_11
+COLUMNS
+    y_0_0      OBJ        300267
+    y_0_0      linearized_activation_0_0 1
+    y_0_0      activation_0_0 1
+    y_0_0      assignment_0 1
+    y_0_1      OBJ        126374
+    y_0_1      linearized_activation_0_1 1
+    y_0_1      activation_0_1 1
+    y_0_1      assignment_1 1
+    y_0_2      OBJ        98865
+    y_0_2      linearized_activation_0_2 1
+    y_0_2      activation_0_2 1
+    y_0_2      assignment_2 1
+    y_0_3      OBJ        83463
+    y_0_3      linearized_activation_0_3 1
+    y_0_3      activation_0_3 1
+    y_0_3      assignment_3 1
+    y_0_4      OBJ        82010
+    y_0_4      linearized_activation_0_4 1
+    y_0_4      activation_0_4 1
+    y_0_4      assignment_4 1
+    y_0_5      OBJ        19494
+    y_0_5      linearized_activation_0_5 1
+    y_0_5      activation_0_5 1
+    y_0_5      assignment_5 1
+    y_0_6      OBJ        97092
+    y_0_6      linearized_activation_0_6 1
+    y_0_6      activation_0_6 1
+    y_0_6      assignment_6 1
+    y_0_7      OBJ        53452
+    y_0_7      linearized_activation_0_7 1
+    y_0_7      activation_0_7 1
+    y_0_7      assignment_7 1
+    y_0_8      OBJ        48356
+    y_0_8      linearized_activation_0_8 1
+    y_0_8      activation_0_8 1
+    y_0_8      assignment_8 1
+    y_0_9      OBJ        47124
+    y_0_9      linearized_activation_0_9 1
+    y_0_9      activation_0_9 1
+    y_0_9      assignment_9 1
+    y_0_10     OBJ        46848
+    y_0_10     linearized_activation_0_10 1
+    y_0_10     activation_0_10 1
+    y_0_10     assignment_10 1
+    y_0_11     OBJ        12993
+    y_0_11     linearized_activation_0_11 1
+    y_0_11     activation_0_11 1
+    y_0_11     assignment_11 1
+    y_1_0      OBJ        16632
+    y_1_0      linearized_activation_1_0 1
+    y_1_0      activation_1_0 1
+    y_1_0      assignment_0 1
+    y_1_1      OBJ        45287
+    y_1_1      linearized_activation_1_1 1
+    y_1_1      activation_1_1 1
+    y_1_1      assignment_1 1
+    y_1_2      OBJ        63544
+    y_1_2      linearized_activation_1_2 1
+    y_1_2      activation_1_2 1
+    y_1_2      assignment_2 1
+    y_1_3      OBJ        40119
+    y_1_3      linearized_activation_1_3 1
+    y_1_3      activation_1_3 1
+    y_1_3      assignment_3 1
+    y_1_4      OBJ        34220
+    y_1_4      linearized_activation_1_4 1
+    y_1_4      activation_1_4 1
+    y_1_4      assignment_4 1
+    y_1_5      OBJ        112290
+    y_1_5      linearized_activation_1_5 1
+    y_1_5      activation_1_5 1
+    y_1_5      assignment_5 1
+    y_1_6      OBJ        9828
+    y_1_6      linearized_activation_1_6 1
+    y_1_6      activation_1_6 1
+    y_1_6      assignment_6 1
+    y_1_7      OBJ        35696
+    y_1_7      linearized_activation_1_7 1
+    y_1_7      activation_1_7 1
+    y_1_7      assignment_7 1
+    y_1_8      OBJ        32648
+    y_1_8      linearized_activation_1_8 1
+    y_1_8      activation_1_8 1
+    y_1_8      assignment_8 1
+    y_1_9      OBJ        21318
+    y_1_9      linearized_activation_1_9 1
+    y_1_9      activation_1_9 1
+    y_1_9      assignment_9 1
+    y_1_10     OBJ        15232
+    y_1_10     linearized_activation_1_10 1
+    y_1_10     activation_1_10 1
+    y_1_10     assignment_10 1
+    y_1_11     OBJ        47946
+    y_1_11     linearized_activation_1_11 1
+    y_1_11     activation_1_11 1
+    y_1_11     assignment_11 1
+    y_2_0      OBJ        174042
+    y_2_0      activation_2_0 1
+    y_2_0      linearized_activation_2_0 1
+    y_2_0      assignment_0 1
+    y_2_1      OBJ        53521
+    y_2_1      activation_2_1 1
+    y_2_1      linearized_activation_2_1 1
+    y_2_1      assignment_1 1
+    y_2_2      OBJ        33631
+    y_2_2      activation_2_2 1
+    y_2_2      linearized_activation_2_2 1
+    y_2_2      assignment_2 1
+    y_2_3      OBJ        39345
+    y_2_3      activation_2_3 1
+    y_2_3      linearized_activation_2_3 1
+    y_2_3      assignment_3 1
+    y_2_4      OBJ        29264
+    y_2_4      activation_2_4 1
+    y_2_4      linearized_activation_2_4 1
+    y_2_4      assignment_4 1
+    y_2_5      OBJ        68856
+    y_2_5      activation_2_5 1
+    y_2_5      linearized_activation_2_5 1
+    y_2_5      assignment_5 1
+    y_2_6      OBJ        49464
+    y_2_6      activation_2_6 1
+    y_2_6      linearized_activation_2_6 1
+    y_2_6      assignment_6 1
+    y_2_7      OBJ        28244
+    y_2_7      activation_2_7 1
+    y_2_7      linearized_activation_2_7 1
+    y_2_7      assignment_7 1
+    y_2_8      OBJ        10164
+    y_2_8      activation_2_8 1
+    y_2_8      linearized_activation_2_8 1
+    y_2_8      assignment_8 1
+    y_2_9      OBJ        15312
+    y_2_9      activation_2_9 1
+    y_2_9      linearized_activation_2_9 1
+    y_2_9      assignment_9 1
+    y_2_10     OBJ        19328
+    y_2_10     activation_2_10 1
+    y_2_10     linearized_activation_2_10 1
+    y_2_10     assignment_10 1
+    y_2_11     OBJ        17873
+    y_2_11     activation_2_11 1
+    y_2_11     linearized_activation_2_11 1
+    y_2_11     assignment_11 1
+    y_3_0      OBJ        105732
+    y_3_0      linearized_activation_3_0 1
+    y_3_0      activation_3_0 1
+    y_3_0      assignment_0 1
+    y_3_1      OBJ        34010
+    y_3_1      linearized_activation_3_1 1
+    y_3_1      activation_3_1 1
+    y_3_1      assignment_1 1
+    y_3_2      OBJ        38194
+    y_3_2      linearized_activation_3_2 1
+    y_3_2      activation_3_2 1
+    y_3_2      assignment_2 1
+    y_3_3      OBJ        35088
+    y_3_3      linearized_activation_3_3 1
+    y_3_3      activation_3_3 1
+    y_3_3      assignment_3 1
+    y_3_4      OBJ        14632
+    y_3_4      linearized_activation_3_4 1
+    y_3_4      activation_3_4 1
+    y_3_4      assignment_4 1
+    y_3_5      OBJ        95760
+    y_3_5      linearized_activation_3_5 1
+    y_3_5      activation_3_5 1
+    y_3_5      assignment_5 1
+    y_3_6      OBJ        24840
+    y_3_6      linearized_activation_3_6 1
+    y_3_6      activation_3_6 1
+    y_3_6      assignment_6 1
+    y_3_7      OBJ        31188
+    y_3_7      linearized_activation_3_7 1
+    y_3_7      activation_3_7 1
+    y_3_7      assignment_7 1
+    y_3_8      OBJ        10472
+    y_3_8      linearized_activation_3_8 1
+    y_3_8      activation_3_8 1
+    y_3_8      assignment_8 1
+    y_3_9      OBJ        3630
+    y_3_9      linearized_activation_3_9 1
+    y_3_9      activation_3_9 1
+    y_3_9      assignment_9 1
+    y_3_10     OBJ        9920
+    y_3_10     linearized_activation_3_10 1
+    y_3_10     activation_3_10 1
+    y_3_10     assignment_10 1
+    y_3_11     OBJ        34099
+    y_3_11     linearized_activation_3_11 1
+    y_3_11     activation_3_11 1
+    y_3_11     assignment_11 1
+    y_4_0      OBJ        36828
+    y_4_0      linearized_activation_4_0 1
+    y_4_0      activation_4_0 1
+    y_4_0      assignment_0 1
+    y_4_1      OBJ        33115
+    y_4_1      linearized_activation_4_1 1
+    y_4_1      activation_4_1 1
+    y_4_1      assignment_1 1
+    y_4_2      OBJ        52052
+    y_4_2      linearized_activation_4_2 1
+    y_4_2      activation_4_2 1
+    y_4_2      assignment_2 1
+    y_4_3      OBJ        33024
+    y_4_3      linearized_activation_4_3 1
+    y_4_3      activation_4_3 1
+    y_4_3      assignment_3 1
+    y_4_4      OBJ        25252
+    y_4_4      linearized_activation_4_4 1
+    y_4_4      activation_4_4 1
+    y_4_4      assignment_4 1
+    y_4_5      OBJ        106020
+    y_4_5      linearized_activation_4_5 1
+    y_4_5      activation_4_5 1
+    y_4_5      assignment_5 1
+    y_4_6      OBJ        2916
+    y_4_6      linearized_activation_4_6 1
+    y_4_6      activation_4_6 1
+    y_4_6      assignment_6 1
+    y_4_7      OBJ        31004
+    y_4_7      linearized_activation_4_7 1
+    y_4_7      activation_4_7 1
+    y_4_7      assignment_7 1
+    y_4_8      OBJ        26642
+    y_4_8      linearized_activation_4_8 1
+    y_4_8      activation_4_8 1
+    y_4_8      assignment_8 1
+    y_4_9      OBJ        16170
+    y_4_9      linearized_activation_4_9 1
+    y_4_9      activation_4_9 1
+    y_4_9      assignment_9 1
+    y_4_10     OBJ        10496
+    y_4_10     linearized_activation_4_10 1
+    y_4_10     activation_4_10 1
+    y_4_10     assignment_10 1
+    y_4_11     OBJ        43676
+    y_4_11     linearized_activation_4_11 1
+    y_4_11     activation_4_11 1
+    y_4_11     assignment_11 1
+    y_5_0      OBJ        111672
+    y_5_0      linearized_activation_5_0 1
+    y_5_0      activation_5_0 1
+    y_5_0      assignment_0 1
+    y_5_1      OBJ        12351
+    y_5_1      linearized_activation_5_1 1
+    y_5_1      activation_5_1 1
+    y_5_1      assignment_1 1
+    y_5_2      OBJ        9464
+    y_5_2      linearized_activation_5_2 1
+    y_5_2      activation_5_2 1
+    y_5_2      assignment_2 1
+    y_5_3      OBJ        8514
+    y_5_3      linearized_activation_5_3 1
+    y_5_3      activation_5_3 1
+    y_5_3      assignment_3 1
+    y_5_4      OBJ        10856
+    y_5_4      linearized_activation_5_4 1
+    y_5_4      activation_5_4 1
+    y_5_4      assignment_4 1
+    y_5_5      OBJ        77520
+    y_5_5      linearized_activation_5_5 1
+    y_5_5      activation_5_5 1
+    y_5_5      assignment_5 1
+    y_5_6      OBJ        28404
+    y_5_6      linearized_activation_5_6 1
+    y_5_6      activation_5_6 1
+    y_5_6      assignment_6 1
+    y_5_7      OBJ        11408
+    y_5_7      linearized_activation_5_7 1
+    y_5_7      activation_5_7 1
+    y_5_7      assignment_7 1
+    y_5_8      OBJ        14476
+    y_5_8      linearized_activation_5_8 1
+    y_5_8      activation_5_8 1
+    y_5_8      assignment_8 1
+    y_5_9      OBJ        10758
+    y_5_9      linearized_activation_5_9 1
+    y_5_9      activation_5_9 1
+    y_5_9      assignment_9 1
+    y_5_10     OBJ        6400
+    y_5_10     linearized_activation_5_10 1
+    y_5_10     activation_5_10 1
+    y_5_10     assignment_10 1
+    y_5_11     OBJ        28365
+    y_5_11     linearized_activation_5_11 1
+    y_5_11     activation_5_11 1
+    y_5_11     assignment_11 1
+    y_6_0      OBJ        72171
+    y_6_0      linearized_activation_6_0 1
+    y_6_0      activation_6_0 1
+    y_6_0      assignment_0 1
+    y_6_1      OBJ        11277
+    y_6_1      linearized_activation_6_1 1
+    y_6_1      activation_6_1 1
+    y_6_1      assignment_1 1
+    y_6_2      OBJ        31434
+    y_6_2      linearized_activation_6_2 1
+    y_6_2      activation_6_2 1
+    y_6_2      assignment_2 1
+    y_6_3      OBJ        18318
+    y_6_3      linearized_activation_6_3 1
+    y_6_3      activation_6_3 1
+    y_6_3      assignment_3 1
+    y_6_4      OBJ        12626
+    y_6_4      linearized_activation_6_4 1
+    y_6_4      activation_6_4 1
+    y_6_4      assignment_4 1
+    y_6_5      OBJ        92340
+    y_6_5      linearized_activation_6_5 1
+    y_6_5      activation_6_5 1
+    y_6_5      assignment_5 1
+    y_6_6      OBJ        14148
+    y_6_6      linearized_activation_6_6 1
+    y_6_6      activation_6_6 1
+    y_6_6      assignment_6 1
+    y_6_7      OBJ        20700
+    y_6_7      linearized_activation_6_7 1
+    y_6_7      activation_6_7 1
+    y_6_7      assignment_7 1
+    y_6_8      OBJ        19250
+    y_6_8      linearized_activation_6_8 1
+    y_6_8      activation_6_8 1
+    y_6_8      assignment_8 1
+    y_6_9      OBJ        10956
+    y_6_9      linearized_activation_6_9 1
+    y_6_9      activation_6_9 1
+    y_6_9      assignment_9 1
+    y_6_10     OBJ        3264
+    y_6_10     linearized_activation_6_10 1
+    y_6_10     activation_6_10 1
+    y_6_10     assignment_10 1
+    y_6_11     OBJ        36295
+    y_6_11     linearized_activation_6_11 1
+    y_6_11     activation_6_11 1
+    y_6_11     assignment_11 1
+    y_7_0      OBJ        80190
+    y_7_0      activation_7_0 1
+    y_7_0      linearized_activation_7_0 1
+    y_7_0      assignment_0 1
+    y_7_1      OBJ        11814
+    y_7_1      activation_7_1 1
+    y_7_1      linearized_activation_7_1 1
+    y_7_1      assignment_1 1
+    y_7_2      OBJ        29237
+    y_7_2      activation_7_2 1
+    y_7_2      linearized_activation_7_2 1
+    y_7_2      assignment_2 1
+    y_7_3      OBJ        12384
+    y_7_3      activation_7_3 1
+    y_7_3      linearized_activation_7_3 1
+    y_7_3      assignment_3 1
+    y_7_4      OBJ        16284
+    y_7_4      activation_7_4 1
+    y_7_4      linearized_activation_7_4 1
+    y_7_4      assignment_4 1
+    y_7_5      OBJ        87894
+    y_7_5      activation_7_5 1
+    y_7_5      linearized_activation_7_5 1
+    y_7_5      assignment_5 1
+    y_7_6      OBJ        19116
+    y_7_6      activation_7_6 1
+    y_7_6      linearized_activation_7_6 1
+    y_7_6      assignment_6 1
+    y_7_7      OBJ        16192
+    y_7_7      activation_7_7 1
+    y_7_7      linearized_activation_7_7 1
+    y_7_7      assignment_7 1
+    y_7_8      OBJ        21406
+    y_7_8      activation_7_8 1
+    y_7_8      linearized_activation_7_8 1
+    y_7_8      assignment_8 1
+    y_7_9      OBJ        13794
+    y_7_9      activation_7_9 1
+    y_7_9      linearized_activation_7_9 1
+    y_7_9      assignment_9 1
+    y_7_10     OBJ        5760
+    y_7_10     activation_7_10 1
+    y_7_10     linearized_activation_7_10 1
+    y_7_10     assignment_10 1
+    y_7_11     OBJ        35380
+    y_7_11     activation_7_11 1
+    y_7_11     linearized_activation_7_11 1
+    y_7_11     assignment_11 1
+    y_8_0      OBJ        25542
+    y_8_0      linearized_activation_8_0 1
+    y_8_0      activation_8_0 1
+    y_8_0      assignment_0 1
+    y_8_1      OBJ        40633
+    y_8_1      linearized_activation_8_1 1
+    y_8_1      activation_8_1 1
+    y_8_1      assignment_1 1
+    y_8_2      OBJ        59150
+    y_8_2      linearized_activation_8_2 1
+    y_8_2      activation_8_2 1
+    y_8_2      assignment_2 1
+    y_8_3      OBJ        38313
+    y_8_3      linearized_activation_8_3 1
+    y_8_3      activation_8_3 1
+    y_8_3      assignment_3 1
+    y_8_4      OBJ        29854
+    y_8_4      linearized_activation_8_4 1
+    y_8_4      activation_8_4 1
+    y_8_4      assignment_4 1
+    y_8_5      OBJ        110808
+    y_8_5      linearized_activation_8_5 1
+    y_8_5      activation_8_5 1
+    y_8_5      assignment_5 1
+    y_8_6      OBJ        4536
+    y_8_6      linearized_activation_8_6 1
+    y_8_6      activation_8_6 1
+    y_8_6      assignment_6 1
+    y_8_7      OBJ        34776
+    y_8_7      linearized_activation_8_7 1
+    y_8_7      activation_8_7 1
+    y_8_7      assignment_7 1
+    y_8_8      OBJ        29337
+    y_8_8      linearized_activation_8_8 1
+    y_8_8      activation_8_8 1
+    y_8_8      assignment_8 1
+    y_8_9      OBJ        18414
+    y_8_9      linearized_activation_8_9 1
+    y_8_9      activation_8_9 1
+    y_8_9      assignment_9 1
+    y_8_10     OBJ        13184
+    y_8_10     linearized_activation_8_10 1
+    y_8_10     activation_8_10 1
+    y_8_10     assignment_10 1
+    y_8_11     OBJ        46238
+    y_8_11     linearized_activation_8_11 1
+    y_8_11     activation_8_11 1
+    y_8_11     assignment_11 1
+    y_9_0      OBJ        59400
+    y_9_0      linearized_activation_9_0 1
+    y_9_0      activation_9_0 1
+    y_9_0      assignment_0 1
+    y_9_1      OBJ        30251
+    y_9_1      linearized_activation_9_1 1
+    y_9_1      activation_9_1 1
+    y_9_1      assignment_1 1
+    y_9_2      OBJ        46644
+    y_9_2      linearized_activation_9_2 1
+    y_9_2      activation_9_2 1
+    y_9_2      assignment_2 1
+    y_9_3      OBJ        33411
+    y_9_3      linearized_activation_9_3 1
+    y_9_3      activation_9_3 1
+    y_9_3      assignment_3 1
+    y_9_4      OBJ        19116
+    y_9_4      linearized_activation_9_4 1
+    y_9_4      activation_9_4 1
+    y_9_4      assignment_4 1
+    y_9_5      OBJ        103968
+    y_9_5      linearized_activation_9_5 1
+    y_9_5      activation_9_5 1
+    y_9_5      assignment_5 1
+    y_9_6      OBJ        8208
+    y_9_6      linearized_activation_9_6 1
+    y_9_6      activation_9_6 1
+    y_9_6      assignment_6 1
+    y_9_7      OBJ        31372
+    y_9_7      linearized_activation_9_7 1
+    y_9_7      activation_9_7 1
+    y_9_7      assignment_7 1
+    y_9_8      OBJ        20867
+    y_9_8      linearized_activation_9_8 1
+    y_9_8      activation_9_8 1
+    y_9_8      assignment_8 1
+    y_9_9      OBJ        11022
+    y_9_9      linearized_activation_9_9 1
+    y_9_9      activation_9_9 1
+    y_9_9      assignment_9 1
+    y_9_10     OBJ        8448
+    y_9_10     linearized_activation_9_10 1
+    y_9_10     activation_9_10 1
+    y_9_10     assignment_10 1
+    y_9_11     OBJ        40809
+    y_9_11     linearized_activation_9_11 1
+    y_9_11     activation_9_11 1
+    y_9_11     assignment_11 1
+    y_10_0     OBJ        94446
+    y_10_0     linearized_activation_10_0 1
+    y_10_0     activation_10_0 1
+    y_10_0     assignment_0 1
+    y_10_1     OBJ        22375
+    y_10_1     linearized_activation_10_1 1
+    y_10_1     activation_10_1 1
+    y_10_1     assignment_1 1
+    y_10_2     OBJ        30758
+    y_10_2     linearized_activation_10_2 1
+    y_10_2     activation_10_2 1
+    y_10_2     assignment_2 1
+    y_10_3     OBJ        27219
+    y_10_3     linearized_activation_10_3 1
+    y_10_3     activation_10_3 1
+    y_10_3     assignment_3 1
+    y_10_4     OBJ        7906
+    y_10_4     linearized_activation_10_4 1
+    y_10_4     activation_10_4 1
+    y_10_4     assignment_4 1
+    y_10_5     OBJ        92682
+    y_10_5     linearized_activation_10_5 1
+    y_10_5     activation_10_5 1
+    y_10_5     assignment_5 1
+    y_10_6     OBJ        20412
+    y_10_6     linearized_activation_10_6 1
+    y_10_6     activation_10_6 1
+    y_10_6     assignment_6 1
+    y_10_7     OBJ        26036
+    y_10_7     linearized_activation_10_7 1
+    y_10_7     activation_10_7 1
+    y_10_7     assignment_7 1
+    y_10_8     OBJ        11473
+    y_10_8     linearized_activation_10_8 1
+    y_10_8     activation_10_8 1
+    y_10_8     assignment_8 1
+    y_10_9     OBJ        3036
+    y_10_9     linearized_activation_10_9 1
+    y_10_9     activation_10_9 1
+    y_10_9     assignment_9 1
+    y_10_10    OBJ        5632
+    y_10_10    linearized_activation_10_10 1
+    y_10_10    activation_10_10 1
+    y_10_10    assignment_10 1
+    y_10_11    OBJ        33672
+    y_10_11    linearized_activation_10_11 1
+    y_10_11    activation_10_11 1
+    y_10_11    assignment_11 1
+    y_11_0     OBJ        47520
+    y_11_0     linearized_activation_11_0 1
+    y_11_0     activation_11_0 1
+    y_11_0     assignment_0 1
+    y_11_1     OBJ        32041
+    y_11_1     linearized_activation_11_1 1
+    y_11_1     activation_11_1 1
+    y_11_1     assignment_1 1
+    y_11_2     OBJ        49855
+    y_11_2     linearized_activation_11_2 1
+    y_11_2     activation_11_2 1
+    y_11_2     assignment_2 1
+    y_11_3     OBJ        33798
+    y_11_3     linearized_activation_11_3 1
+    y_11_3     activation_11_3 1
+    y_11_3     assignment_3 1
+    y_11_4     OBJ        22184
+    y_11_4     linearized_activation_11_4 1
+    y_11_4     activation_11_4 1
+    y_11_4     assignment_4 1
+    y_11_5     OBJ        105792
+    y_11_5     linearized_activation_11_5 1
+    y_11_5     activation_11_5 1
+    y_11_5     assignment_5 1
+    y_11_6     OBJ        3672
+    y_11_6     linearized_activation_11_6 1
+    y_11_6     activation_11_6 1
+    y_11_6     assignment_6 1
+    y_11_7     OBJ        31740
+    y_11_7     linearized_activation_11_7 1
+    y_11_7     activation_11_7 1
+    y_11_7     assignment_7 1
+    y_11_8     OBJ        23639
+    y_11_8     linearized_activation_11_8 1
+    y_11_8     activation_11_8 1
+    y_11_8     assignment_8 1
+    y_11_9     OBJ        13464
+    y_11_9     linearized_activation_11_9 1
+    y_11_9     activation_11_9 1
+    y_11_9     assignment_9 1
+    y_11_10    OBJ        9472
+    y_11_10    linearized_activation_11_10 1
+    y_11_10    activation_11_10 1
+    y_11_10    assignment_10 1
+    y_11_11    OBJ        42456
+    y_11_11    linearized_activation_11_11 1
+    y_11_11    activation_11_11 1
+    y_11_11    assignment_11 1
+    z_0        OBJ        300267
+    z_0        assignment_0 1
+    z_1        OBJ        180969
+    z_1        assignment_1 1
+    z_2        OBJ        170859
+    z_2        assignment_2 1
+    z_3        OBJ        130419
+    z_3        assignment_3 1
+    z_4        OBJ        119298
+    z_4        assignment_4 1
+    z_5        OBJ        115254
+    z_5        assignment_5 1
+    z_6        OBJ        109188
+    z_6        assignment_6 1
+    z_7        OBJ        93012
+    z_7        assignment_7 1
+    z_8        OBJ        77847
+    z_8        assignment_8 1
+    z_9        OBJ        66726
+    z_9        assignment_9 1
+    z_10       OBJ        64704
+    z_10       assignment_10 1
+    z_11       OBJ        61671
+    z_11       assignment_11 1
+    MARKER    'MARKER'                 'INTORG'
+    x_0        OBJ        115800
+    x_0        activation_0_11 -1
+    x_0        activation_0_10 -1
+    x_0        activation_0_9 -1
+    x_0        activation_0_8 -1
+    x_0        activation_0_7 -1
+    x_0        activation_0_6 -1
+    x_0        activation_0_5 -1
+    x_0        activation_0_4 -1
+    x_0        activation_0_3 -1
+    x_0        activation_0_2 -1
+    x_0        activation_0_1 -1
+    x_0        activation_0_0 -1
+    x_1        OBJ        101800
+    x_1        activation_1_11 -1
+    x_1        activation_1_10 -1
+    x_1        activation_1_9 -1
+    x_1        activation_1_8 -1
+    x_1        activation_1_7 -1
+    x_1        activation_1_6 -1
+    x_1        activation_1_5 -1
+    x_1        activation_1_4 -1
+    x_1        activation_1_3 -1
+    x_1        activation_1_2 -1
+    x_1        activation_1_1 -1
+    x_1        activation_1_0 -1
+    x_2        OBJ        72600
+    x_2        activation_2_11 -1
+    x_2        activation_2_10 -1
+    x_2        activation_2_9 -1
+    x_2        activation_2_8 -1
+    x_2        activation_2_7 -1
+    x_2        activation_2_6 -1
+    x_2        activation_2_5 -1
+    x_2        activation_2_4 -1
+    x_2        activation_2_3 -1
+    x_2        activation_2_2 -1
+    x_2        activation_2_1 -1
+    x_2        activation_2_0 -1
+    x_3        OBJ        72400
+    x_3        activation_3_11 -1
+    x_3        activation_3_10 -1
+    x_3        activation_3_9 -1
+    x_3        activation_3_8 -1
+    x_3        activation_3_7 -1
+    x_3        activation_3_6 -1
+    x_3        activation_3_5 -1
+    x_3        activation_3_4 -1
+    x_3        activation_3_3 -1
+    x_3        activation_3_2 -1
+    x_3        activation_3_1 -1
+    x_3        activation_3_0 -1
+    x_4        OBJ        38400
+    x_4        activation_4_11 -1
+    x_4        activation_4_10 -1
+    x_4        activation_4_9 -1
+    x_4        activation_4_8 -1
+    x_4        activation_4_7 -1
+    x_4        activation_4_6 -1
+    x_4        activation_4_5 -1
+    x_4        activation_4_4 -1
+    x_4        activation_4_3 -1
+    x_4        activation_4_2 -1
+    x_4        activation_4_1 -1
+    x_4        activation_4_0 -1
+    x_5        OBJ        59200
+    x_5        activation_5_11 -1
+    x_5        activation_5_10 -1
+    x_5        activation_5_9 -1
+    x_5        activation_5_8 -1
+    x_5        activation_5_7 -1
+    x_5        activation_5_6 -1
+    x_5        activation_5_5 -1
+    x_5        activation_5_4 -1
+    x_5        activation_5_3 -1
+    x_5        activation_5_2 -1
+    x_5        activation_5_1 -1
+    x_5        activation_5_0 -1
+    x_6        OBJ        66000
+    x_6        activation_6_11 -1
+    x_6        activation_6_10 -1
+    x_6        activation_6_9 -1
+    x_6        activation_6_8 -1
+    x_6        activation_6_7 -1
+    x_6        activation_6_6 -1
+    x_6        activation_6_5 -1
+    x_6        activation_6_4 -1
+    x_6        activation_6_3 -1
+    x_6        activation_6_2 -1
+    x_6        activation_6_1 -1
+    x_6        activation_6_0 -1
+    x_7        OBJ        48400
+    x_7        activation_7_11 -1
+    x_7        activation_7_10 -1
+    x_7        activation_7_9 -1
+    x_7        activation_7_8 -1
+    x_7        activation_7_7 -1
+    x_7        activation_7_6 -1
+    x_7        activation_7_5 -1
+    x_7        activation_7_4 -1
+    x_7        activation_7_3 -1
+    x_7        activation_7_2 -1
+    x_7        activation_7_1 -1
+    x_7        activation_7_0 -1
+    x_8        OBJ        71300
+    x_8        activation_8_11 -1
+    x_8        activation_8_10 -1
+    x_8        activation_8_9 -1
+    x_8        activation_8_8 -1
+    x_8        activation_8_7 -1
+    x_8        activation_8_6 -1
+    x_8        activation_8_5 -1
+    x_8        activation_8_4 -1
+    x_8        activation_8_3 -1
+    x_8        activation_8_2 -1
+    x_8        activation_8_1 -1
+    x_8        activation_8_0 -1
+    x_9        OBJ        96600
+    x_9        activation_9_11 -1
+    x_9        activation_9_10 -1
+    x_9        activation_9_9 -1
+    x_9        activation_9_8 -1
+    x_9        activation_9_7 -1
+    x_9        activation_9_6 -1
+    x_9        activation_9_5 -1
+    x_9        activation_9_4 -1
+    x_9        activation_9_3 -1
+    x_9        activation_9_2 -1
+    x_9        activation_9_1 -1
+    x_9        activation_9_0 -1
+    x_10       OBJ        71200
+    x_10       activation_10_11 -1
+    x_10       activation_10_10 -1
+    x_10       activation_10_9 -1
+    x_10       activation_10_8 -1
+    x_10       activation_10_7 -1
+    x_10       activation_10_6 -1
+    x_10       activation_10_5 -1
+    x_10       activation_10_4 -1
+    x_10       activation_10_3 -1
+    x_10       activation_10_2 -1
+    x_10       activation_10_1 -1
+    x_10       activation_10_0 -1
+    x_11       OBJ        66600
+    x_11       activation_11_11 -1
+    x_11       activation_11_10 -1
+    x_11       activation_11_9 -1
+    x_11       activation_11_8 -1
+    x_11       activation_11_7 -1
+    x_11       activation_11_6 -1
+    x_11       activation_11_5 -1
+    x_11       activation_11_4 -1
+    x_11       activation_11_3 -1
+    x_11       activation_11_2 -1
+    x_11       activation_11_1 -1
+    x_11       activation_11_0 -1
+    MARKER    'MARKER'                 'INTEND'
+RHS
+    RHS       assignment_0 1
+    RHS       assignment_1 1
+    RHS       assignment_2 1
+    RHS       assignment_3 1
+    RHS       assignment_4 1
+    RHS       assignment_5 1
+    RHS       assignment_6 1
+    RHS       assignment_7 1
+    RHS       assignment_8 1
+    RHS       assignment_9 1
+    RHS       assignment_10 1
+    RHS       assignment_11 1
+    RHS       activation_0_0 -0
+    RHS       activation_0_1 -0
+    RHS       activation_0_2 -0
+    RHS       activation_0_3 -0
+    RHS       activation_0_4 -0
+    RHS       activation_0_5 -0
+    RHS       activation_0_6 -0
+    RHS       activation_0_7 -0
+    RHS       activation_0_8 -0
+    RHS       activation_0_9 -0
+    RHS       activation_0_10 -0
+    RHS       activation_0_11 -0
+    RHS       activation_1_0 -0
+    RHS       activation_1_1 -0
+    RHS       activation_1_2 -0
+    RHS       activation_1_3 -0
+    RHS       activation_1_4 -0
+    RHS       activation_1_5 -0
+    RHS       activation_1_6 -0
+    RHS       activation_1_7 -0
+    RHS       activation_1_8 -0
+    RHS       activation_1_9 -0
+    RHS       activation_1_10 -0
+    RHS       activation_1_11 -0
+    RHS       activation_2_0 -0
+    RHS       activation_2_1 -0
+    RHS       activation_2_2 -0
+    RHS       activation_2_3 -0
+    RHS       activation_2_4 -0
+    RHS       activation_2_5 -0
+    RHS       activation_2_6 -0
+    RHS       activation_2_7 -0
+    RHS       activation_2_8 -0
+    RHS       activation_2_9 -0
+    RHS       activation_2_10 -0
+    RHS       activation_2_11 -0
+    RHS       activation_3_0 -0
+    RHS       activation_3_1 -0
+    RHS       activation_3_2 -0
+    RHS       activation_3_3 -0
+    RHS       activation_3_4 -0
+    RHS       activation_3_5 -0
+    RHS       activation_3_6 -0
+    RHS       activation_3_7 -0
+    RHS       activation_3_8 -0
+    RHS       activation_3_9 -0
+    RHS       activation_3_10 -0
+    RHS       activation_3_11 -0
+    RHS       activation_4_0 -0
+    RHS       activation_4_1 -0
+    RHS       activation_4_2 -0
+    RHS       activation_4_3 -0
+    RHS       activation_4_4 -0
+    RHS       activation_4_5 -0
+    RHS       activation_4_6 -0
+    RHS       activation_4_7 -0
+    RHS       activation_4_8 -0
+    RHS       activation_4_9 -0
+    RHS       activation_4_10 -0
+    RHS       activation_4_11 -0
+    RHS       activation_5_0 -0
+    RHS       activation_5_1 -0
+    RHS       activation_5_2 -0
+    RHS       activation_5_3 -0
+    RHS       activation_5_4 -0
+    RHS       activation_5_5 -0
+    RHS       activation_5_6 -0
+    RHS       activation_5_7 -0
+    RHS       activation_5_8 -0
+    RHS       activation_5_9 -0
+    RHS       activation_5_10 -0
+    RHS       activation_5_11 -0
+    RHS       activation_6_0 -0
+    RHS       activation_6_1 -0
+    RHS       activation_6_2 -0
+    RHS       activation_6_3 -0
+    RHS       activation_6_4 -0
+    RHS       activation_6_5 -0
+    RHS       activation_6_6 -0
+    RHS       activation_6_7 -0
+    RHS       activation_6_8 -0
+    RHS       activation_6_9 -0
+    RHS       activation_6_10 -0
+    RHS       activation_6_11 -0
+    RHS       activation_7_0 -0
+    RHS       activation_7_1 -0
+    RHS       activation_7_2 -0
+    RHS       activation_7_3 -0
+    RHS       activation_7_4 -0
+    RHS       activation_7_5 -0
+    RHS       activation_7_6 -0
+    RHS       activation_7_7 -0
+    RHS       activation_7_8 -0
+    RHS       activation_7_9 -0
+    RHS       activation_7_10 -0
+    RHS       activation_7_11 -0
+    RHS       activation_8_0 -0
+    RHS       activation_8_1 -0
+    RHS       activation_8_2 -0
+    RHS       activation_8_3 -0
+    RHS       activation_8_4 -0
+    RHS       activation_8_5 -0
+    RHS       activation_8_6 -0
+    RHS       activation_8_7 -0
+    RHS       activation_8_8 -0
+    RHS       activation_8_9 -0
+    RHS       activation_8_10 -0
+    RHS       activation_8_11 -0
+    RHS       activation_9_0 -0
+    RHS       activation_9_1 -0
+    RHS       activation_9_2 -0
+    RHS       activation_9_3 -0
+    RHS       activation_9_4 -0
+    RHS       activation_9_5 -0
+    RHS       activation_9_6 -0
+    RHS       activation_9_7 -0
+    RHS       activation_9_8 -0
+    RHS       activation_9_9 -0
+    RHS       activation_9_10 -0
+    RHS       activation_9_11 -0
+    RHS       activation_10_0 -0
+    RHS       activation_10_1 -0
+    RHS       activation_10_2 -0
+    RHS       activation_10_3 -0
+    RHS       activation_10_4 -0
+    RHS       activation_10_5 -0
+    RHS       activation_10_6 -0
+    RHS       activation_10_7 -0
+    RHS       activation_10_8 -0
+    RHS       activation_10_9 -0
+    RHS       activation_10_10 -0
+    RHS       activation_10_11 -0
+    RHS       activation_11_0 -0
+    RHS       activation_11_1 -0
+    RHS       activation_11_2 -0
+    RHS       activation_11_3 -0
+    RHS       activation_11_4 -0
+    RHS       activation_11_5 -0
+    RHS       activation_11_6 -0
+    RHS       activation_11_7 -0
+    RHS       activation_11_8 -0
+    RHS       activation_11_9 -0
+    RHS       activation_11_10 -0
+    RHS       activation_11_11 -0
+    RHS       linearized_activation_0_0 1
+    RHS       linearized_activation_0_1 1
+    RHS       linearized_activation_0_2 1
+    RHS       linearized_activation_0_3 1
+    RHS       linearized_activation_0_4 1
+    RHS       linearized_activation_0_5 1
+    RHS       linearized_activation_0_6 1
+    RHS       linearized_activation_0_7 1
+    RHS       linearized_activation_0_8 1
+    RHS       linearized_activation_0_9 1
+    RHS       linearized_activation_0_10 1
+    RHS       linearized_activation_0_11 1
+    RHS       linearized_activation_1_0 1
+    RHS       linearized_activation_1_1 1
+    RHS       linearized_activation_1_2 1
+    RHS       linearized_activation_1_3 1
+    RHS       linearized_activation_1_4 1
+    RHS       linearized_activation_1_5 1
+    RHS       linearized_activation_1_6 1
+    RHS       linearized_activation_1_7 1
+    RHS       linearized_activation_1_8 1
+    RHS       linearized_activation_1_9 1
+    RHS       linearized_activation_1_10 1
+    RHS       linearized_activation_1_11 1
+    RHS       linearized_activation_2_0 1
+    RHS       linearized_activation_2_1 1
+    RHS       linearized_activation_2_2 1
+    RHS       linearized_activation_2_3 1
+    RHS       linearized_activation_2_4 1
+    RHS       linearized_activation_2_5 1
+    RHS       linearized_activation_2_6 1
+    RHS       linearized_activation_2_7 1
+    RHS       linearized_activation_2_8 1
+    RHS       linearized_activation_2_9 1
+    RHS       linearized_activation_2_10 1
+    RHS       linearized_activation_2_11 1
+    RHS       linearized_activation_3_0 1
+    RHS       linearized_activation_3_1 1
+    RHS       linearized_activation_3_2 1
+    RHS       linearized_activation_3_3 1
+    RHS       linearized_activation_3_4 1
+    RHS       linearized_activation_3_5 1
+    RHS       linearized_activation_3_6 1
+    RHS       linearized_activation_3_7 1
+    RHS       linearized_activation_3_8 1
+    RHS       linearized_activation_3_9 1
+    RHS       linearized_activation_3_10 1
+    RHS       linearized_activation_3_11 1
+    RHS       linearized_activation_4_0 1
+    RHS       linearized_activation_4_1 1
+    RHS       linearized_activation_4_2 1
+    RHS       linearized_activation_4_3 1
+    RHS       linearized_activation_4_4 1
+    RHS       linearized_activation_4_5 1
+    RHS       linearized_activation_4_6 1
+    RHS       linearized_activation_4_7 1
+    RHS       linearized_activation_4_8 1
+    RHS       linearized_activation_4_9 1
+    RHS       linearized_activation_4_10 1
+    RHS       linearized_activation_4_11 1
+    RHS       linearized_activation_5_0 1
+    RHS       linearized_activation_5_1 1
+    RHS       linearized_activation_5_2 1
+    RHS       linearized_activation_5_3 1
+    RHS       linearized_activation_5_4 1
+    RHS       linearized_activation_5_5 1
+    RHS       linearized_activation_5_6 1
+    RHS       linearized_activation_5_7 1
+    RHS       linearized_activation_5_8 1
+    RHS       linearized_activation_5_9 1
+    RHS       linearized_activation_5_10 1
+    RHS       linearized_activation_5_11 1
+    RHS       linearized_activation_6_0 1
+    RHS       linearized_activation_6_1 1
+    RHS       linearized_activation_6_2 1
+    RHS       linearized_activation_6_3 1
+    RHS       linearized_activation_6_4 1
+    RHS       linearized_activation_6_5 1
+    RHS       linearized_activation_6_6 1
+    RHS       linearized_activation_6_7 1
+    RHS       linearized_activation_6_8 1
+    RHS       linearized_activation_6_9 1
+    RHS       linearized_activation_6_10 1
+    RHS       linearized_activation_6_11 1
+    RHS       linearized_activation_7_0 1
+    RHS       linearized_activation_7_1 1
+    RHS       linearized_activation_7_2 1
+    RHS       linearized_activation_7_3 1
+    RHS       linearized_activation_7_4 1
+    RHS       linearized_activation_7_5 1
+    RHS       linearized_activation_7_6 1
+    RHS       linearized_activation_7_7 1
+    RHS       linearized_activation_7_8 1
+    RHS       linearized_activation_7_9 1
+    RHS       linearized_activation_7_10 1
+    RHS       linearized_activation_7_11 1
+    RHS       linearized_activation_8_0 1
+    RHS       linearized_activation_8_1 1
+    RHS       linearized_activation_8_2 1
+    RHS       linearized_activation_8_3 1
+    RHS       linearized_activation_8_4 1
+    RHS       linearized_activation_8_5 1
+    RHS       linearized_activation_8_6 1
+    RHS       linearized_activation_8_7 1
+    RHS       linearized_activation_8_8 1
+    RHS       linearized_activation_8_9 1
+    RHS       linearized_activation_8_10 1
+    RHS       linearized_activation_8_11 1
+    RHS       linearized_activation_9_0 1
+    RHS       linearized_activation_9_1 1
+    RHS       linearized_activation_9_2 1
+    RHS       linearized_activation_9_3 1
+    RHS       linearized_activation_9_4 1
+    RHS       linearized_activation_9_5 1
+    RHS       linearized_activation_9_6 1
+    RHS       linearized_activation_9_7 1
+    RHS       linearized_activation_9_8 1
+    RHS       linearized_activation_9_9 1
+    RHS       linearized_activation_9_10 1
+    RHS       linearized_activation_9_11 1
+    RHS       linearized_activation_10_0 1
+    RHS       linearized_activation_10_1 1
+    RHS       linearized_activation_10_2 1
+    RHS       linearized_activation_10_3 1
+    RHS       linearized_activation_10_4 1
+    RHS       linearized_activation_10_5 1
+    RHS       linearized_activation_10_6 1
+    RHS       linearized_activation_10_7 1
+    RHS       linearized_activation_10_8 1
+    RHS       linearized_activation_10_9 1
+    RHS       linearized_activation_10_10 1
+    RHS       linearized_activation_10_11 1
+    RHS       linearized_activation_11_0 1
+    RHS       linearized_activation_11_1 1
+    RHS       linearized_activation_11_2 1
+    RHS       linearized_activation_11_3 1
+    RHS       linearized_activation_11_4 1
+    RHS       linearized_activation_11_5 1
+    RHS       linearized_activation_11_6 1
+    RHS       linearized_activation_11_7 1
+    RHS       linearized_activation_11_8 1
+    RHS       linearized_activation_11_9 1
+    RHS       linearized_activation_11_10 1
+    RHS       linearized_activation_11_11 1
+BOUNDS
+ LI BND       x_0        0
+ UI BND       x_0        1
+ LI BND       x_1        0
+ UI BND       x_1        1
+ LI BND       x_2        0
+ UI BND       x_2        1
+ LI BND       x_3        0
+ UI BND       x_3        1
+ LI BND       x_4        0
+ UI BND       x_4        1
+ LI BND       x_5        0
+ UI BND       x_5        1
+ LI BND       x_6        0
+ UI BND       x_6        1
+ LI BND       x_7        0
+ UI BND       x_7        1
+ LI BND       x_8        0
+ UI BND       x_8        1
+ LI BND       x_9        0
+ UI BND       x_9        1
+ LI BND       x_10       0
+ UI BND       x_10       1
+ LI BND       x_11       0
+ UI BND       x_11       1
+ LO BND       y_0_0      0
+ LO BND       y_0_1      0
+ LO BND       y_0_2      0
+ LO BND       y_0_3      0
+ LO BND       y_0_4      0
+ LO BND       y_0_5      0
+ LO BND       y_0_6      0
+ LO BND       y_0_7      0
+ LO BND       y_0_8      0
+ LO BND       y_0_9      0
+ LO BND       y_0_10     0
+ LO BND       y_0_11     0
+ LO BND       y_1_0      0
+ LO BND       y_1_1      0
+ LO BND       y_1_2      0
+ LO BND       y_1_3      0
+ LO BND       y_1_4      0
+ LO BND       y_1_5      0
+ LO BND       y_1_6      0
+ LO BND       y_1_7      0
+ LO BND       y_1_8      0
+ LO BND       y_1_9      0
+ LO BND       y_1_10     0
+ LO BND       y_1_11     0
+ LO BND       y_2_0      0
+ LO BND       y_2_1      0
+ LO BND       y_2_2      0
+ LO BND       y_2_3      0
+ LO BND       y_2_4      0
+ LO BND       y_2_5      0
+ LO BND       y_2_6      0
+ LO BND       y_2_7      0
+ LO BND       y_2_8      0
+ LO BND       y_2_9      0
+ LO BND       y_2_10     0
+ LO BND       y_2_11     0
+ LO BND       y_3_0      0
+ LO BND       y_3_1      0
+ LO BND       y_3_2      0
+ LO BND       y_3_3      0
+ LO BND       y_3_4      0
+ LO BND       y_3_5      0
+ LO BND       y_3_6      0
+ LO BND       y_3_7      0
+ LO BND       y_3_8      0
+ LO BND       y_3_9      0
+ LO BND       y_3_10     0
+ LO BND       y_3_11     0
+ LO BND       y_4_0      0
+ LO BND       y_4_1      0
+ LO BND       y_4_2      0
+ LO BND       y_4_3      0
+ LO BND       y_4_4      0
+ LO BND       y_4_5      0
+ LO BND       y_4_6      0
+ LO BND       y_4_7      0
+ LO BND       y_4_8      0
+ LO BND       y_4_9      0
+ LO BND       y_4_10     0
+ LO BND       y_4_11     0
+ LO BND       y_5_0      0
+ LO BND       y_5_1      0
+ LO BND       y_5_2      0
+ LO BND       y_5_3      0
+ LO BND       y_5_4      0
+ LO BND       y_5_5      0
+ LO BND       y_5_6      0
+ LO BND       y_5_7      0
+ LO BND       y_5_8      0
+ LO BND       y_5_9      0
+ LO BND       y_5_10     0
+ LO BND       y_5_11     0
+ LO BND       y_6_0      0
+ LO BND       y_6_1      0
+ LO BND       y_6_2      0
+ LO BND       y_6_3      0
+ LO BND       y_6_4      0
+ LO BND       y_6_5      0
+ LO BND       y_6_6      0
+ LO BND       y_6_7      0
+ LO BND       y_6_8      0
+ LO BND       y_6_9      0
+ LO BND       y_6_10     0
+ LO BND       y_6_11     0
+ LO BND       y_7_0      0
+ LO BND       y_7_1      0
+ LO BND       y_7_2      0
+ LO BND       y_7_3      0
+ LO BND       y_7_4      0
+ LO BND       y_7_5      0
+ LO BND       y_7_6      0
+ LO BND       y_7_7      0
+ LO BND       y_7_8      0
+ LO BND       y_7_9      0
+ LO BND       y_7_10     0
+ LO BND       y_7_11     0
+ LO BND       y_8_0      0
+ LO BND       y_8_1      0
+ LO BND       y_8_2      0
+ LO BND       y_8_3      0
+ LO BND       y_8_4      0
+ LO BND       y_8_5      0
+ LO BND       y_8_6      0
+ LO BND       y_8_7      0
+ LO BND       y_8_8      0
+ LO BND       y_8_9      0
+ LO BND       y_8_10     0
+ LO BND       y_8_11     0
+ LO BND       y_9_0      0
+ LO BND       y_9_1      0
+ LO BND       y_9_2      0
+ LO BND       y_9_3      0
+ LO BND       y_9_4      0
+ LO BND       y_9_5      0
+ LO BND       y_9_6      0
+ LO BND       y_9_7      0
+ LO BND       y_9_8      0
+ LO BND       y_9_9      0
+ LO BND       y_9_10     0
+ LO BND       y_9_11     0
+ LO BND       y_10_0     0
+ LO BND       y_10_1     0
+ LO BND       y_10_2     0
+ LO BND       y_10_3     0
+ LO BND       y_10_4     0
+ LO BND       y_10_5     0
+ LO BND       y_10_6     0
+ LO BND       y_10_7     0
+ LO BND       y_10_8     0
+ LO BND       y_10_9     0
+ LO BND       y_10_10    0
+ LO BND       y_10_11    0
+ LO BND       y_11_0     0
+ LO BND       y_11_1     0
+ LO BND       y_11_2     0
+ LO BND       y_11_3     0
+ LO BND       y_11_4     0
+ LO BND       y_11_5     0
+ LO BND       y_11_6     0
+ LO BND       y_11_7     0
+ LO BND       y_11_8     0
+ LO BND       y_11_9     0
+ LO BND       y_11_10    0
+ LO BND       y_11_11    0
+ LO BND       z_0        0
+ LO BND       z_1        0
+ LO BND       z_2        0
+ LO BND       z_3        0
+ LO BND       z_4        0
+ LO BND       z_5        0
+ LO BND       z_6        0
+ LO BND       z_7        0
+ LO BND       z_8        0
+ LO BND       z_9        0
+ LO BND       z_10       0
+ LO BND       z_11       0
+ENDATA
