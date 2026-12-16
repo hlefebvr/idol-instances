@@ -1,0 +1,69 @@
+NAME capped_simplex-50
+ROWS
+ N  OBJ
+ E  total_demand
+COLUMNS
+    u_0        OBJ        0
+    u_0        total_demand 1
+    u_1        OBJ        0
+    u_1        total_demand 1
+    u_2        OBJ        0
+    u_2        total_demand 1
+    u_3        OBJ        0
+    u_3        total_demand 1
+    u_4        OBJ        0
+    u_4        total_demand 1
+    u_5        OBJ        0
+    u_5        total_demand 1
+    u_6        OBJ        0
+    u_6        total_demand 1
+    u_7        OBJ        0
+    u_7        total_demand 1
+    u_8        OBJ        0
+    u_8        total_demand 1
+    u_9        OBJ        0
+    u_9        total_demand 1
+    u_10       OBJ        0
+    u_10       total_demand 1
+    u_11       OBJ        0
+    u_11       total_demand 1
+    u_12       OBJ        0
+    u_12       total_demand 1
+    u_13       OBJ        0
+    u_13       total_demand 1
+    u_14       OBJ        0
+    u_14       total_demand 1
+RHS
+    RHS       total_demand 100
+BOUNDS
+ LO BND       u_0        0
+ UP BND       u_0        50
+ LO BND       u_1        0
+ UP BND       u_1        50
+ LO BND       u_2        0
+ UP BND       u_2        50
+ LO BND       u_3        0
+ UP BND       u_3        50
+ LO BND       u_4        0
+ UP BND       u_4        50
+ LO BND       u_5        0
+ UP BND       u_5        50
+ LO BND       u_6        0
+ UP BND       u_6        50
+ LO BND       u_7        0
+ UP BND       u_7        50
+ LO BND       u_8        0
+ UP BND       u_8        50
+ LO BND       u_9        0
+ UP BND       u_9        50
+ LO BND       u_10       0
+ UP BND       u_10       50
+ LO BND       u_11       0
+ UP BND       u_11       50
+ LO BND       u_12       0
+ UP BND       u_12       50
+ LO BND       u_13       0
+ UP BND       u_13       50
+ LO BND       u_14       0
+ UP BND       u_14       50
+ENDATA
