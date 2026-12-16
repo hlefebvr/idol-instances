@@ -8,121 +8,221 @@
   <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <script src="assets/common.js"></script>
+  <style>
+    /* home page only */
+    .home-hero {
+      position: relative;
+      margin: -2rem -1.5rem 0;
+      padding: 5.5rem 1.5rem 4.5rem;
+      text-align: center;
+      isolation: isolate;
+    }
+    .home-hero::before {
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      background-image: radial-gradient(rgba(15, 23, 42, 0.13) 1px, transparent 1px);
+      background-size: 22px 22px;
+      background-position: center top;
+      -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+              mask-image: linear-gradient(to bottom, #000 55%, transparent);
+    }
+    .home-hero .inner { max-width: 820px; margin: 0 auto; }
+    .pill-meta {
+      display: inline-flex; gap: .6rem; align-items: center;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 100px;
+      padding: .3rem .9rem; font-size: .85rem; color: var(--muted); box-shadow: var(--shadow);
+    }
+    .pill-meta .dot { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 3px rgba(34, 197, 94, .18); }
+    .home-hero h1 { font-size: 3.3rem; line-height: 1.05; letter-spacing: -0.045em; font-weight: 800; margin: 1.4rem 0 1rem; }
+    .home-hero h1 em { font-style: normal; color: var(--muted); font-weight: 600; }
+    .home-hero .sub { color: var(--muted); font-size: 1.15rem; max-width: 640px; margin: 0 auto 2rem; }
+    .search-big {
+      display: flex; align-items: center; gap: .5rem; max-width: 640px; margin: 0 auto;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: .4rem .4rem .4rem 1rem;
+      box-shadow: 0 12px 40px rgba(15, 23, 42, 0.10);
+    }
+    .search-big:focus-within { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(47, 66, 255, .12), 0 12px 40px rgba(15, 23, 42, 0.10); }
+    .search-big svg { color: var(--muted); flex: none; }
+    .search-big input { flex: 1; border: none; outline: none; font: inherit; font-size: 1.05rem; background: transparent; padding: .5rem 0; min-width: 0; }
+    .search-big .btn { padding: .65rem 1.2rem; border-radius: 10px; }
+    .quick { display: flex; gap: .5rem; flex-wrap: wrap; justify-content: center; margin-top: 1.3rem; }
+    .quick a {
+      font-size: .85rem; color: var(--fg-2); background: var(--surface); border: 1px solid var(--line);
+      border-radius: 100px; padding: .3rem .85rem; transition: border-color .15s, color .15s;
+    }
+    .quick a:hover { border-color: var(--fg); color: var(--fg); }
+
+    .numbers {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+      margin: 1rem 0 3.5rem;
+    }
+    .numbers > div { padding: 1.4rem 1.2rem; border-left: 1px solid var(--line); }
+    .numbers > div:first-child { border-left: none; }
+    .numbers .v { font-size: 2.2rem; font-weight: 800; letter-spacing: -0.04em; line-height: 1.1; }
+    .numbers .l { color: var(--muted); font-size: .9rem; }
+    @media (max-width: 800px) { .numbers { grid-template-columns: repeat(2, 1fr); } .home-hero h1 { font-size: 2.3rem; } }
+
+    .section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 1rem; }
+    .section-head h2 { margin: 0; font-size: 1.5rem; }
+    .section-head a { font-size: .9rem; font-weight: 500; }
+
+    .classbar { display: flex; height: 14px; border-radius: 100px; overflow: hidden; gap: 3px; margin-bottom: 1.5rem; }
+    .classbar a { display: block; height: 100%; transition: opacity .15s; }
+    .classbar a:hover { opacity: .75; }
+    .classes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; margin-bottom: 3.5rem; }
+    @media (max-width: 900px) { .classes { grid-template-columns: 1fr; } }
+    .cls .top { display: flex; align-items: center; gap: .55rem; font-weight: 700; font-size: 1.05rem; }
+    .cls .sw { width: 12px; height: 12px; border-radius: 4px; flex: none; }
+    .cls .n { margin-left: auto; font-weight: 600; color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
+    .cls .formula { overflow-x: auto; overflow-y: hidden; margin: .4rem 0 .2rem; }
+    .cls .formula .katex { font-size: 1em; }
+    .cls p { color: var(--muted); font-size: .92rem; margin: 0; }
+
+    .coll-list { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); overflow: hidden; margin-bottom: 3.5rem; }
+    .coll-row {
+      display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.5fr) 130px 170px;
+      gap: 1.2rem; align-items: center; padding: .95rem 1.2rem; border-top: 1px solid var(--line-2); color: inherit;
+      transition: background .12s;
+    }
+    .coll-row:first-child { border-top: none; }
+    .coll-row:hover { background: var(--surface-2); color: inherit; }
+    .coll-row .t { font-weight: 600; color: var(--fg); }
+    .coll-row .a { color: var(--muted); font-size: .88rem; }
+    .coll-row .cnt { display: flex; align-items: center; gap: .6rem; font-variant-numeric: tabular-nums; font-size: .9rem; }
+    .coll-row .cnt .track { flex: 1; height: 6px; background: var(--line-2); border-radius: 100px; overflow: hidden; }
+    .coll-row .cnt .fill { height: 100%; border-radius: 100px; }
+    @media (max-width: 900px) { .coll-row { grid-template-columns: 1fr; gap: .3rem; } }
+
+    .bottom { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+    @media (max-width: 900px) { .bottom { grid-template-columns: 1fr; } }
+    .bottom h3 { margin: 0 0 .4rem; font-size: 1rem; }
+    .bottom p { color: var(--muted); font-size: .92rem; margin: 0; }
+    .bottom code { white-space: normal; word-break: break-word; display: inline; line-height: 1.9; }
+  </style>
 </head>
 <body>
 <main>
-  <section class="hero">
-    <div>
-      <div class="page-head"><div class="eyebrow">Benchmark library</div></div>
-      <h1>Instances for <span class="highlight">robust</span> optimization under uncertainty</h1>
-      <p class="lead">
-        Static robust, two-stage robust and robust bilevel problems with a wait-and-see follower,
-        taken from or generated as in the literature, in a single MPS-based <a href="format.html">file format</a>,
-        with the statistics you need to pick a solution method.
+  <section class="home-hero">
+    <div class="inner">
+      <span class="pill-meta"><span class="dot"></span><span id="meta-line">Loading…</span></span>
+      <h1>Benchmark instances for robust optimization <em>— static, two-stage, wait-and-see.</em></h1>
+      <p class="sub">
+        Instances from the literature in one MPS-based format, indexed by size, variable types,
+        where the uncertainty enters and the properties that decide which method applies.
       </p>
-      <div class="actions">
-        <a class="btn primary" href="instances.html">Browse the instances →</a>
-        <a class="btn" href="collections.html">Collections</a>
-        <a class="btn" href="downloads.html">Download</a>
+      <form class="search-big" id="search" role="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input name="q" placeholder="Search an instance, a collection or an application (e.g. uflp, knapsack)…" aria-label="search">
+        <button class="btn primary" type="submit">Search</button>
+      </form>
+      <div class="quick">
+        <a href="instances.html#class=two-stage">Two-stage</a>
+        <a href="instances.html#class=wait-and-see">Wait-and-see follower</a>
+        <a href="instances.html#y_type=continuous">Continuous recourse</a>
+        <a href="instances.html#y_type=integer">Integer recourse</a>
+        <a href="instances.html#unc_in=only_obj">Objective uncertainty</a>
+        <a href="instances.html#unc_in=only_rhs">Right-hand-side uncertainty</a>
+        <a href="instances.html#decision_dependent=yes">Decision-dependent sets</a>
       </div>
     </div>
-<pre><code><span style="color:#94a3b8"># one instance</span>
-Cap_F10_C10_d100/
-├── models/
-│   ├── uncertain_rhs/
-│   │   ├── model.mps          <span style="color:#94a3b8"># deterministic model</span>
-│   │   ├── stages.aux         <span style="color:#94a3b8"># second stage</span>
-│   │   └── uncertainty.par    <span style="color:#94a3b8"># where u enters</span>
-│   └── uncertain_technology_matrix/
-└── uncertainty_sets/
-    ├── budgeted-2.mps
-    ├── budgeted-3.mps
-    └── …</code></pre>
   </section>
 
-  <div class="grid stats" id="stats"></div>
+  <div class="numbers" id="numbers"></div>
 
-  <h2>Problem classes</h2>
-  <div class="grid cols-3">
-    <div class="card class-card">
-      <h3><span class="badge static">static</span></h3>
-      <div class="formula">\[\min_{x\in X}\ c^\top x \ \text{ s.t. }\ A(u)\,x \ge b(u)\ \ \forall u\in U\]</div>
-      <p>All decisions are taken before the uncertainty is revealed.</p>
-      <div class="count" id="count-static"></div>
+  <div class="section-head"><h2>Problem classes</h2><a href="format.html">How the class is encoded →</a></div>
+  <div class="classbar" id="classbar"></div>
+  <div class="classes">
+    <div class="cls" data-cls="static">
+      <div class="top"><span class="sw" style="background:#8b5cf6"></span>Static<span class="n"></span></div>
+      <div class="formula">\[\min_{x\in X}\ c^\top x\ \text{ s.t. }\ A(u)\,x \ge b(u)\ \ \forall u\in U\]</div>
+      <p>Every decision is taken before the uncertainty is revealed.</p>
     </div>
-    <div class="card class-card">
-      <h3><span class="badge two-stage">two-stage</span></h3>
+    <div class="cls" data-cls="two-stage">
+      <div class="top"><span class="sw" style="background:#2f42ff"></span>Two-stage<span class="n"></span></div>
       <div class="formula">\[\min_{x\in X}\ c^\top x + \max_{u\in U}\ \min_{y\in Y(x,u)}\ d^\top y\]</div>
-      <p>Second-stage decisions are taken once the uncertainty is revealed, in the interest of the decision maker.</p>
-      <div class="count" id="count-two-stage"></div>
+      <p>Recourse decisions adapt to the revealed uncertainty, in the decision maker's interest.</p>
     </div>
-    <div class="card class-card">
-      <h3><span class="badge wait-and-see">wait-and-see</span></h3>
+    <div class="cls" data-cls="wait-and-see">
+      <div class="top"><span class="sw" style="background:#f97316"></span>Wait-and-see follower<span class="n"></span></div>
       <div class="formula">\[\min_{x\in X}\ c^\top x + \max_{u\in U}\ \min_{y\in S(x,u)}\ d^\top y\]</div>
-      <p>The second stage is decided by a follower who optimizes its own objective \(f^\top y\) over \(Y(x,u)\)
-        once the uncertainty is revealed (optimistic setting).</p>
-      <div class="count" id="count-wait-and-see"></div>
+      <p>A follower reacts to the uncertainty by optimizing its own objective over \(Y(x,u)\) (optimistic setting).</p>
     </div>
   </div>
 
-  <h2>Collections</h2>
-  <div class="grid cols-3" id="collections"><p class="loading">Loading…</p></div>
+  <div class="section-head"><h2>Collections</h2><a href="collections.html">All details →</a></div>
+  <div class="coll-list" id="collections"><div class="coll-row"><span class="muted">Loading…</span></div></div>
 
-  <div class="grid cols-2" style="margin-top:2.6rem">
-    <div class="card">
-      <h3>How instances are organized</h3>
-      <p class="muted">
-        A collection gathers the instances of one paper. Each instance has one or several <em>models</em>, which
-        say where the uncertainty enters (objective, right-hand side, technology or recourse matrix), and one or
-        several <em>uncertainty sets</em>. Any model can be combined with any uncertainty set of its instance.
-        Each collection states whether its instances are <strong>exactly</strong> those of the paper, were
-        generated with the <strong>same generator</strong>, or with an <strong>adapted generator</strong>.
-      </p>
+  <div class="bottom">
+    <div>
+      <h3>One instance, several views</h3>
+      <p>Each instance has <em>models</em> (where the uncertainty enters) and <em>uncertainty sets</em>;
+        any model goes with any set. Generic sets are grouped by family, e.g. budgeted for all Γ.</p>
     </div>
-    <div class="card">
-      <h3>Solve them with idol</h3>
-      <p class="muted">
-        All instances can be read and solved with the command-line interface of
-        <a href="https://henrilefebvre.com/idol">idol</a>:
-      </p>
-<pre><code>idol_cl robust solve model.mps \
-    --aux stages.aux \
-    --par uncertainty.par \
-    --unc budgeted-2.mps</code></pre>
+    <div>
+      <h3>Traceable provenance</h3>
+      <p>Each collection states whether it contains the exact instances of a paper, instances from the same
+        generator, or from an adapted one. All generators are in the repository.</p>
+    </div>
+    <div>
+      <h3>Ready to solve</h3>
+      <p>All instances are read by the command-line interface of <a href="https://henrilefebvre.com/idol">idol</a>:
+        <code>idol_cl robust solve model.mps --aux stages.aux --par uncertainty.par --unc budgeted-2.mps</code></p>
     </div>
   </div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>
+const CLASS_COLORS = { "static": "#8b5cf6", "two-stage": "#2f42ff", "wait-and-see": "#f97316" };
+
 document.addEventListener("DOMContentLoaded", () => {
   if (window.renderMathInElement) renderMathInElement(document.body, { throwOnError: false });
+  document.getElementById("search").addEventListener("submit", e => {
+    e.preventDefault();
+    const q = e.target.elements.q.value.trim();
+    location.href = "instances.html" + (q ? `#q=${encodeURIComponent(q)}` : "");
+  });
 });
+
 loadIndex().then(index => {
   const rows = index.records;
   const key = r => `${r.collection}/${r.instance}`;
-  const count = cls => new Set(rows.filter(r => r.class === cls).map(key)).size;
   const instances = new Set(rows.map(key)).size;
-  const stats = [
-    [instances, "instances", `${rows.length.toLocaleString()} instance × model × set rows`],
-    [index.collections.length, "collections", `${new Set(index.collections.map(c => c.application)).size} applications`],
-    [count("two-stage"), "two-stage", "instances"],
-    [count("wait-and-see"), "wait-and-see", "instances"],
-    [count("static"), "static", "instances"],
-  ];
-  document.getElementById("stats").innerHTML = stats.map(([v, l, s]) =>
-    `<div class="tile"><div class="value">${v.toLocaleString()}</div><div class="label">${l}</div><div class="sub">${s}</div></div>`).join("");
-  for (const cls of ["static", "two-stage", "wait-and-see"]) {
-    document.getElementById(`count-${cls}`).innerHTML =
-      `<a href="instances.html#class=${cls}">${count(cls).toLocaleString()} instances →</a>`;
-  }
-  document.getElementById("collections").innerHTML = index.collections.map(c => `
-    <a class="card coll-card" href="collections.html#${encodeURIComponent(c.name)}">
-      <div class="meta">${c.classes.map(classBadge).join("")}${provenanceBadge(c.provenance)}</div>
-      <h3>${escapeHtml(c.application_name || c.application)}</h3>
-      <p>${escapeHtml(c.references[0] ? `${c.references[0].authors} (${c.references[0].year})` : c.title)}</p>
-      <div class="foot"><span class="mono">${escapeHtml(c.name)}</span><span>${c.n_instances}</span></div>
-    </a>`).join("");
+  const counts = {};
+  for (const cls of Object.keys(CLASS_COLORS)) counts[cls] = new Set(rows.filter(r => r.class === cls).map(key)).size;
+  const apps = new Set(index.collections.map(c => c.application)).size;
+
+  document.getElementById("meta-line").textContent =
+    `${instances.toLocaleString()} instances · updated ${String(index.meta.built).slice(0, 10)}`;
+
+  document.getElementById("numbers").innerHTML = [
+    [instances, "instances"],
+    [index.collections.length, "collections"],
+    [apps, "applications"],
+    [rows.length, "instance × model × set rows"],
+  ].map(([v, l]) => `<div><div class="v">${v.toLocaleString()}</div><div class="l">${l}</div></div>`).join("");
+
+  const total = Object.values(counts).reduce((a, b) => a + b, 0);
+  document.getElementById("classbar").innerHTML = ["static", "two-stage", "wait-and-see"].map(cls =>
+    `<a href="instances.html#class=${cls}" title="${counts[cls]} ${cls} instances"
+        style="flex:${counts[cls] / total};background:${CLASS_COLORS[cls]}"></a>`).join("");
+  document.querySelectorAll(".cls").forEach(el => {
+    const cls = el.dataset.cls;
+    el.querySelector(".n").innerHTML = `<a href="instances.html#class=${cls}">${counts[cls].toLocaleString()} →</a>`;
+  });
+
+  const max = Math.max(...index.collections.map(c => c.n_instances));
+  document.getElementById("collections").innerHTML = index.collections.map(c => {
+    const ref = c.references[0];
+    const color = CLASS_COLORS[c.classes[0]] || "#64748b";
+    return `<a class="coll-row" href="collections.html#${encodeURIComponent(c.name)}">
+      <div><div class="t">${escapeHtml(c.application_name || c.application)}</div>
+        <div class="a">${escapeHtml(ref ? `${ref.authors} (${ref.year})` : c.title)}</div></div>
+      <div class="mono a" style="font-size:.8rem">${escapeHtml(c.name)}</div>
+      <div>${c.classes.map(classBadge).join(" ")}</div>
+      <div class="cnt"><div class="track"><div class="fill" style="width:${100 * c.n_instances / max}%;background:${color}"></div></div>${c.n_instances}</div>
+    </a>`;
+  }).join("");
 });
 </script>
 </body>
