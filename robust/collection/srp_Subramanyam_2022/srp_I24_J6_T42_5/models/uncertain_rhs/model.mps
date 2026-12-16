@@ -15403,87 +15403,45 @@ BOUNDS
  LO BND       z_5_41     0
  UP BND       z_5_41     8
  LO BND       w_0        0
- UP BND       w_0        84
  LO BND       w_1        0
- UP BND       w_1        99
  LO BND       w_2        0
- UP BND       w_2        103
  LO BND       w_3        0
- UP BND       w_3        80
  LO BND       w_4        0
- UP BND       w_4        164
  LO BND       w_5        0
- UP BND       w_5        101
  LO BND       w_6        0
- UP BND       w_6        155
  LO BND       w_7        0
- UP BND       w_7        105
  LO BND       w_8        0
- UP BND       w_8        78
  LO BND       w_9        0
- UP BND       w_9        141
  LO BND       w_10       0
- UP BND       w_10       92
  LO BND       w_11       0
- UP BND       w_11       101
  LO BND       w_12       0
- UP BND       w_12       84
  LO BND       w_13       0
- UP BND       w_13       145
  LO BND       w_14       0
- UP BND       w_14       134
  LO BND       w_15       0
- UP BND       w_15       63
  LO BND       w_16       0
- UP BND       w_16       101
  LO BND       w_17       0
- UP BND       w_17       86
  LO BND       w_18       0
- UP BND       w_18       107
  LO BND       w_19       0
- UP BND       w_19       65
  LO BND       w_20       0
- UP BND       w_20       155
  LO BND       w_21       0
- UP BND       w_21       107
  LO BND       w_22       0
- UP BND       w_22       158
  LO BND       w_23       0
- UP BND       w_23       63
  LO BND       w_24       0
- UP BND       w_24       168
  LO BND       w_25       0
- UP BND       w_25       153
  LO BND       w_26       0
- UP BND       w_26       134
  LO BND       w_27       0
- UP BND       w_27       111
  LO BND       w_28       0
- UP BND       w_28       143
  LO BND       w_29       0
- UP BND       w_29       92
  LO BND       w_30       0
- UP BND       w_30       88
  LO BND       w_31       0
- UP BND       w_31       103
  LO BND       w_32       0
- UP BND       w_32       74
  LO BND       w_33       0
- UP BND       w_33       118
  LO BND       w_34       0
- UP BND       w_34       124
  LO BND       w_35       0
- UP BND       w_35       94
  LO BND       w_36       0
- UP BND       w_36       145
  LO BND       w_37       0
- UP BND       w_37       141
  LO BND       w_38       0
- UP BND       w_38       155
  LO BND       w_39       0
- UP BND       w_39       124
  LO BND       w_40       0
- UP BND       w_40       132
  LO BND       w_41       0
- UP BND       w_41       88
 ENDATA

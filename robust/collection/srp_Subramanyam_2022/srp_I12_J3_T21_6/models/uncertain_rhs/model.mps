@@ -3862,45 +3862,24 @@ BOUNDS
  LO BND       z_2_20     0
  UP BND       z_2_20     8
  LO BND       w_0        0
- UP BND       w_0        47
  LO BND       w_1        0
- UP BND       w_1        65
  LO BND       w_2        0
- UP BND       w_2        34
  LO BND       w_3        0
- UP BND       w_3        36
  LO BND       w_4        0
- UP BND       w_4        44
  LO BND       w_5        0
- UP BND       w_5        36
  LO BND       w_6        0
- UP BND       w_6        74
  LO BND       w_7        0
- UP BND       w_7        80
  LO BND       w_8        0
- UP BND       w_8        54
  LO BND       w_9        0
- UP BND       w_9        39
  LO BND       w_10       0
- UP BND       w_10       80
  LO BND       w_11       0
- UP BND       w_11       80
  LO BND       w_12       0
- UP BND       w_12       62
  LO BND       w_13       0
- UP BND       w_13       72
  LO BND       w_14       0
- UP BND       w_14       36
  LO BND       w_15       0
- UP BND       w_15       56
  LO BND       w_16       0
- UP BND       w_16       37
  LO BND       w_17       0
- UP BND       w_17       33
  LO BND       w_18       0
- UP BND       w_18       38
  LO BND       w_19       0
- UP BND       w_19       63
  LO BND       w_20       0
- UP BND       w_20       62
 ENDATA

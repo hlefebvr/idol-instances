@@ -41,7 +41,7 @@ function write_instance(r::Rostering, filepath::String)
         println(io, "DEMAND_AVG")
         println(io, join(Int.(r.DemandAvg), " "))
         println(io, "DEMAND_DEV")
-        println(io, join(round.(Int, r.DemandDev), " "))
+        println(io, join(repr.(r.DemandDev), " "))  # exact 0.05 * DemandAvg (not rounded)
     end
 end
 

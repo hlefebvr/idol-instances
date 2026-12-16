@@ -3,7 +3,7 @@ application = "mkp"
 application_name = "Multiple knapsack with uncertain weights"
 summary = "Robust bilevel multiple knapsack: the leader assigns items to knapsacks, the weights deviate, then a follower with its own profits packs the items."
 provenance = "exact"
-provenance_note = "Exactly the instances of Lefebvre and Thürauf (2026), generated randomly (profits and nominal weights in [1, 1000], deviations up to H% of the weight, capacities equal to A% of the average load). Instance names are mkp_N<n>_K<k>_A<A>_H<H>_<i>."
+provenance_note = "Exactly the 450 instances of Lefebvre and Thürauf (2026), with Gamma in {2, 3} as in the paper: profits and nominal weights uniform in [1, 1000], weight increase round(w delta) with delta uniform in [0, H], capacities round(alpha sum_j w_j / K). The instances were generated with a non-deterministic seed (std::random_device): the generator cannot reproduce them. Instance names are mkp_N<n>_K<K>_A<100 alpha>_H<100 H>_<k>."
 
 [[references]]
 role = "source"
@@ -22,5 +22,5 @@ year = 2024
 doi = "10.1287/ijoc.2022.0086"
 
 [models.uncertain_rhs]
-description = "The product of the binary uncertain deviation u_j and the packing decision y_jk is linearized by McCormick inequalities, so that u enters the right-hand side only."
+description = "The product u_j y_jk is replaced by a follower variable z_jk with z_jk <= y_jk and z_jk >= y_jk + u_j - 1 (u enters right-hand sides only). The McCormick inequality z_jk <= u_j is omitted; this is exact because z has no cost and only enters the capacity constraints with a nonnegative coefficient."
 complete_recourse = true

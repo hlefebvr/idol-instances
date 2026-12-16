@@ -102,9 +102,6 @@ build_uncertain_rhs_model(Env& t_env, const Instance& t_instance) {
     const auto w = model.add_vars(Dim<1>(t_instance.n_periods),                         0, Inf,                                  Continuous, 0., "w");
     const auto u = uncertainty_set.add_vars(Dim<1>(t_instance.n_periods), 0, 1, Binary, 0., "u");
 
-    for (int t = 0; t < (int) t_instance.n_periods; t++) {
-        model.set_var_ub(w[t], t_instance.demand_avg[t] + t_instance.demand_dev[t]);
-    }
 
     Bilevel::Description bilevel_description(t_env);
     Robust::Description  robust_description(uncertainty_set);
