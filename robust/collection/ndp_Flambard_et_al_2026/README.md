@@ -24,3 +24,15 @@ U = \left\{ (\gamma,\delta)\in[0,1]^{|A|}\times[0,1]^{|K|} : \sum_{a\in A}\gamma
 ```
 
 The second stage is a feasibility problem, so complete recourse does not hold.
+
+## Transformations of the SNDlib data
+
+These follow `src/network_data.jl` and `src/network_framework.jl` of the authors' repository (commit `a2fba17`):
+- each SNDlib link `( i j )` becomes one directed arc $i \to j$, without the reverse arc, even though SNDlib links are
+  usually undirected;
+- only the first module of each link is used, and pre-installed capacities and routing costs are ignored;
+- $c_a$ = (module cost / module capacity), rounded to 5 decimals;
+- the $K$ demands with the largest values are kept, with $\hat d_k = 0.4\,\bar d_k$;
+- $\Gamma$ and $\Delta$ are capped at the number of arcs and commodities.
+
+The first-stage decisions are the capacities $x$; the flows $y$ are second-stage.
