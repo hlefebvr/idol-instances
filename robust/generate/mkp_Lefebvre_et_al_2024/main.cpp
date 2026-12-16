@@ -48,7 +48,10 @@ Instance read_instance(const std::string& t_file) {
 using namespace idol;
 
 std::tuple<Model, Robust::Description, Bilevel::Description>
-build_uncertain_rhs_model(Env& t_env, const Instance& t_instance) {
+build_uncertain_rhs_model(Env& t_env, const Instance& t_instance, bool t_paper_weights) {
+    // The raw files give w (weights[j][0]) and wbar = floor(w (1 + delta)) (weights[j][1]).
+    // t_paper_weights = false: coefficient wbar on z, a deviated item weighs w + wbar (authors' experiment code);
+    // t_paper_weights = true:  coefficient wbar - w on z, a deviated item weighs wbar (model of the paper).
 
     Model model(t_env);
     Model uncertainty_set(t_env);
@@ -65,7 +68,7 @@ build_uncertain_rhs_model(Env& t_env, const Instance& t_instance) {
 
     // Capacity constraints
     for (auto k : Range(t_instance.n_knapsacks)) {
-        model.add_ctr(idol_Sum(j, Range(t_instance.n_items), t_instance.weights[j][0] * y[j][k] + t_instance.weights[j][1] * z[j][k]) <= t_instance.capacity[k], "capacity_" + std::to_string(k));
+        model.add_ctr(idol_Sum(j, Range(t_instance.n_items), t_instance.weights[j][0] * y[j][k] + (t_paper_weights ? t_instance.weights[j][1] - t_instance.weights[j][0] : t_instance.weights[j][1]) * z[j][k]) <= t_instance.capacity[k], "capacity_" + std::to_string(k));
     }
 
     // Non-anticipativity
@@ -141,7 +144,8 @@ int main(int t_argc, const char** t_argv) {
         const auto& instance_name = entry.path().stem().string();
         const auto instance_folder = destination_folder + "/" + instance_name;
 
-        to_files(build_uncertain_rhs_model(env, instance), instance_folder + "/models/uncertain_rhs/");
+        to_files(build_uncertain_rhs_model(env, instance, false), instance_folder + "/models/uncertain_rhs/");
+        to_files(build_uncertain_rhs_model(env, instance, true), instance_folder + "/models/uncertain_rhs_paper_weights/");
         //to_files(build_uncertain_technology_matrix_model(env, instance), instance_folder + "/models/uncertain_technology_matrix/");
 
         // Create uncertainty sets

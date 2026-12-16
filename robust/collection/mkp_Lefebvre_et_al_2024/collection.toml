@@ -3,7 +3,7 @@ application = "mkp"
 application_name = "Multiple knapsack with uncertain weights"
 summary = "Items are assigned to knapsacks in the first stage; once the weight deviations are revealed, items are packed in the second stage."
 provenance = "exact"
-provenance_note = "The 180 instances with n in {10, 15} are those of https://github.com/hlefebvr/AC_AdjustableRobustOptimizationWithDiscreteUncertainty (commit 807c096; identical data, the library files add a third header field). The 30 instances with n = 5 come from the authors' private experiment repository and are not reported in the paper. Budgets 1 to 4 as in the paper; round(n/2) and round(sqrt(n)) are additions. The coefficient of z (deviated weight) follows the authors' code (wbar, so a deviated item weighs w + wbar); the paper's model uses wbar - w. See README."
+provenance_note = "The 180 instances with n in {10, 15} are those of https://github.com/hlefebvr/AC_AdjustableRobustOptimizationWithDiscreteUncertainty (commit 807c096; identical data, the library files add a third header field). The 30 instances with n = 5 come from the authors' private experiment repository and are not reported in the paper. Budgets 1 to 4 as in the paper; round(n/2) and round(sqrt(n)) are additions. Two models: uncertain_rhs follows the authors' experiment code (coefficient wbar on z, a deviated item weighs w + wbar); uncertain_rhs_paper_weights follows the paper's model (coefficient wbar - w, a deviated item weighs wbar). See README."
 
 [[references]]
 role = "source"
@@ -14,5 +14,9 @@ year = 2024
 doi = "10.1287/ijoc.2022.0086"
 
 [models.uncertain_rhs]
-description = "The product of the binary uncertain deviation u_j and the packing decision y_jk is linearized, so that u enters the right-hand side only."
+description = "Capacity sum_j (w_j y_jk + wbar_j z_jk) <= C (a deviated item weighs w + wbar, as in the authors' experiment code), with z_jk >= y_jk + u_j - 1: u enters the right-hand side only. The other McCormick inequalities are not needed."
+complete_recourse = true
+
+[models.uncertain_rhs_paper_weights]
+description = "Same as uncertain_rhs with the coefficient wbar_j - w_j on z_jk, so that a deviated item weighs wbar, as in the paper's model."
 complete_recourse = true
