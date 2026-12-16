@@ -3,7 +3,10 @@
 
     python3 scripts/import_published_results.py \
         --flambard <clone of https://github.com/INFORMSJoC/2025.1491> \
-        --bold-goerigk <clone of https://github.com/boldm1/two-stage-robust-RCPSP>
+        --bold-goerigk <clone of https://github.com/boldm1/two-stage-robust-RCPSP> \
+        --cheng "<Final Result.xlsx of https://drive.google.com/drive/folders/1Gy_guJIuLv52ruY89m4Tgrz49FiMspzn>"
+
+The Cheng et al. (2021) workbook is read with openpyxl (pip install openpyxl).
 
 A value is imported only when at least one method reports a proven optimum and the optimal values of all methods
 agree up to a relative gap of 1e-4 (Gurobi's default MIP gap): the best objective is the smallest reported optimal
@@ -84,11 +87,55 @@ def bold_goerigk(repo: Path) -> list[dict]:
     return imported
 
 
+def cheng(workbook: Path) -> list[dict]:
+    """Sheets UFLP and CFLP of 'Final Result.xlsx' (Cheng et al., 2021): one block per (k, p), k in {1, 2, 3, 4},
+    p in {0.8, max}. In the first table of each block, every row gives # facility (only on the first row of a group),
+    # customers, then, for every method (CCG-E, and CCG-D for k >= 2), CPU, MP_time, SP_time, Upper, Lower, gap,
+    # Iter. Further tables of a block (another layout) are ignored. p = 0.8 is the collection's _d80 (0.8-quantile of
+    the transportation costs), p = max its _d100 (maximum transportation cost)."""
+    import openpyxl
+
+    wb = openpyxl.load_workbook(workbook, data_only=True)
+    rows = []
+    for sheet, collection in (("UFLP", "uflp_Cheng_et_al_2021"), ("CFLP", "cflp_Cheng_et_al_2021")):
+        ws = wb[sheet]
+        groups = defaultdict(list)
+        for title_row in range(1, ws.max_row + 1):
+            for column in range(1, ws.max_column + 1):
+                title = ws.cell(title_row, column).value
+                if not (isinstance(title, str) and title.startswith("k=")):
+                    continue
+                k, p = (part.split("=")[1].strip() for part in title.split(","))
+                suffix = {"0.8": "_d80", "max": "_d100"}[p]
+                assert ws.cell(title_row + 2, column).value == "# facility"
+                upper_columns = [c for c in range(column, column + 19) if ws.cell(title_row + 2, c).value == "Upper"]
+                n_facilities = None
+                for r in range(title_row + 3, ws.max_row + 1):
+                    first = ws.cell(r, column).value
+                    if first == "Average" or ws.cell(r, column + 1).value is None:
+                        break
+                    if first is not None:
+                        n_facilities = int(first)
+                    n_customers = int(ws.cell(r, column + 1).value)
+                    for c in upper_columns:
+                        upper, lower = ws.cell(r, c).value, ws.cell(r, c + 1).value
+                        if isinstance(upper, (int, float)) and isinstance(lower, (int, float)) \
+                                and upper - lower <= REL_TOL * max(1.0, abs(upper)):
+                            for model in ("uncertain_rhs", "uncertain_technology_matrix"):
+                                key = (collection, f"Cap_F{n_facilities}_C{n_customers}{suffix}", model, f"budgeted-{k}")
+                                groups[key].append((float(upper), float(lower)))
+        imported, conflicts = merge(groups, "Cheng et al. (2021), Final Result.xlsx (sheet " + sheet + ")")
+        print(f"{collection}: {len(imported)} optimal values imported, {conflicts} skipped (methods disagree)")
+        rows += imported
+    return rows
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent)
     parser.add_argument("--flambard", type=Path)
     parser.add_argument("--bold-goerigk", type=Path)
+    parser.add_argument("--cheng", type=Path)
     args = parser.parse_args()
 
     path = args.root / "robust" / "results" / "best_known.csv"
@@ -102,6 +149,9 @@ def main() -> None:
     if args.bold_goerigk:
         new_rows += bold_goerigk(args.bold_goerigk)
         replaced.add("rcpsp_Bold_Goerigk_2021")
+    if args.cheng:
+        new_rows += cheng(args.cheng)
+        replaced |= {"uflp_Cheng_et_al_2021", "cflp_Cheng_et_al_2021"}
 
     # check that every imported row points to existing files
     collection_dir = args.root / "robust" / "collection"

@@ -395,7 +395,17 @@ def model_stats(folder: Path) -> dict:
     else:
         big_m = (folder / BIG_M_FILE).exists()
 
+    # Names referenced by the .aux and .par files must exist in the model
+    dangling = []
+    if aux:
+        dangling += [f"aux variable {v}" for v in aux.vars if v not in model.var_integer]
+        dangling += [f"aux constraint {c}" for c in aux.ctrs if c not in model.ctr_type]
+    dangling += [f"par constraint {c}" for c, _, _ in par.rhs if c not in model.ctr_type]
+    dangling += [f"par variable {v}" for v, _, _ in par.obj if v not in model.var_integer]
+    dangling += [f"par coefficient ({c}, {v})" for c, v, _, _ in par.mat if c not in model.ctr_type or v not in model.var_integer]
+
     return {
+        "_dangling": dangling,
         "class": problem_class,
         "n_x": len(first_vars), "n_x_c": kinds_x["C"], "n_x_b": kinds_x["B"], "n_x_i": kinds_x["I"],
         "n_y": len(second_vars), "n_y_c": kinds_y["C"], "n_y_b": kinds_y["B"], "n_y_i": kinds_y["I"],
@@ -513,6 +523,7 @@ def build_index(root: Path) -> dict:
     rows = []
     instances = {}
     errors = []
+    used_best_known = set()
 
     for coll_dir in sorted(p for p in collection_root.iterdir() if p.is_dir()):
         meta_path = coll_dir / "collection.toml"
@@ -552,6 +563,8 @@ def build_index(root: Path) -> dict:
                 model_meta = models_meta.get(model_name, {})
                 complete_recourse = model_meta.get("complete_recourse") if stats["class"] != "static" else None
 
+                if stats["_dangling"]:
+                    errors.append(f"{inst_id}/{model_name}: names not in model.mps: {stats['_dangling'][:5]}")
                 missing = stats["_unc_params"] - set().union(*(s[3]["_vars"] for s in sets)) if sets else set()
                 if missing:
                     errors.append(f"{inst_id}/{model_name}: uncertain parameters not in any uncertainty set: {sorted(missing)[:5]}")
@@ -574,6 +587,7 @@ def build_index(root: Path) -> dict:
                     statuses = []
                     best = []
                     for path, param, set_stats in members:
+                        used_best_known.add((coll_dir.name, inst_dir.name, model_name, path.stem))
                         bk = best_known.get((coll_dir.name, inst_dir.name, model_name, path.stem),
                                             {"objective": None, "bound": None, "status": "unknown", "source": ""})
                         statuses.append(bk["status"])
@@ -642,6 +656,9 @@ def build_index(root: Path) -> dict:
             "n_rows": coll_rows,
             "readme": readme.read_text() if readme.exists() else "",
         })
+
+    for key in sorted(set(best_known) - used_best_known):
+        errors.append(f"best_known.csv: no such instance, model and uncertainty set: {'/'.join(key)}")
 
     return {"columns": COLUMNS, "rows": rows, "collections": collections, "instances": instances, "errors": errors}
 

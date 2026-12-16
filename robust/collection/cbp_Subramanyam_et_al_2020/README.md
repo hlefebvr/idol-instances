@@ -12,7 +12,19 @@ c_i(u) = \left(1 + \tfrac{1}{2}\Phi_i^\top u\right)c^0_i, \qquad r_i(u) = \left(
 \qquad u \in [-1,1]^4,
 ```
 
-with $c^0$ uniform in $[0,10]^n$, $r^0 = c^0/5$, $B = e^\top c^0/2$, and rows of $\Phi$ and $\Psi$ uniform on the unit simplex.
+with $c^0$ uniform in $[0,10]^n$, $r^0 = c^0/5$, $B = e^\top c^0/2$, and rows $\Phi_i$, $\Psi_i$ of the factor
+loading matrices uniform on the unit simplex of $\mathbb{R}^4$.
+
+## Instances
+
+The library has 20 instances per $n \in \{5, 10, \dots, 30\}$, while the paper uses 100. They are generated with
+`std::mt19937` (seed 0), not with the authors' generator, whose seeds are not reported. The simplex rows are sampled
+by normalizing four independent $\mathrm{Exp}(1)$ draws, which gives the same uniform distribution as the authors'
+sorted-uniform-spacings method.
+
+**Correction (2026).** Before commit `46adb61f`, the budget constraint used the profits $r^0$ and the objective
+used the costs $c^0$. Since $e^\top r^0 = e^\top c^0/5 < B$, the budget constraint never bound. Instances
+generated before that commit should not be used. The test `tests/test_cbp.py` guards against this error.
 
 ### Without loans (`uncertain_obj_and_matrix`)
 

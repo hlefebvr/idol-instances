@@ -3,7 +3,7 @@ application = "cflp"
 application_name = "Capacitated facility location with facility disruptions"
 summary = "Capacitated version of the facility location problem with facility disruptions: open facilities have a limited capacity."
 provenance = "exact"
-provenance_note = "Raw data files Cap_F<F>_C<C> are those of Cheng et al. (2021). The unit penalty is the d-quantile of the transportation costs, d in {0.8, 1} (suffix _d80, _d100). TODO: confirm that d and the values of Gamma match the paper."
+provenance_note = "Raw data files Cap_F<F>_C<C> are identical to those published by the authors. The unit penalty is the d-quantile of the transportation costs, d in {0.8, 1} (suffixes _d80 and _d100, the paper's p = 0.8 and p = max). The paper uses Gamma in {1, 2, 3, 4}; the budgets round(F / 2) and round(sqrt(F)) are additions of the library. Validated: for every (instance, Gamma, p) checked (24 configurations), the optimal value computed by scenario enumeration equals the published one; the published optimal values are in best_known.csv."
 
 [[references]]
 role = "source"
@@ -14,9 +14,17 @@ year = 2021
 doi = "10.1287/ijoo.2021.0054"
 
 [models.uncertain_rhs]
-description = "Disruptions enter the right-hand side: y_ij <= 1 - u_i."
+description = "Disruptions enter right-hand sides: y_ij <= 1 - u_i, with y_ij <= x_i and capacities sum_j d_j y_ij <= q_i independent of x."
 complete_recourse = true
 
 [models.uncertain_technology_matrix]
-description = "Disruptions reduce the capacity of opened facilities: sum_j d_j y_ij <= q_i x_i (1 - u_i)."
+description = "Disruptions multiply x in the capacity constraints: sum_j d_j y_ij <= q_i (1 - u_i) x_i (no separate constraints y_ij <= x_i)."
 complete_recourse = true
+
+[[references]]
+role = "data"
+authors = "C. Cheng"
+title = "Robust facility location under disruptions: instances and results"
+venue = "Google Drive folder linked from https://sites.google.com/site/chun123cheng/instances"
+year = 2021
+url = "https://drive.google.com/drive/folders/1Gy_guJIuLv52ruY89m4Tgrz49FiMspzn"

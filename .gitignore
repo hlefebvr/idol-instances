@@ -1,4 +1,4 @@
 .idea
-cmake-build-debug
-_site/
 __pycache__/
+_site/
+cmake-build-debug

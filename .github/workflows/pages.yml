@@ -26,6 +26,9 @@ jobs:
       - name: Check the collections
         run: python3 scripts/indexer.py --strict
 
+      - name: Run the regression tests
+        run: python3 -m unittest discover -s tests -v
+
       - name: Build the website
         run: python3 scripts/build_site.py --out _site
 
