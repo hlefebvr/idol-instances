@@ -2,7 +2,8 @@ title = "Supply chain design with uncertain demands (Hanasusanto et al., 2015)"
 application = "scd"
 application_name = "Supply chain design"
 summary = "Factories are opened at candidate sites in the first stage; once the customer demands are revealed, each customer is assigned to a single open factory with limited capacity, minimizing transportation costs. Only the breakdown of the total demand among customers is uncertain."
-provenance = "reproduced"
+data_provenance = "new"
+uncertainty_provenance = "original"
 provenance_note = "The code of the paper is not available. Generated with std::mt19937 (seed 0) following Section 4.1: 20 instances per N in {10, 15, ..., 40} (the paper uses 100), with F = N / 5 factories and B = 5 customers per factory. The optimal values of the N = 10 instances are computed by enumerating the first-stage decisions; given these, the recourse is totally unimodular and the inner max-min problem is a linear program."
 
 [[references]]
@@ -14,5 +15,6 @@ year = 2015
 doi = "10.1287/opre.2015.1392"
 
 [models.uncertain_obj]
+formulation = "original"
 description = "First-stage sites x (exactly F); second-stage binary assignments y with single sourcing and capacity B. The demands u_c multiply the transportation costs c_sc in the objective."
 complete_recourse = true

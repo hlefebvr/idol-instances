@@ -2,7 +2,8 @@ title = "CFLP with facility disruptions (Cheng et al., 2021)"
 application = "cflp"
 application_name = "Capacitated facility location with facility disruptions"
 summary = "Capacitated version of the facility location problem with facility disruptions: open facilities have a limited capacity."
-provenance = "exact"
+data_provenance = "original"
+uncertainty_provenance = "extended"
 provenance_note = "Raw data files Cap_F<F>_C<C> are identical to those published by the authors. The unit penalty is the d-quantile of the transportation costs, d in {0.8, 1} (suffixes _d80 and _d100, the paper's p = 0.8 and p = max). The paper uses Gamma in {1, 2, 3, 4}; the budgets round(F / 2) and round(sqrt(F)) are additions of the library. Validated: for every (instance, Gamma, p) checked (24 configurations), the optimal value computed by scenario enumeration equals the published one; the published optimal values are in best_known.csv."
 
 [[references]]
@@ -14,10 +15,12 @@ year = 2021
 doi = "10.1287/ijoo.2021.0054"
 
 [models.uncertain_rhs]
+formulation = "equivalent"
 description = "Disruptions enter right-hand sides: y_ij <= 1 - u_i, with y_ij <= x_i and capacities sum_j d_j y_ij <= q_i independent of x."
 complete_recourse = true
 
 [models.uncertain_technology_matrix]
+formulation = "equivalent"
 description = "Disruptions multiply x in the capacity constraints: sum_j d_j y_ij <= q_i (1 - u_i) x_i (no separate constraints y_ij <= x_i)."
 complete_recourse = true
 

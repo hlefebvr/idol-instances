@@ -146,9 +146,10 @@ model.mps</code></pre>
   <p>
     <strong>Reference values.</strong> An <em>instance</em> is a nominal data set; a <em>configuration</em> is an
     instance with one model and one uncertainty set. A configuration has status <code>optimal</code> when an
-    optimal value is known: either reported as optimal in the source publication (imported) or computed by this
-    project with an exact method. The <code>source</code> field of each value tells which. Imported values were not
-    recomputed, except where the collection's notes say so. An instance counts as having a known optimal value only
+    optimal value is known. The <code>origin</code> of each value in <code>robust/results/best_known.csv</code> is
+    <code>imported</code> (reported as optimal in the source publication, not recomputed),
+    <code>imported, verified</code> (also recomputed independently by this project), or <code>computed</code>
+    (computed by this project with an exact method); the <code>source</code> field gives the details. An instance counts as having a known optimal value only
     if every one of its configurations does.
   </p>
   <p>
@@ -159,6 +160,27 @@ model.mps</code></pre>
     the collection's author, from the structure of the problem. It is never inferred from the files, and a zero
     second-stage objective does not imply it either way: a feasibility second stage may or may not be always
     feasible.
+  </p>
+
+  <h2 id="provenance">Provenance metadata</h2>
+  <p>Each <code>collection.toml</code> states where its content comes from, separately for each component:</p>
+  <div class="table-plain-wrap"><table class="plain">
+    <thead><tr><th>Field</th><th>Values</th></tr></thead>
+    <tbody>
+      <tr><td><code>data_provenance</code></td><td><code>original</code>: the nominal data of the source (its files or
+        data); <code>regenerated</code>: produced with the source's own generator (possibly other seeds);
+        <code>new</code>: newly generated following the source's description.</td></tr>
+      <tr><td><code>uncertainty_provenance</code></td><td><code>original</code>: exactly the uncertainty sets of the
+        source's experiments; <code>extended</code>: those sets plus sets added by the library; <code>adapted</code>:
+        sets that differ from the source's.</td></tr>
+      <tr><td><code>formulation</code> (per model, in <code>[models.&lt;name&gt;]</code>)</td><td><code>original</code>:
+        the source's formulation; <code>equivalent</code>: an exact reformulation of it (possibly identical);
+        <code>adapted</code>: a modified problem derived from the source.</td></tr>
+    </tbody>
+  </table></div>
+  <p>
+    The free-text <code>provenance_note</code> gives the details: repositories, generation parameters, additions, and
+    known differences with the publication. The origin of reference values is given per value (see above).
   </p>
 
   <h2>Reading the files</h2>

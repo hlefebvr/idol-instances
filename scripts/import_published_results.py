@@ -20,7 +20,9 @@ import csv
 from collections import defaultdict
 from pathlib import Path
 
-FIELDS = ["collection", "instance", "model", "uncertainty_set", "objective", "bound", "status", "source"]
+# origin: "imported" (value reported in the source publication), "imported, verified" (also recomputed
+# independently by this project) or "computed" (computed by this project with an exact method)
+FIELDS = ["collection", "instance", "model", "uncertainty_set", "objective", "bound", "status", "origin", "source"]
 REL_TOL = 1e-4
 
 
@@ -159,6 +161,12 @@ def main() -> None:
         inst = collection_dir / r["collection"] / r["instance"]
         if not (inst / "models" / r["model"]).is_dir() or not list((inst / "uncertainty_sets").glob(r["uncertainty_set"] + ".*")):
             raise SystemExit(f"no such instance/model/set: {r}")
+
+    # imported rows are "imported", unless an earlier independent verification is recorded
+    key = lambda r: (r["collection"], r["instance"], r["model"], r["uncertainty_set"])
+    verified = {key(r) for r in existing if r.get("origin") == "imported, verified"}
+    for r in new_rows:
+        r["origin"] = "imported, verified" if key(r) in verified else "imported"
 
     rows = [r for r in existing if r["collection"] not in replaced] + new_rows
     with open(path, "w", newline="") as f:

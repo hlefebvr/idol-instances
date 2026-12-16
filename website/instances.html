@@ -105,12 +105,28 @@
 
       <div class="section">
         <div class="section-title">Origin &amp; status</div>
-        <label class="field">Provenance
-          <select name="provenance">
+        <label class="field">Nominal data
+          <select name="data_provenance">
             <option value="">Any</option>
-            <option value="exact">Exact instances of the paper</option>
-            <option value="reproduced">Same generator as the paper</option>
-            <option value="adapted">Adapted generator</option>
+            <option value="original">Original data of the source</option>
+            <option value="regenerated">Source's generator</option>
+            <option value="new">Newly generated</option>
+          </select>
+        </label>
+        <label class="field">Uncertainty sets
+          <select name="uncertainty_provenance">
+            <option value="">Any</option>
+            <option value="original">Exactly the source's</option>
+            <option value="extended">Source's, plus additions</option>
+            <option value="adapted">Adapted</option>
+          </select>
+        </label>
+        <label class="field">Formulation
+          <select name="formulation">
+            <option value="">Any</option>
+            <option value="original">Source's formulation</option>
+            <option value="equivalent">Exact reformulation</option>
+            <option value="adapted">Adapted problem</option>
           </select>
         </label>
         <label class="field">Status

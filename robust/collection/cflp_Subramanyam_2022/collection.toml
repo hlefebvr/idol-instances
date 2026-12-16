@@ -2,7 +2,8 @@ title = "CFLP with facility disruptions (Subramanyam, 2022)"
 application = "cflp"
 application_name = "Capacitated facility location with facility disruptions"
 summary = "Facilities are opened in the first stage; up to k of them may be disrupted, after which customers are served from the remaining open facilities or their demand is penalized."
-provenance = "reproduced"
+data_provenance = "original"
+uncertainty_provenance = "original"
 provenance_note = "Raw data files Cap_F<F>_C<C> of Cheng, Adulyasak, Rousseau (Omega, 2021), processed as in the author's code (https://github.com/Subramanyam-Lab/RobustOptLagrangianDual.jl, src/facility.jl, omega_paper = true): demands are column 4 divided by 1e5, transportation costs are haversine distances in miles and the unit penalty is the largest distance. No demand uncertainty. Uncertainty sets: binary budgeted sets with k in {1, 2, 3, 4}. Differs from cflp_Cheng_et_al_2021, which follows the data processing of the IJOO paper."
 
 [[references]]
@@ -30,9 +31,11 @@ year = 2025
 url = "https://arxiv.org/abs/2411.04307"
 
 [models.uncertain_rhs]
+formulation = "equivalent"
 description = "Disruptions enter the right-hand side: sum_i y_ij <= C_j (1 - xi_j), in addition to sum_i y_ij <= C_j x_j (the indicator constraint xi_j = 1 => sum_i y_ij = 0 of the paper)."
 complete_recourse = true
 
 [models.uncertain_technology_matrix]
+formulation = "equivalent"
 description = "Disruptions enter the technology matrix: sum_i y_ij <= C_j x_j (1 - xi_j)."
 complete_recourse = true

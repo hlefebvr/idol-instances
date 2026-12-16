@@ -2,7 +2,8 @@ title = "Shortest path with decision-dependent budgeted uncertainty (Lefebvre et
 application = "spp"
 application_name = "Shortest path with decision-dependent uncertainty"
 summary = "Static robust shortest path in which arc costs deviate; the decision maker may pay to hedge arcs, which removes their uncertainty (discrete decision-dependent budgeted set)."
-provenance = "exact"
+data_provenance = "original"
+uncertainty_provenance = "original"
 provenance_note = "The 100 instances shortest_path_<n>_<k> (n in {2, 4, ..., 20} nodes) with discrete budgeted uncertainty of Section 5.5.1, from https://github.com/simstevens/ddro-via-bilevel (instances/shortest_path_discrete_budgeted). Models are built from the .graphml files: h_a = 4, dhat_a = 0.5 dbar_a and U(x) = { u in {0,1}^A : sum_a u_a <= 0.1 |A|, u_a <= 1 - x_a }. The nominal costs, hedging costs, deviations, budget and hedging rows were compared with the authors' .mps files for all 100 instances (December 2026): all coincide."
 
 [[references]]
@@ -14,7 +15,9 @@ year = 2025
 url = "https://arxiv.org/abs/2503.01559"
 
 [models.uncertain_obj]
+formulation = "original"
 description = "The arc-cost deviations dhat_a u_a enter the objective function; hedging decisions x_a (cost 4) appear in the decision-dependent set U(x)."
 
 [models.uncertain_matrix]
+formulation = "equivalent"
 description = "Epigraph reformulation: min sum_a 4 x_a + z s.t. z >= sum_a (dbar_a + dhat_a u_a) y_a, so that the deviations enter the constraint matrix."

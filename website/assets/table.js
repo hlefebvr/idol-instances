@@ -44,7 +44,9 @@ const COLUMNS = [
 
   { key: "complete_recourse", label: "CR", group: "Properties", type: "bool", title: "complete recourse" },
   { key: "big_m", label: "Big-M", group: "Properties", type: "bool", title: "valid big-M values available for the KKT reformulation of the (continuous) second stage" },
-  { key: "provenance", label: "Provenance", group: "Properties", type: "text", hidden: true, render: r => provenanceBadge(r.provenance) },
+  { key: "data_provenance", label: "Data", group: "Provenance", type: "text", hidden: true, title: "provenance of the nominal data", render: r => provenanceBadge("data", r.data_provenance) },
+  { key: "uncertainty_provenance", label: "Sets", group: "Provenance", type: "text", hidden: true, title: "provenance of the uncertainty sets", render: r => provenanceBadge("uncertainty", r.uncertainty_provenance) },
+  { key: "formulation", label: "Formulation", group: "Provenance", type: "text", hidden: true, title: "fidelity of the model to the source's formulation", render: r => provenanceBadge("formulation", r.formulation) },
 
   { key: "status", label: "Status", group: "Solution", type: "text" },
   { key: "best_objective", label: "Best obj.", group: "Solution", type: "text", sortable: false,
@@ -55,7 +57,7 @@ const COLUMNS = [
 const FILTER_LABELS = {
   q: "Search", class: "Class", application: "Application", collection: "Collection", unc_in: "Uncertainty",
   family: "Set", u_type: "Parameters", decision_dependent: "Decision-dependent", y_type: "Second stage",
-  y_eq: "Second-stage equalities", complete_recourse: "Complete recourse", big_m: "Big-M", provenance: "Provenance", status: "Status",
+  y_eq: "Second-stage equalities", complete_recourse: "Complete recourse", big_m: "Big-M", data_provenance: "Data", uncertainty_provenance: "Uncertainty sets", formulation: "Formulation", status: "Status",
 };
 
 const state = { sort: { key: "instance", dir: 1 }, page: 0, masks: {}, filters: {}, hidden: null };
@@ -132,7 +134,9 @@ const FILTERS = {
   y_eq: (r, v) => (r.m_y_eq > 0) === (v === "yes"),
   complete_recourse: (r, v) => r.complete_recourse === (v === "yes"),
   big_m: (r, v) => r.big_m === (v === "yes"),
-  provenance: (r, v) => r.provenance === v,
+  data_provenance: (r, v) => r.data_provenance === v,
+  uncertainty_provenance: (r, v) => r.uncertainty_provenance === v,
+  formulation: (r, v) => r.formulation === v,
   status: (r, v) => r.status === v,
 };
 

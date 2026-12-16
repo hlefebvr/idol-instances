@@ -2,7 +2,8 @@ title = "UFLP with a wait-and-see follower (Lefebvre & Thürauf, 2026)"
 application = "uflp"
 application_name = "Uncapacitated facility location with facility disruptions"
 summary = "Robust bilevel facility location: the leader opens facilities, up to Gamma of them are disrupted, then a follower with its own costs assigns customers to open, non-disrupted facilities."
-provenance = "exact"
+data_provenance = "original"
+uncertainty_provenance = "original"
 provenance_note = "The instances of the experiments of Lefebvre and Thürauf (2026), from the authors' code (hlefebvr/idol-robust, wait-and-see-follower/uflp): 480 nominal instances, Gamma in {2, 3}. Base files Cap_F<F>_C<C> list F facilities, then C customers, from the 49-site data set of Daskin; follower costs multiply the leader's costs and penalties by |N(1, sigma^2)| noise, sigma = s/100 in {0.3, 0.5}, rounded to 3 decimals (seeds from std::random_device, not reproducible). Two details differ from the paper's text (see README): customer demands are read from the first C rows rather than the customers' rows, and follower costs are not rounded up to integers. Instance names are uflp_F<F>_C<C>_d<d>_s<s>_<k>."
 
 [[references]]
@@ -22,9 +23,11 @@ year = 2021
 doi = "10.1287/ijoo.2021.0054"
 
 [models.uncertain_technology_matrix]
+formulation = "original"
 description = "Disruptions multiply the first-stage decision: y_ij <= x_i (1 - u_i), as in the paper. The follower is optimistic (ties are broken in favor of the leader)."
 complete_recourse = true
 
 [models.uncertain_rhs]
+formulation = "equivalent"
 description = "Equivalent version with disruptions in the right-hand side: y_ij <= x_i and y_ij <= 1 - u_i (exact because x and u are binary). The follower is optimistic."
 complete_recourse = true

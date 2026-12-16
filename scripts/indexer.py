@@ -12,7 +12,8 @@ for every (instance, model, uncertainty-set family), the statistics shown on the
                   recourse matrix), decision dependence
   - big_m: whether valid big-M values for the KKT reformulation of a continuous second stage are
            available (a dual_bounds.txt file in the model folder); None if the second stage is not continuous
-  - metadata from collection.toml: application, references, provenance, complete recourse
+  - metadata from collection.toml: application, references, provenance (data, uncertainty sets, formulation
+    of each model), complete recourse
   - best-known objective and status from robust/results/best_known.csv
 
 Usage: python3 scripts/indexer.py [--root .] [--out index.json]
@@ -469,10 +470,26 @@ def _sort_key(param):
 # Metadata                                                                                      #
 # --------------------------------------------------------------------------------------------- #
 
-PROVENANCE = {
-    "exact": "Exactly the instances of the source paper",
-    "reproduced": "Generated following the generation process of the source paper",
-    "adapted": "Generated with a generation process adapted from the source paper",
+# Provenance metadata: where the nominal data, the uncertainty sets and each model's formulation come from.
+DATA_PROVENANCE = {
+    "original": "Nominal data of the source (the source's files or data)",
+    "regenerated": "Nominal data produced with the source's own generator",
+    "new": "Nominal data newly generated following the source's description",
+}
+UNCERTAINTY_PROVENANCE = {
+    "original": "Exactly the uncertainty sets of the source's experiments",
+    "extended": "The source's uncertainty sets, plus sets added by the library",
+    "adapted": "Uncertainty sets that differ from the source's",
+}
+FORMULATION = {
+    "original": "The formulation of the source",
+    "equivalent": "An exact reformulation of the source's formulation (possibly identical)",
+    "adapted": "A modified problem derived from the source",
+}
+ORIGIN = {
+    "imported": "Reported in the source publication",
+    "imported, verified": "Reported in the source publication and recomputed independently",
+    "computed": "Computed by this project with an exact method",
 }
 
 
@@ -488,6 +505,7 @@ def read_best_known(path: Path) -> dict[tuple[str, str, str, str], dict]:
                 "bound": float(row["bound"]) if row.get("bound") else None,
                 "status": row.get("status") or "unknown",
                 "source": row.get("source") or "",
+                "origin": row.get("origin") or "",
             }
     return result
 
@@ -511,7 +529,7 @@ COLUMNS = [
     "n_y", "n_y_c", "n_y_b", "n_y_i", "m_y", "m_y_eq", "n_link", "nnz",
     "unc_obj", "unc_rhs", "unc_mat_x", "unc_mat_y",
     "unc_family", "unc_params", "n_u", "n_u_c", "n_u_b", "n_u_i", "m_u", "decision_dependent",
-    "complete_recourse", "big_m", "provenance", "status", "best_objective",
+    "complete_recourse", "big_m", "data_provenance", "uncertainty_provenance", "formulation", "status", "best_objective",
 ]
 
 
@@ -534,7 +552,15 @@ def build_index(root: Path) -> dict:
             with meta_path.open("rb") as f:
                 meta = tomllib.load(f)
         models_meta = meta.get("models", {})
-        provenance = meta.get("provenance", "unknown")
+        data_provenance = meta.get("data_provenance", "")
+        uncertainty_provenance = meta.get("uncertainty_provenance", "")
+        if data_provenance not in DATA_PROVENANCE:
+            errors.append(f"{coll_dir.name}: data_provenance must be one of {sorted(DATA_PROVENANCE)}")
+        if uncertainty_provenance not in UNCERTAINTY_PROVENANCE:
+            errors.append(f"{coll_dir.name}: uncertainty_provenance must be one of {sorted(UNCERTAINTY_PROVENANCE)}")
+        for name, m in models_meta.items():
+            if m.get("formulation") not in FORMULATION:
+                errors.append(f"{coll_dir.name}/{name}: formulation must be one of {sorted(FORMULATION)}")
 
         instance_dirs = sorted(p for p in coll_dir.iterdir() if p.is_dir())
         coll_rows = 0
@@ -590,7 +616,7 @@ def build_index(root: Path) -> dict:
                     for path, param, set_stats in members:
                         used_best_known.add((coll_dir.name, inst_dir.name, model_name, path.stem))
                         bk = best_known.get((coll_dir.name, inst_dir.name, model_name, path.stem),
-                                            {"objective": None, "bound": None, "status": "unknown", "source": ""})
+                                            {"objective": None, "bound": None, "status": "unknown", "source": "", "origin": ""})
                         statuses.append(bk["status"])
                         best.append(bk["objective"])
                         set_entries.append({
@@ -602,7 +628,8 @@ def build_index(root: Path) -> dict:
                     for entry in set_entries:
                         inst_results.append({"model": model_name, "set": entry["file"],
                                              "objective": entry["objective"], "bound": entry["bound"],
-                                             "status": entry["status"], "source": entry["source"]})
+                                             "status": entry["status"], "origin": entry["origin"],
+                                             "source": entry["source"]})
                     if all(s == "optimal" for s in statuses):
                         status = "optimal"
                     elif all(s == "unknown" for s in statuses):
@@ -624,7 +651,9 @@ def build_index(root: Path) -> dict:
                         "m_u": first["m_u"],
                         "decision_dependent": decision_dependent,
                         "complete_recourse": complete_recourse,
-                        "provenance": provenance,
+                        "data_provenance": data_provenance,
+                        "uncertainty_provenance": uncertainty_provenance,
+                        "formulation": model_meta.get("formulation", ""),
                         "status": status,
                         "best_objective": best if any(b is not None for b in best) else None,
                     }
@@ -651,8 +680,10 @@ def build_index(root: Path) -> dict:
             "application": meta.get("application", ""),
             "application_name": meta.get("application_name", ""),
             "summary": meta.get("summary", ""),
-            "provenance": provenance,
-            "provenance_label": PROVENANCE.get(provenance, provenance),
+            "data_provenance": data_provenance,
+            "data_provenance_label": DATA_PROVENANCE.get(data_provenance, data_provenance),
+            "uncertainty_provenance": uncertainty_provenance,
+            "uncertainty_provenance_label": UNCERTAINTY_PROVENANCE.get(uncertainty_provenance, uncertainty_provenance),
             "provenance_note": meta.get("provenance_note", ""),
             "references": meta.get("references", []),
             "models": {name: models_meta.get(name, {}) for name in sorted(coll_models)},
@@ -663,6 +694,9 @@ def build_index(root: Path) -> dict:
             "readme": readme.read_text() if readme.exists() else "",
         })
 
+    for key, value in sorted(best_known.items()):
+        if value["origin"] not in ORIGIN:
+            errors.append(f"best_known.csv: {'/'.join(key)}: origin must be one of {sorted(ORIGIN)}")
     for key in sorted(set(best_known) - used_best_known):
         errors.append(f"best_known.csv: no such instance, model and uncertainty set: {'/'.join(key)}")
 

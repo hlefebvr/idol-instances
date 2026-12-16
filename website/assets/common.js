@@ -132,15 +132,46 @@ function formatReference(ref) {
   return `${escapeHtml(ref.authors)} (${escapeHtml(ref.year)}). ${title}. <em>${escapeHtml(ref.venue || "")}</em>.`;
 }
 
-const PROVENANCE_SHORT = { exact: "exact instances", reproduced: "same generator", adapted: "adapted generator" };
-const PROVENANCE_LONG = {
-  exact: "Exactly the instances of the source paper",
-  reproduced: "Generated following the generation process of the source paper",
-  adapted: "Generated with a generation process adapted from the source paper",
+// Provenance metadata (see format.html#provenance): [short label, long description] per value
+const PROVENANCE = {
+  data: {
+    original: ["original data", "Nominal data of the source (the source's files or data)"],
+    regenerated: ["source generator", "Nominal data produced with the source's own generator"],
+    new: ["new data", "Nominal data newly generated following the source's description"],
+  },
+  uncertainty: {
+    original: ["original sets", "Exactly the uncertainty sets of the source's experiments"],
+    extended: ["extended sets", "The source's uncertainty sets, plus sets added by the library"],
+    adapted: ["adapted sets", "Uncertainty sets that differ from the source's"],
+  },
+  formulation: {
+    original: ["original", "The formulation of the source"],
+    equivalent: ["equivalent", "An exact reformulation of the source's formulation (possibly identical)"],
+    adapted: ["adapted", "A modified problem derived from the source"],
+  },
+  origin: {
+    "imported": ["imported", "Reported in the source publication"],
+    "imported, verified": ["imported, verified", "Reported in the source publication and recomputed independently"],
+    "computed": ["computed", "Computed by this project with an exact method"],
+  },
 };
 
-function provenanceBadge(p) {
-  return `<span class="badge prov" title="${escapeHtml(PROVENANCE_LONG[p] || p)}">${escapeHtml(PROVENANCE_SHORT[p] || p)}</span>`;
+function provenanceLabel(kind, value) { return (PROVENANCE[kind][value] || [value || "–"])[0]; }
+function provenanceLong(kind, value) { return (PROVENANCE[kind][value] || [, value || "–"])[1]; }
+
+function provenanceBadge(kind, value) {
+  return `<span class="badge prov" title="${escapeHtml(provenanceLong(kind, value))}">${escapeHtml(provenanceLabel(kind, value))}</span>`;
+}
+
+// badges of a collection: nominal data and uncertainty sets
+function provenanceBadges(c) {
+  return provenanceBadge("data", c.data_provenance) + " " + provenanceBadge("uncertainty", c.uncertainty_provenance);
+}
+
+// "Provenance" entry of a description list
+function provenanceDetails(c) {
+  return `${escapeHtml(provenanceLong("data", c.data_provenance))}. ${escapeHtml(provenanceLong("uncertainty", c.uncertainty_provenance))}.
+    <span class="hint">${escapeHtml(c.provenance_note)}</span>`;
 }
 
 // "10 · 4C 6B" style breakdown used on cards

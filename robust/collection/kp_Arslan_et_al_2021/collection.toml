@@ -2,7 +2,8 @@ title = "Knapsack with repair (Arslan & Detienne, 2021)"
 application = "kp"
 application_name = "Knapsack with uncertain profits and repair"
 summary = "Items are selected in the first stage; after the profit degradations are revealed, each selected item is produced as is (degraded profit), repaired (more capacity, nominal profit) or outsourced (nominal profit minus an outsourcing cost)."
-provenance = "exact"
+data_provenance = "original"
+uncertainty_provenance = "extended"
 provenance_note = "Exactly the 504 instances of Arslan and Detienne, with their original names; the model is equation (43). The paper uses one budget per instance, Gamma in {0.1 I, 0.15 I, 0.2 I} (stored in the raw file and encoded as dev<Gamma / I> in the name). The budgets 1, 2, 3, 4, round(I / 2) and round(sqrt(I)) are additions of the library."
 
 [[references]]
@@ -14,5 +15,6 @@ year = 2022
 doi = "10.1287/ijoc.2021.1061"
 
 [models.uncertain_obj]
+formulation = "original"
 description = "Equation (43): the uncertain profit degradations enter the objective function (coefficients of y and r)."
 complete_recourse = true

@@ -86,6 +86,7 @@ Promise.all([loadIndex(), loadInstances()]).then(([index, instances]) => {
         <td><code>${escapeHtml(r.model)}</code></td><td>${escapeHtml(r.set.replace(/\.(mps|lp)$/, ""))}</td>
         <td>${escapeHtml(r.status)}</td>
         <td class="num">${r.objective ?? '<span class="na">–</span>'}</td>
+        <td>${r.origin ? provenanceBadge("origin", r.origin) : '<span class="na">–</span>'}</td>
         <td class="hint">${escapeHtml(r.source || "")}</td>
       </tr>`).join("");
 
@@ -94,7 +95,7 @@ Promise.all([loadIndex(), loadInstances()]).then(([index, instances]) => {
     <div class="instance-head">
       <div>
         <h1>${escapeHtml(instName)}</h1>
-        <div style="display:flex;gap:.4rem;flex-wrap:wrap">${classes.map(classBadge).join("")} ${provenanceBadge(coll.provenance)}</div>
+        <div style="display:flex;gap:.4rem;flex-wrap:wrap">${classes.map(classBadge).join("")} ${provenanceBadges(coll)}</div>
       </div>
       <div class="actions">
         <a class="btn primary" href="downloads/instances/${encodeURIComponent(collName)}/${encodeURIComponent(instName)}.zip">Download .zip</a>
@@ -106,7 +107,7 @@ Promise.all([loadIndex(), loadInstances()]).then(([index, instances]) => {
       <dl class="kv">
         <dt>Application</dt><dd>${escapeHtml(coll.application_name || coll.application)}</dd>
         <dt>Collection</dt><dd><a href="collections.html#${encodeURIComponent(collName)}">${escapeHtml(coll.title)}</a></dd>
-        <dt>Provenance</dt><dd>${escapeHtml(coll.provenance_label)}. <span class="hint">${escapeHtml(coll.provenance_note)}</span></dd>
+        <dt>Provenance</dt><dd>${provenanceDetails(coll)}</dd>
         <dt>References</dt><dd><ul class="refs">${coll.references.map(ref => `<li>${formatReference(ref)} <span class="hint">(${escapeHtml(ref.role)})</span></li>`).join("") || '<li class="na">to be added</li>'}</ul></dd>
       </dl>
     </div>
@@ -123,9 +124,9 @@ Promise.all([loadIndex(), loadInstances()]).then(([index, instances]) => {
     </table></div>
 
     <h2>Reference values</h2>
-    <p class="hint">Optimal values are either reported in the source publication (imported) or computed by this project; the source column says which.</p>
+    <p class="hint">Optimal values are reported in the source publication (imported), also recomputed independently (imported, verified), or computed by this project with an exact method (computed).</p>
     <div class="table-plain-wrap"><table class="plain">
-      <thead><tr><th>Model</th><th>Uncertainty set</th><th>Status</th><th class="num">Best objective</th><th>Source</th></tr></thead>
+      <thead><tr><th>Model</th><th>Uncertainty set</th><th>Status</th><th class="num">Best objective</th><th>Origin</th><th>Source</th></tr></thead>
       <tbody>${results}</tbody>
     </table></div>
   `;

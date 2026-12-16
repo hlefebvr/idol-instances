@@ -2,7 +2,8 @@ title = "Weighted number of tardy jobs with uncertain penalties (Clautiaux et al
 application = "wntj"
 application_name = "Single-machine scheduling: weighted number of tardy jobs"
 summary = "Jobs to be executed on time are accepted in the first stage (and, in the order-fixing variant, sequenced); once the penalties of faulty jobs are revealed, each accepted job is executed as is, repaired (taking more time) or outsourced."
-provenance = "exact"
+data_provenance = "original"
+uncertainty_provenance = "original"
 provenance_note = "The 480 instances instance_n<N>_r<R1>_d<R2>_<k> of the authors (N in {5, 10, 15, 20, 30, 40}, R1, R2 in {5, 10, 20, 30}, 5 instances each), generated as in Section 5.2. The paper reports results for N in {5, 10, 15, 20, 25}; the 25-job instances are not among these files. Gamma in {1, 2, 3} for 5 jobs, {1, ..., 7} for 10 jobs and {1, ..., 10} otherwise. The models follow Sections 2.2 and 4.1, with rho_k substituted and big-M values M_k = max(0, r_k - min_{l > k} r_l). Checked against a brute-force enumeration on 5-job instances."
 
 [[references]]
@@ -14,9 +15,11 @@ year = 2023
 doi = "10.1007/s10951-022-00775-1"
 
 [models.P]
+formulation = "original"
 description = "Problem (P): the on-time jobs U are chosen in the first stage; the sequence (job occurrences y, repairs z, completion times t) is decided in the second stage. Uncertain penalties enter the objective."
 complete_recourse = true
 
 [models.order_fixing]
+formulation = "original"
 description = "Problem (P~): the job occurrences x (hence the sequence) are also chosen in the first stage; the second stage can only execute (y <= x), repair or outsource them. Uncertain penalties enter the objective."
 complete_recourse = true

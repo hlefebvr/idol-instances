@@ -37,28 +37,28 @@ function renderMarkdown(md) {
 }
 
 function modelTable(coll) {
-  return `<div class="table-plain-wrap" style="margin-top:1rem"><table class="plain"><thead><tr><th>Model</th><th>Description</th><th>Complete recourse</th></tr></thead><tbody>${
+  return `<div class="table-plain-wrap" style="margin-top:1rem"><table class="plain"><thead><tr><th>Model</th><th>Description</th><th>Formulation</th><th>Complete recourse</th></tr></thead><tbody>${
     Object.entries(coll.models).map(([name, m]) =>
-      `<tr><td><code>${escapeHtml(name)}</code></td><td>${escapeHtml(m.description || "")}</td><td>${fmtBool(m.complete_recourse ?? null)}</td></tr>`).join("")
+      `<tr><td><code>${escapeHtml(name)}</code></td><td>${escapeHtml(m.description || "")}</td><td>${provenanceBadge("formulation", m.formulation)}</td><td>${fmtBool(m.complete_recourse ?? null)}</td></tr>`).join("")
   }</tbody></table></div>`;
 }
 
 loadIndex().then(index => {
   document.getElementById("toc").innerHTML = `<table class="plain">
-    <thead><tr><th>Collection</th><th>Application</th><th>Class</th><th class="num">Instances</th><th>Provenance</th></tr></thead>
+    <thead><tr><th>Collection</th><th>Application</th><th>Class</th><th class="num">Instances</th><th>Provenance (data, sets)</th></tr></thead>
     <tbody>${index.collections.map(c => `<tr>
       <td><a href="#${encodeURIComponent(c.name)}" class="mono" style="font-size:.85rem">${escapeHtml(c.name)}</a></td>
       <td>${escapeHtml(c.application_name || c.application)}</td>
       <td>${c.classes.map(classBadge).join(" ")}</td>
       <td class="num">${c.n_instances}</td>
-      <td>${provenanceBadge(c.provenance)}</td></tr>`).join("")}</tbody></table>`;
+      <td>${provenanceBadges(c)}</td></tr>`).join("")}</tbody></table>`;
 
   document.getElementById("collections").innerHTML = index.collections.map(c => `
     <section class="card collection-detail" id="${escapeHtml(c.name)}">
       <div class="head">
         <div>
           <h2>${escapeHtml(c.title)}</h2>
-          <div style="display:flex;gap:.4rem;flex-wrap:wrap;align-items:center">${c.classes.map(classBadge).join("")}${provenanceBadge(c.provenance)}<code>${escapeHtml(c.name)}</code></div>
+          <div style="display:flex;gap:.4rem;flex-wrap:wrap;align-items:center">${c.classes.map(classBadge).join("")}${provenanceBadges(c)}<code>${escapeHtml(c.name)}</code></div>
         </div>
         <div class="actions">
           <a class="btn small primary" href="instances.html#collection=${encodeURIComponent(c.name)}">Browse ${c.n_instances} instances</a>
@@ -70,7 +70,7 @@ loadIndex().then(index => {
       <dl class="kv">
         <dt>Application</dt><dd>${escapeHtml(c.application_name || c.application)}</dd>
         <dt>Uncertainty sets</dt><dd>${c.uncertainty_families.map(escapeHtml).join(", ")}</dd>
-        <dt>Provenance</dt><dd>${escapeHtml(c.provenance_label)}. <span class="hint">${escapeHtml(c.provenance_note)}</span></dd>
+        <dt>Provenance</dt><dd>${provenanceDetails(c)}</dd>
         <dt>References</dt><dd><ul class="refs">${c.references.map(r => `<li>${formatReference(r)} <span class="hint">(${escapeHtml(r.role)})</span></li>`).join("") || '<li class="na">to be added</li>'}</ul></dd>
       </dl>
       ${modelTable(c)}
