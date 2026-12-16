@@ -1,0 +1,157 @@
+NAME model
+ROWS
+ N  OBJ
+ E  flow_0_0
+ E  flow_0_1
+ E  flow_0_2
+ E  flow_0_3
+ E  flow_0_4
+ L  capacity_0
+ L  capacity_1
+ L  capacity_2
+ L  capacity_3
+ L  capacity_4
+ L  capacity_5
+ L  capacity_6
+ L  capacity_7
+ L  capacity_8
+ L  capacity_9
+ L  capacity_10
+ L  capacity_11
+ L  capacity_12
+ L  capacity_13
+COLUMNS
+    x_0        OBJ        0.0625
+    x_0        capacity_0 -1
+    x_1        OBJ        0.0625
+    x_1        capacity_1 -1
+    x_2        OBJ        0.125
+    x_2        capacity_2 -1
+    x_3        OBJ        0.125
+    x_3        capacity_3 -1
+    x_4        OBJ        0.3125
+    x_4        capacity_4 -1
+    x_5        OBJ        0.3125
+    x_5        capacity_5 -1
+    x_6        OBJ        0.40625
+    x_6        capacity_6 -1
+    x_7        OBJ        0.40625
+    x_7        capacity_7 -1
+    x_8        OBJ        0.125
+    x_8        capacity_8 -1
+    x_9        OBJ        0.125
+    x_9        capacity_9 -1
+    x_10       OBJ        0.2
+    x_10       capacity_10 -1
+    x_11       OBJ        0.2
+    x_11       capacity_11 -1
+    x_12       OBJ        0.09375
+    x_12       capacity_12 -1
+    x_13       OBJ        0.09375
+    x_13       capacity_13 -1
+    y_0_0      OBJ        0
+    y_0_0      flow_0_1   1
+    y_0_0      capacity_0 1
+    y_0_0      flow_0_0   -1
+    y_0_1      OBJ        0
+    y_0_1      capacity_1 1
+    y_0_1      flow_0_1   -1
+    y_0_1      flow_0_0   1
+    y_0_2      OBJ        0
+    y_0_2      capacity_2 1
+    y_0_2      flow_0_2   1
+    y_0_2      flow_0_0   -1
+    y_0_3      OBJ        0
+    y_0_3      capacity_3 1
+    y_0_3      flow_0_2   -1
+    y_0_3      flow_0_0   1
+    y_0_4      OBJ        0
+    y_0_4      capacity_4 1
+    y_0_4      flow_0_3   1
+    y_0_4      flow_0_0   -1
+    y_0_5      OBJ        0
+    y_0_5      flow_0_3   -1
+    y_0_5      capacity_5 1
+    y_0_5      flow_0_0   1
+    y_0_6      OBJ        0
+    y_0_6      capacity_6 1
+    y_0_6      flow_0_4   1
+    y_0_6      flow_0_0   -1
+    y_0_7      OBJ        0
+    y_0_7      capacity_7 1
+    y_0_7      flow_0_4   -1
+    y_0_7      flow_0_0   1
+    y_0_8      OBJ        0
+    y_0_8      capacity_8 1
+    y_0_8      flow_0_2   1
+    y_0_8      flow_0_1   -1
+    y_0_9      OBJ        0
+    y_0_9      capacity_9 1
+    y_0_9      flow_0_2   -1
+    y_0_9      flow_0_1   1
+    y_0_10     OBJ        0
+    y_0_10     capacity_10 1
+    y_0_10     flow_0_3   1
+    y_0_10     flow_0_2   -1
+    y_0_11     OBJ        0
+    y_0_11     capacity_11 1
+    y_0_11     flow_0_3   -1
+    y_0_11     flow_0_2   1
+    y_0_12     OBJ        0
+    y_0_12     capacity_12 1
+    y_0_12     flow_0_4   1
+    y_0_12     flow_0_3   -1
+    y_0_13     OBJ        0
+    y_0_13     flow_0_4   -1
+    y_0_13     capacity_13 1
+    y_0_13     flow_0_3   1
+RHS
+    RHS       flow_0_0   -8
+    RHS       flow_0_1   -0
+    RHS       flow_0_2   -0
+    RHS       flow_0_3   -0
+    RHS       flow_0_4   8
+    RHS       capacity_0 -0
+    RHS       capacity_1 -0
+    RHS       capacity_2 -0
+    RHS       capacity_3 -0
+    RHS       capacity_4 -0
+    RHS       capacity_5 -0
+    RHS       capacity_6 -0
+    RHS       capacity_7 -0
+    RHS       capacity_8 -0
+    RHS       capacity_9 -0
+    RHS       capacity_10 -0
+    RHS       capacity_11 -0
+    RHS       capacity_12 -0
+    RHS       capacity_13 -0
+BOUNDS
+ LO BND       x_0        0
+ LO BND       x_1        0
+ LO BND       x_2        0
+ LO BND       x_3        0
+ LO BND       x_4        0
+ LO BND       x_5        0
+ LO BND       x_6        0
+ LO BND       x_7        0
+ LO BND       x_8        0
+ LO BND       x_9        0
+ LO BND       x_10       0
+ LO BND       x_11       0
+ LO BND       x_12       0
+ LO BND       x_13       0
+ LO BND       y_0_0      0
+ LO BND       y_0_1      0
+ LO BND       y_0_2      0
+ LO BND       y_0_3      0
+ LO BND       y_0_4      0
+ LO BND       y_0_5      0
+ LO BND       y_0_6      0
+ LO BND       y_0_7      0
+ LO BND       y_0_8      0
+ LO BND       y_0_9      0
+ LO BND       y_0_10     0
+ LO BND       y_0_11     0
+ LO BND       y_0_12     0
+ LO BND       y_0_13     0
+ENDATA

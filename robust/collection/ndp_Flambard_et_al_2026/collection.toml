@@ -1,0 +1,34 @@
+title = "Network design with arc disruptions and uncertain demands (Flambard et al., 2026)"
+application = "ndp"
+application_name = "Network design with uncertain demands"
+summary = "Arc capacities are installed in the first stage; the multi-commodity flow must be feasible for every realization of the arc disruptions and of the demands."
+provenance = "exact"
+provenance_note = "SNDlib networks as provided in https://github.com/INFORMSJoC/2025.1491 (data/); giul39_5 is the subgraph of giul39 induced by 5 nodes. Instance <network>_K<K> keeps the K demands of largest value, selected as in the authors' code (checked against it with Julia); deviations are 40% of the nominal demands. Sets disruption_demand-G<Gamma>-D<Delta>: Gamma in {0, 1, 1.5} and Delta in {1, 1.5, ..., 4.5} (Delta = 1 for giul39_5). Validated against the optimal values reported in the repository's results."
+
+[[references]]
+role = "source"
+authors = "P. Flambard, A. N. Arslan, B. Detienne"
+title = "A semi-infinite constraint generation algorithm for two-stage robust optimization problems"
+venue = "INFORMS Journal on Computing"
+year = 2026
+doi = "10.1287/ijoc.2025.1491"
+
+[[references]]
+role = "problem"
+authors = "J. Ayoub, M. Poss"
+title = "Decomposition for adjustable robust linear optimization subject to uncertainty polytope"
+venue = "Computational Management Science"
+year = 2016
+doi = "10.1007/s10287-016-0249-2"
+
+[[references]]
+role = "data"
+authors = "S. Orlowski, R. Wessäly, M. Pióro, A. Tomaszewski"
+title = "SNDlib 1.0 — Survivable Network Design Library"
+venue = "Networks"
+year = 2010
+doi = "10.1002/net.20371"
+
+[models.uncertain_rhs_and_technology_matrix]
+description = "Disruptions gamma reduce the installed capacities, sum_k y_ka <= x_a (1 - gamma_a) (technology matrix); demands dbar_k + dhat_k delta_k enter the right-hand side of the flow-conservation constraints. The second stage is a feasibility problem."
+complete_recourse = false

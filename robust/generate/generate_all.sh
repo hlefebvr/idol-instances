@@ -31,6 +31,11 @@ COLLECTIONS=(
   "spp_dkp_Lefebvre_et_al_2026|spp_dkp_Lefebvre_et_al_2026/spp_dkp_Lefebvre_et_al_2026|$HERE/spp_dkp_Lefebvre_et_al_2026/src"
   "uflp_Lefebvre_Thuerauf_2026|uflp_Lefebvre_Thuerauf_2026/uflp_Lefebvre_Thuerauf_2026|$HERE/uflp_Lefebvre_Thuerauf_2026/src"
   "mkp_Lefebvre_Thuerauf_2026|mkp_Lefebvre_Thuerauf_2026/mkp_Lefebvre_Thuerauf_2026|$HERE/mkp_Lefebvre_Thuerauf_2026/src"
+  "fltp_Flambard_et_al_2026|fltp_Flambard_et_al_2026/fltp_Flambard_et_al_2026|$HERE/fltp_Flambard_et_al_2026/src"
+  "ndp_Flambard_et_al_2026|ndp_Flambard_et_al_2026/ndp_Flambard_et_al_2026|$HERE/ndp_Flambard_et_al_2026/src"
+  "cflp_Subramanyam_2022|cflp_Subramanyam_2022/cflp_Subramanyam_2022|$HERE/cflp_Subramanyam_2022/src"
+  "rap_Lefebvre_et_al_2025|rap_Lefebvre_et_al_2025/rap_Lefebvre_et_al_2025|$HERE/rap_Lefebvre_et_al_2025/src"
+  "rcpsp_Bold_Goerigk_2021|rcpsp_Bold_Goerigk_2021/rcpsp_Bold_Goerigk_2021|$HERE/rcpsp_Bold_Goerigk_2021/src"
 )
 
 for entry in "${COLLECTIONS[@]}"; do

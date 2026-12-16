@@ -115,7 +115,7 @@ const FILTERS = {
     fixed_recourse: !r.unc_mat_y,
     obj: r.unc_obj, rhs: r.unc_rhs, mat_x: r.unc_mat_x, mat_y: r.unc_mat_y,
   })[v],
-  family: (r, v) => v === "__other" ? !["budgeted", "box"].includes(r.unc_family) : r.unc_family === v,
+  family: (r, v) => v === "__other" ? !["budgeted", "box", "knapsack", "disruption_demand"].includes(r.unc_family) : r.unc_family === v,
   u_type: (r, v) => ({
     binary: r.n_u_b === r.n_u,
     integer: r.n_u_c === 0,

@@ -1,0 +1,19 @@
+@RHS
+flow_0_0	delta_0	-3.2
+flow_0_4	delta_0	3.2
+@OBJ
+@MAT
+capacity_0	x_0	gamma_0	1
+capacity_1	x_1	gamma_1	1
+capacity_10	x_10	gamma_10	1
+capacity_11	x_11	gamma_11	1
+capacity_12	x_12	gamma_12	1
+capacity_13	x_13	gamma_13	1
+capacity_2	x_2	gamma_2	1
+capacity_3	x_3	gamma_3	1
+capacity_4	x_4	gamma_4	1
+capacity_5	x_5	gamma_5	1
+capacity_6	x_6	gamma_6	1
+capacity_7	x_7	gamma_7	1
+capacity_8	x_8	gamma_8	1
+capacity_9	x_9	gamma_9	1

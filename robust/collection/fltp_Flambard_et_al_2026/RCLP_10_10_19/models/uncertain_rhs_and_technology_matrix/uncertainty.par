@@ -1,0 +1,23 @@
+@RHS
+demand_0	delta_0	106
+demand_1	delta_1	54
+demand_2	delta_2	131
+demand_3	delta_3	57
+demand_4	delta_4	81
+demand_5	delta_5	40
+demand_6	delta_6	40
+demand_7	delta_7	26
+demand_8	delta_8	87
+demand_9	delta_9	215
+@OBJ
+@MAT
+capacity_0	z_0	gamma_0	1
+capacity_1	z_1	gamma_1	1
+capacity_2	z_2	gamma_2	1
+capacity_3	z_3	gamma_3	1
+capacity_4	z_4	gamma_4	1
+capacity_5	z_5	gamma_5	1
+capacity_6	z_6	gamma_6	1
+capacity_7	z_7	gamma_7	1
+capacity_8	z_8	gamma_8	1
+capacity_9	z_9	gamma_9	1

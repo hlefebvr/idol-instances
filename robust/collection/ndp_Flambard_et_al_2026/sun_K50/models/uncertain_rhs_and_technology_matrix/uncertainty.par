@@ -1,0 +1,205 @@
+@RHS
+flow_0_2	delta_0	1.6
+flow_0_8	delta_0	-1.6
+flow_10_18	delta_10	2.4
+flow_10_8	delta_10	-2.4
+flow_11_7	delta_11	2.4
+flow_11_8	delta_11	-2.4
+flow_12_16	delta_12	-2.4
+flow_12_9	delta_12	2.4
+flow_13_12	delta_13	-2.4
+flow_13_14	delta_13	2.4
+flow_14_2	delta_14	2.8
+flow_14_4	delta_14	-2.8
+flow_15_24	delta_15	2.8
+flow_15_4	delta_15	-2.8
+flow_16_11	delta_16	2.8
+flow_16_4	delta_16	-2.8
+flow_17_20	delta_17	2.8
+flow_17_4	delta_17	-2.8
+flow_18_10	delta_18	2.8
+flow_18_2	delta_18	-2.8
+flow_19_16	delta_19	-2.8
+flow_19_20	delta_19	2.8
+flow_1_25	delta_1	1.6
+flow_1_8	delta_1	-1.6
+flow_20_12	delta_20	-2.8
+flow_20_16	delta_20	2.8
+flow_21_12	delta_21	-2.8
+flow_21_9	delta_21	2.8
+flow_22_12	delta_22	-2.8
+flow_22_21	delta_22	2.8
+flow_23_0	delta_23	3.2
+flow_23_2	delta_23	-3.2
+flow_24_16	delta_24	-3.2
+flow_24_21	delta_24	3.2
+flow_25_3	delta_25	3.6
+flow_25_4	delta_25	-3.6
+flow_26_16	delta_26	-3.6
+flow_26_24	delta_26	3.6
+flow_27_0	delta_27	3.6
+flow_27_12	delta_27	-3.6
+flow_28_15	delta_28	4
+flow_28_16	delta_28	-4
+flow_29_19	delta_29	4
+flow_29_2	delta_29	-4
+flow_2_14	delta_2	1.6
+flow_2_16	delta_2	-1.6
+flow_30_2	delta_30	-4
+flow_30_25	delta_30	4
+flow_31_16	delta_31	-4
+flow_31_6	delta_31	4
+flow_32_12	delta_32	-4
+flow_32_25	delta_32	4
+flow_33_12	delta_33	-4
+flow_33_8	delta_33	4
+flow_34_16	delta_34	4.4
+flow_34_5	delta_34	-4.4
+flow_35_13	delta_35	4.4
+flow_35_16	delta_35	-4.4
+flow_36_16	delta_36	-4.4
+flow_36_18	delta_36	4.4
+flow_37_12	delta_37	-4.4
+flow_37_2	delta_37	4.4
+flow_38_15	delta_38	4.8
+flow_38_5	delta_38	-4.8
+flow_39_20	delta_39	4.8
+flow_39_8	delta_39	-4.8
+flow_3_11	delta_3	1.6
+flow_3_12	delta_3	-1.6
+flow_40_11	delta_40	5.2
+flow_40_2	delta_40	-5.2
+flow_41_14	delta_41	5.2
+flow_41_5	delta_41	-5.2
+flow_42_10	delta_42	5.2
+flow_42_8	delta_42	-5.2
+flow_43_6	delta_43	5.2
+flow_43_8	delta_43	-5.2
+flow_44_16	delta_44	-5.2
+flow_44_3	delta_44	5.2
+flow_45_2	delta_45	-5.6
+flow_45_3	delta_45	5.6
+flow_46_3	delta_46	5.6
+flow_46_5	delta_46	-5.6
+flow_47_2	delta_47	-5.6
+flow_47_4	delta_47	5.6
+flow_48_8	delta_48	-5.6
+flow_48_9	delta_48	5.6
+flow_49_0	delta_49	5.6
+flow_49_16	delta_49	-5.6
+flow_4_25	delta_4	2
+flow_4_5	delta_4	-2
+flow_5_21	delta_5	2
+flow_5_4	delta_5	-2
+flow_6_2	delta_6	-2
+flow_6_20	delta_6	2
+flow_7_2	delta_7	-2
+flow_7_22	delta_7	2
+flow_8_1	delta_8	2.4
+flow_8_5	delta_8	-2.4
+flow_9_24	delta_9	2.4
+flow_9_5	delta_9	-2.4
+@OBJ
+@MAT
+capacity_0	x_0	gamma_0	1
+capacity_1	x_1	gamma_1	1
+capacity_10	x_10	gamma_10	1
+capacity_100	x_100	gamma_100	1
+capacity_101	x_101	gamma_101	1
+capacity_11	x_11	gamma_11	1
+capacity_12	x_12	gamma_12	1
+capacity_13	x_13	gamma_13	1
+capacity_14	x_14	gamma_14	1
+capacity_15	x_15	gamma_15	1
+capacity_16	x_16	gamma_16	1
+capacity_17	x_17	gamma_17	1
+capacity_18	x_18	gamma_18	1
+capacity_19	x_19	gamma_19	1
+capacity_2	x_2	gamma_2	1
+capacity_20	x_20	gamma_20	1
+capacity_21	x_21	gamma_21	1
+capacity_22	x_22	gamma_22	1
+capacity_23	x_23	gamma_23	1
+capacity_24	x_24	gamma_24	1
+capacity_25	x_25	gamma_25	1
+capacity_26	x_26	gamma_26	1
+capacity_27	x_27	gamma_27	1
+capacity_28	x_28	gamma_28	1
+capacity_29	x_29	gamma_29	1
+capacity_3	x_3	gamma_3	1
+capacity_30	x_30	gamma_30	1
+capacity_31	x_31	gamma_31	1
+capacity_32	x_32	gamma_32	1
+capacity_33	x_33	gamma_33	1
+capacity_34	x_34	gamma_34	1
+capacity_35	x_35	gamma_35	1
+capacity_36	x_36	gamma_36	1
+capacity_37	x_37	gamma_37	1
+capacity_38	x_38	gamma_38	1
+capacity_39	x_39	gamma_39	1
+capacity_4	x_4	gamma_4	1
+capacity_40	x_40	gamma_40	1
+capacity_41	x_41	gamma_41	1
+capacity_42	x_42	gamma_42	1
+capacity_43	x_43	gamma_43	1
+capacity_44	x_44	gamma_44	1
+capacity_45	x_45	gamma_45	1
+capacity_46	x_46	gamma_46	1
+capacity_47	x_47	gamma_47	1
+capacity_48	x_48	gamma_48	1
+capacity_49	x_49	gamma_49	1
+capacity_5	x_5	gamma_5	1
+capacity_50	x_50	gamma_50	1
+capacity_51	x_51	gamma_51	1
+capacity_52	x_52	gamma_52	1
+capacity_53	x_53	gamma_53	1
+capacity_54	x_54	gamma_54	1
+capacity_55	x_55	gamma_55	1
+capacity_56	x_56	gamma_56	1
+capacity_57	x_57	gamma_57	1
+capacity_58	x_58	gamma_58	1
+capacity_59	x_59	gamma_59	1
+capacity_6	x_6	gamma_6	1
+capacity_60	x_60	gamma_60	1
+capacity_61	x_61	gamma_61	1
+capacity_62	x_62	gamma_62	1
+capacity_63	x_63	gamma_63	1
+capacity_64	x_64	gamma_64	1
+capacity_65	x_65	gamma_65	1
+capacity_66	x_66	gamma_66	1
+capacity_67	x_67	gamma_67	1
+capacity_68	x_68	gamma_68	1
+capacity_69	x_69	gamma_69	1
+capacity_7	x_7	gamma_7	1
+capacity_70	x_70	gamma_70	1
+capacity_71	x_71	gamma_71	1
+capacity_72	x_72	gamma_72	1
+capacity_73	x_73	gamma_73	1
+capacity_74	x_74	gamma_74	1
+capacity_75	x_75	gamma_75	1
+capacity_76	x_76	gamma_76	1
+capacity_77	x_77	gamma_77	1
+capacity_78	x_78	gamma_78	1
+capacity_79	x_79	gamma_79	1
+capacity_8	x_8	gamma_8	1
+capacity_80	x_80	gamma_80	1
+capacity_81	x_81	gamma_81	1
+capacity_82	x_82	gamma_82	1
+capacity_83	x_83	gamma_83	1
+capacity_84	x_84	gamma_84	1
+capacity_85	x_85	gamma_85	1
+capacity_86	x_86	gamma_86	1
+capacity_87	x_87	gamma_87	1
+capacity_88	x_88	gamma_88	1
+capacity_89	x_89	gamma_89	1
+capacity_9	x_9	gamma_9	1
+capacity_90	x_90	gamma_90	1
+capacity_91	x_91	gamma_91	1
+capacity_92	x_92	gamma_92	1
+capacity_93	x_93	gamma_93	1
+capacity_94	x_94	gamma_94	1
+capacity_95	x_95	gamma_95	1
+capacity_96	x_96	gamma_96	1
+capacity_97	x_97	gamma_97	1
+capacity_98	x_98	gamma_98	1
+capacity_99	x_99	gamma_99	1

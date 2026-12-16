@@ -414,18 +414,25 @@ def model_stats(folder: Path) -> dict:
     }
 
 
-_BUDGETED = re.compile(r"^budgeted-([-+0-9.eE]+)$")
+_NUM = r"([-+0-9.eE]+)"
 _BOX = re.compile(r"^box-l([-+0-9.eE]+|-?inf)-u([-+0-9.eE]+|-?inf)$")
+_TWO_BUDGETS = re.compile(rf"^([a-z][a-z0-9_]*)-G{_NUM}-D{_NUM}$")
+_ONE_PARAMETER = re.compile(rf"^([a-z][a-z0-9_]*)-{_NUM}$")
 
 
 def uncertainty_set_family(stem: str) -> tuple[str, float | list | None]:
-    """budgeted-2 -> ('budgeted', 2.0); box-l-1-u1 -> ('box', [-1, 1]); anything else -> (stem, None)."""
-    match = _BUDGETED.match(stem)
-    if match:
-        return "budgeted", float(match.group(1))
+    """Splits the file stem of an uncertainty set into its family and parameter(s):
+    budgeted-2 -> ('budgeted', 2.0); knapsack-3 -> ('knapsack', 3.0); box-l-1-u1 -> ('box', [-1, 1]);
+    disruption_demand-G2-D3.5 -> ('disruption_demand', [2, 3.5]) (two budgets); anything else -> (stem, None)."""
     match = _BOX.match(stem)
     if match:
         return "box", [_float(match.group(1)), _float(match.group(2))]
+    match = _TWO_BUDGETS.match(stem)
+    if match:
+        return match.group(1), [_float(match.group(2)), _float(match.group(3))]
+    match = _ONE_PARAMETER.match(stem)
+    if match:
+        return match.group(1), _float(match.group(2))
     return stem, None
 
 
@@ -583,9 +590,8 @@ def build_index(root: Path) -> dict:
                         status = "unknown"
                     else:
                         status = "partial"
-                    params = [clean_number(p) for _, p, _ in members if p is not None and not isinstance(p, list)]
-                    if family == "box":
-                        params = [[clean_number(b) for b in p] for _, p, _ in members]
+                    params = [[clean_number(b) for b in p] if isinstance(p, list) else clean_number(p)
+                              for _, p, _ in members if p is not None]
                     row = {
                         "id": f"{inst_id}/{model_name}/{family}",
                         "collection": coll_dir.name,

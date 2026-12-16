@@ -108,9 +108,17 @@ function uncertaintyLocation(r) {
 
 function fmtParams(family, params) {
   if (!params || params.length === 0) return "";
-  if (family === "budgeted") return `Γ ∈ {${params.join(", ")}}`;
   if (family === "box") return params.map(([l, u]) => `[${l}, ${u}]`).join(", ");
-  return params.join(", ");
+  if (params.every(Array.isArray)) return `(Γ, Δ) ∈ {${params.map(p => `(${p.join(", ")})`).join(", ")}}`;
+  return `Γ ∈ {${params.join(", ")}}`;
+}
+
+// Label of one uncertainty set of a family, from its parameter(s).
+function paramLabel(family, p) {
+  if (p === null || p === undefined) return "";
+  if (family === "box") return `[${p[0]}, ${p[1]}]`;
+  if (Array.isArray(p)) return `(Γ, Δ) = (${p.join(", ")})`;
+  return `Γ = ${p}`;
 }
 
 function fmtFamily(r) {

@@ -1,0 +1,26 @@
+title = "Resource allocation with uncertain demands (Lefebvre et al., 2025)"
+application = "rap"
+application_name = "Resource allocation problem"
+summary = "Resource capacities are bought in the first stage; once the customers' demands are revealed, resources are allocated to customers so that every demand is satisfied."
+provenance = "adapted"
+provenance_note = "Raw data files of https://github.com/hlefebvr/AD-convex-adjustable-robust-optimization (RAP/data), for (|I|, |J|) in {10, 15, 20} x {20, 30}. Linear version of the paper's (convex, congested) RAP: the congestion factors b_i are not used. Instance rap_S<I>_C<J>_<k>_r<25|50> has demand deviations equal to 25% or 50% of the nominal demands. Uncertainty sets: continuous budgeted sets and knapsack sets sum_j dtilde_j xi_j <= ceil(Gamma sum_j dtilde_j / |J|), with Gamma = floor(p |J|), p in {0.1, 0.2, 0.3}."
+
+[[references]]
+role = "source"
+authors = "H. Lefebvre, E. Malaguti, M. Monaci"
+title = "Exact approaches for convex adjustable robust optimization"
+venue = "Mathematical Programming"
+year = 2025
+doi = "10.1007/s10107-025-02311-3"
+
+[[references]]
+role = "problem"
+authors = "J. Luedtke"
+title = "An integer programming and decomposition approach to general chance-constrained mathematical programs"
+venue = "Integer Programming and Combinatorial Optimization (IPCO 2010)"
+year = 2010
+doi = "10.1007/978-3-642-13036-6_21"
+
+[models.uncertain_rhs]
+description = "The uncertain demands enter the right-hand side: sum_i mu_ij y_ij >= dbar_j + dtilde_j xi_j, with sum_j y_ij <= x_i. The second stage is a feasibility problem."
+complete_recourse = false

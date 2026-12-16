@@ -1,0 +1,2564 @@
+NAME model
+ROWS
+ N  OBJ
+ G  demand_0
+ G  demand_1
+ G  demand_2
+ G  demand_3
+ G  demand_4
+ G  demand_5
+ G  demand_6
+ G  demand_7
+ G  demand_8
+ G  demand_9
+ G  demand_10
+ G  demand_11
+ G  demand_12
+ G  demand_13
+ G  demand_14
+ G  demand_15
+ G  demand_16
+ G  demand_17
+ G  demand_18
+ G  demand_19
+ G  demand_20
+ G  demand_21
+ G  demand_22
+ G  demand_23
+ G  demand_24
+ G  demand_25
+ G  demand_26
+ G  demand_27
+ G  demand_28
+ G  demand_29
+ G  demand_30
+ G  demand_31
+ G  demand_32
+ G  demand_33
+ G  demand_34
+ G  demand_35
+ G  demand_36
+ G  demand_37
+ G  demand_38
+ G  demand_39
+ G  demand_40
+ G  demand_41
+ G  demand_42
+ G  demand_43
+ G  demand_44
+ L  capacity_0
+ L  disruption_0
+ L  capacity_1
+ L  disruption_1
+ L  capacity_2
+ L  disruption_2
+ L  capacity_3
+ L  disruption_3
+ L  capacity_4
+ L  disruption_4
+ L  capacity_5
+ L  disruption_5
+ L  capacity_6
+ L  disruption_6
+ L  capacity_7
+ L  disruption_7
+ L  capacity_8
+ L  disruption_8
+ L  capacity_9
+ L  disruption_9
+COLUMNS
+    y_0_0      OBJ        0
+    y_0_0      disruption_0 1
+    y_0_0      capacity_0 1
+    y_0_0      demand_0   1
+    y_0_1      OBJ        2482.88271374958
+    y_0_1      capacity_0 1
+    y_0_1      disruption_0 1
+    y_0_1      demand_1   1
+    y_0_2      OBJ        1461.60213536888
+    y_0_2      disruption_0 1
+    y_0_2      capacity_0 1
+    y_0_2      demand_2   1
+    y_0_3      OBJ        2173.99567018138
+    y_0_3      disruption_0 1
+    y_0_3      capacity_0 1
+    y_0_3      demand_3   1
+    y_0_4      OBJ        2357.24236062336
+    y_0_4      disruption_0 1
+    y_0_4      capacity_0 1
+    y_0_4      demand_4   1
+    y_0_5      OBJ        1697.61275014468
+    y_0_5      disruption_0 1
+    y_0_5      capacity_0 1
+    y_0_5      demand_5   1
+    y_0_6      OBJ        2044.37571773934
+    y_0_6      capacity_0 1
+    y_0_6      disruption_0 1
+    y_0_6      demand_6   1
+    y_0_7      OBJ        1940.74125090118
+    y_0_7      disruption_0 1
+    y_0_7      capacity_0 1
+    y_0_7      demand_7   1
+    y_0_8      OBJ        2467.23582756587
+    y_0_8      disruption_0 1
+    y_0_8      capacity_0 1
+    y_0_8      demand_8   1
+    y_0_9      OBJ        2342.50773242294
+    y_0_9      disruption_0 1
+    y_0_9      capacity_0 1
+    y_0_9      demand_9   1
+    y_0_10     OBJ        2078.60072344255
+    y_0_10     disruption_0 1
+    y_0_10     capacity_0 1
+    y_0_10     demand_10  1
+    y_0_11     OBJ        2371.52177834017
+    y_0_11     capacity_0 1
+    y_0_11     disruption_0 1
+    y_0_11     demand_11  1
+    y_0_12     OBJ        2626.30144085094
+    y_0_12     disruption_0 1
+    y_0_12     capacity_0 1
+    y_0_12     demand_12  1
+    y_0_13     OBJ        1881.52608946444
+    y_0_13     disruption_0 1
+    y_0_13     capacity_0 1
+    y_0_13     demand_13  1
+    y_0_14     OBJ        1574.77662755877
+    y_0_14     disruption_0 1
+    y_0_14     capacity_0 1
+    y_0_14     demand_14  1
+    y_0_15     OBJ        1695.28458724012
+    y_0_15     disruption_0 1
+    y_0_15     capacity_0 1
+    y_0_15     demand_15  1
+    y_0_16     OBJ        1900.35383453253
+    y_0_16     capacity_0 1
+    y_0_16     disruption_0 1
+    y_0_16     demand_16  1
+    y_0_17     OBJ        589.989017003871
+    y_0_17     disruption_0 1
+    y_0_17     capacity_0 1
+    y_0_17     demand_17  1
+    y_0_18     OBJ        2397.15713197425
+    y_0_18     disruption_0 1
+    y_0_18     capacity_0 1
+    y_0_18     demand_18  1
+    y_0_19     OBJ        1518.06334536059
+    y_0_19     disruption_0 1
+    y_0_19     capacity_0 1
+    y_0_19     demand_19  1
+    y_0_20     OBJ        1806.67008587315
+    y_0_20     disruption_0 1
+    y_0_20     capacity_0 1
+    y_0_20     demand_20  1
+    y_0_21     OBJ        2013.11833105426
+    y_0_21     capacity_0 1
+    y_0_21     disruption_0 1
+    y_0_21     demand_21  1
+    y_0_22     OBJ        1969.37526848481
+    y_0_22     disruption_0 1
+    y_0_22     capacity_0 1
+    y_0_22     demand_22  1
+    y_0_23     OBJ        628.731779381106
+    y_0_23     disruption_0 1
+    y_0_23     capacity_0 1
+    y_0_23     demand_23  1
+    y_0_24     OBJ        2262.73567873763
+    y_0_24     disruption_0 1
+    y_0_24     capacity_0 1
+    y_0_24     demand_24  1
+    y_0_25     OBJ        891.527530371615
+    y_0_25     disruption_0 1
+    y_0_25     capacity_0 1
+    y_0_25     demand_25  1
+    y_0_26     OBJ        2550.62332138137
+    y_0_26     capacity_0 1
+    y_0_26     disruption_0 1
+    y_0_26     demand_26  1
+    y_0_27     OBJ        1334.82079511442
+    y_0_27     disruption_0 1
+    y_0_27     capacity_0 1
+    y_0_27     demand_27  1
+    y_0_28     OBJ        446.497546322906
+    y_0_28     disruption_0 1
+    y_0_28     capacity_0 1
+    y_0_28     demand_28  1
+    y_0_29     OBJ        1480.57005138482
+    y_0_29     disruption_0 1
+    y_0_29     capacity_0 1
+    y_0_29     demand_29  1
+    y_0_30     OBJ        1802.33665386445
+    y_0_30     disruption_0 1
+    y_0_30     capacity_0 1
+    y_0_30     demand_30  1
+    y_0_31     OBJ        1383.60435469265
+    y_0_31     capacity_0 1
+    y_0_31     disruption_0 1
+    y_0_31     demand_31  1
+    y_0_32     OBJ        1628.6741784381
+    y_0_32     disruption_0 1
+    y_0_32     capacity_0 1
+    y_0_32     demand_32  1
+    y_0_33     OBJ        2138.12384399174
+    y_0_33     disruption_0 1
+    y_0_33     capacity_0 1
+    y_0_33     demand_33  1
+    y_0_34     OBJ        529.392010563198
+    y_0_34     disruption_0 1
+    y_0_34     capacity_0 1
+    y_0_34     demand_34  1
+    y_0_35     OBJ        1322.10789885815
+    y_0_35     disruption_0 1
+    y_0_35     capacity_0 1
+    y_0_35     demand_35  1
+    y_0_36     OBJ        876.462648273251
+    y_0_36     capacity_0 1
+    y_0_36     disruption_0 1
+    y_0_36     demand_36  1
+    y_0_37     OBJ        2663.9557422119
+    y_0_37     disruption_0 1
+    y_0_37     capacity_0 1
+    y_0_37     demand_37  1
+    y_0_38     OBJ        101.087746070472
+    y_0_38     disruption_0 1
+    y_0_38     capacity_0 1
+    y_0_38     demand_38  1
+    y_0_39     OBJ        2587.44577005899
+    y_0_39     disruption_0 1
+    y_0_39     capacity_0 1
+    y_0_39     demand_39  1
+    y_0_40     OBJ        442.238666924037
+    y_0_40     disruption_0 1
+    y_0_40     capacity_0 1
+    y_0_40     demand_40  1
+    y_0_41     OBJ        2613.52240907554
+    y_0_41     capacity_0 1
+    y_0_41     disruption_0 1
+    y_0_41     demand_41  1
+    y_0_42     OBJ        732.944076824192
+    y_0_42     disruption_0 1
+    y_0_42     capacity_0 1
+    y_0_42     demand_42  1
+    y_0_43     OBJ        1161.84948571654
+    y_0_43     disruption_0 1
+    y_0_43     capacity_0 1
+    y_0_43     demand_43  1
+    y_0_44     OBJ        2445.35555909027
+    y_0_44     disruption_0 1
+    y_0_44     capacity_0 1
+    y_0_44     demand_44  1
+    y_1_0      OBJ        2482.88271374958
+    y_1_0      disruption_1 1
+    y_1_0      capacity_1 1
+    y_1_0      demand_0   1
+    y_1_1      OBJ        0
+    y_1_1      disruption_1 1
+    y_1_1      capacity_1 1
+    y_1_1      demand_1   1
+    y_1_2      OBJ        1572.32817913766
+    y_1_2      disruption_1 1
+    y_1_2      capacity_1 1
+    y_1_2      demand_2   1
+    y_1_3      OBJ        1022.86344988579
+    y_1_3      capacity_1 1
+    y_1_3      disruption_1 1
+    y_1_3      demand_3   1
+    y_1_4      OBJ        229.703155832551
+    y_1_4      disruption_1 1
+    y_1_4      capacity_1 1
+    y_1_4      demand_4   1
+    y_1_5      OBJ        845.847697510758
+    y_1_5      disruption_1 1
+    y_1_5      capacity_1 1
+    y_1_5      demand_5   1
+    y_1_6      OBJ        511.019596919364
+    y_1_6      disruption_1 1
+    y_1_6      capacity_1 1
+    y_1_6      demand_6   1
+    y_1_7      OBJ        545.862517322156
+    y_1_7      disruption_1 1
+    y_1_7      capacity_1 1
+    y_1_7      demand_7   1
+    y_1_8      OBJ        175.995199470429
+    y_1_8      capacity_1 1
+    y_1_8      disruption_1 1
+    y_1_8      demand_8   1
+    y_1_9      OBJ        539.409765389195
+    y_1_9      disruption_1 1
+    y_1_9      capacity_1 1
+    y_1_9      demand_9   1
+    y_1_10     OBJ        841.846404321221
+    y_1_10     disruption_1 1
+    y_1_10     capacity_1 1
+    y_1_10     demand_10  1
+    y_1_11     OBJ        404.372966506533
+    y_1_11     disruption_1 1
+    y_1_11     capacity_1 1
+    y_1_11     demand_11  1
+    y_1_12     OBJ        143.484172715563
+    y_1_12     disruption_1 1
+    y_1_12     capacity_1 1
+    y_1_12     demand_12  1
+    y_1_13     OBJ        671.290618916669
+    y_1_13     capacity_1 1
+    y_1_13     disruption_1 1
+    y_1_13     demand_13  1
+    y_1_14     OBJ        1002.84693480609
+    y_1_14     disruption_1 1
+    y_1_14     capacity_1 1
+    y_1_14     demand_14  1
+    y_1_15     OBJ        788.72384759524
+    y_1_15     disruption_1 1
+    y_1_15     capacity_1 1
+    y_1_15     demand_15  1
+    y_1_16     OBJ        824.248610242608
+    y_1_16     disruption_1 1
+    y_1_16     capacity_1 1
+    y_1_16     demand_16  1
+    y_1_17     OBJ        2383.81744233635
+    y_1_17     disruption_1 1
+    y_1_17     capacity_1 1
+    y_1_17     demand_17  1
+    y_1_18     OBJ        291.741538339838
+    y_1_18     capacity_1 1
+    y_1_18     disruption_1 1
+    y_1_18     demand_18  1
+    y_1_19     OBJ        973.018982731854
+    y_1_19     disruption_1 1
+    y_1_19     capacity_1 1
+    y_1_19     demand_19  1
+    y_1_20     OBJ        1274.92933069704
+    y_1_20     disruption_1 1
+    y_1_20     capacity_1 1
+    y_1_20     demand_20  1
+    y_1_21     OBJ        985.718587442245
+    y_1_21     disruption_1 1
+    y_1_21     capacity_1 1
+    y_1_21     demand_21  1
+    y_1_22     OBJ        658.303981182304
+    y_1_22     disruption_1 1
+    y_1_22     capacity_1 1
+    y_1_22     demand_22  1
+    y_1_23     OBJ        2153.69266616369
+    y_1_23     capacity_1 1
+    y_1_23     disruption_1 1
+    y_1_23     demand_23  1
+    y_1_24     OBJ        708.41396694048
+    y_1_24     disruption_1 1
+    y_1_24     capacity_1 1
+    y_1_24     demand_24  1
+    y_1_25     OBJ        1618.14226224247
+    y_1_25     disruption_1 1
+    y_1_25     capacity_1 1
+    y_1_25     demand_25  1
+    y_1_26     OBJ        84.3999204379311
+    y_1_26     disruption_1 1
+    y_1_26     capacity_1 1
+    y_1_26     demand_26  1
+    y_1_27     OBJ        1360.22074875018
+    y_1_27     disruption_1 1
+    y_1_27     capacity_1 1
+    y_1_27     demand_27  1
+    y_1_28     OBJ        2421.9127359785
+    y_1_28     capacity_1 1
+    y_1_28     disruption_1 1
+    y_1_28     demand_28  1
+    y_1_29     OBJ        1016.10633953792
+    y_1_29     disruption_1 1
+    y_1_29     capacity_1 1
+    y_1_29     demand_29  1
+    y_1_30     OBJ        1145.38921001967
+    y_1_30     disruption_1 1
+    y_1_30     capacity_1 1
+    y_1_30     demand_30  1
+    y_1_31     OBJ        1167.77713925006
+    y_1_31     disruption_1 1
+    y_1_31     capacity_1 1
+    y_1_31     demand_31  1
+    y_1_32     OBJ        1137.68176201336
+    y_1_32     disruption_1 1
+    y_1_32     capacity_1 1
+    y_1_32     demand_32  1
+    y_1_33     OBJ        507.722135436351
+    y_1_33     capacity_1 1
+    y_1_33     disruption_1 1
+    y_1_33     demand_33  1
+    y_1_34     OBJ        1954.05129735638
+    y_1_34     disruption_1 1
+    y_1_34     capacity_1 1
+    y_1_34     demand_34  1
+    y_1_35     OBJ        1183.28379318747
+    y_1_35     disruption_1 1
+    y_1_35     capacity_1 1
+    y_1_35     demand_35  1
+    y_1_36     OBJ        1776.82841410421
+    y_1_36     disruption_1 1
+    y_1_36     capacity_1 1
+    y_1_36     demand_36  1
+    y_1_37     OBJ        234.116607376457
+    y_1_37     disruption_1 1
+    y_1_37     capacity_1 1
+    y_1_37     demand_37  1
+    y_1_38     OBJ        2381.84756802727
+    y_1_38     capacity_1 1
+    y_1_38     disruption_1 1
+    y_1_38     demand_38  1
+    y_1_39     OBJ        119.786530629009
+    y_1_39     disruption_1 1
+    y_1_39     capacity_1 1
+    y_1_39     demand_39  1
+    y_1_40     OBJ        2116.61255973837
+    y_1_40     disruption_1 1
+    y_1_40     capacity_1 1
+    y_1_40     demand_40  1
+    y_1_41     OBJ        134.935507954844
+    y_1_41     disruption_1 1
+    y_1_41     capacity_1 1
+    y_1_41     demand_41  1
+    y_1_42     OBJ        1880.06208136416
+    y_1_42     disruption_1 1
+    y_1_42     capacity_1 1
+    y_1_42     demand_42  1
+    y_1_43     OBJ        1328.27299437398
+    y_1_43     capacity_1 1
+    y_1_43     disruption_1 1
+    y_1_43     demand_43  1
+    y_1_44     OBJ        258.377187695198
+    y_1_44     disruption_1 1
+    y_1_44     capacity_1 1
+    y_1_44     demand_44  1
+    y_2_0      OBJ        1461.60213536888
+    y_2_0      capacity_2 1
+    y_2_0      disruption_2 1
+    y_2_0      demand_0   1
+    y_2_1      OBJ        1572.32817913766
+    y_2_1      disruption_2 1
+    y_2_1      capacity_2 1
+    y_2_1      demand_1   1
+    y_2_2      OBJ        0
+    y_2_2      disruption_2 1
+    y_2_2      capacity_2 1
+    y_2_2      demand_2   1
+    y_2_3      OBJ        802.423311573105
+    y_2_3      disruption_2 1
+    y_2_3      capacity_2 1
+    y_2_3      demand_3   1
+    y_2_4      OBJ        1358.45076721418
+    y_2_4      disruption_2 1
+    y_2_4      capacity_2 1
+    y_2_4      demand_4   1
+    y_2_5      OBJ        798.482825934405
+    y_2_5      capacity_2 1
+    y_2_5      disruption_2 1
+    y_2_5      demand_5   1
+    y_2_6      OBJ        1066.69945664124
+    y_2_6      disruption_2 1
+    y_2_6      capacity_2 1
+    y_2_6      demand_6   1
+    y_2_7      OBJ        1124.77602430367
+    y_2_7      disruption_2 1
+    y_2_7      capacity_2 1
+    y_2_7      demand_7   1
+    y_2_8      OBJ        1460.48109887934
+    y_2_8      disruption_2 1
+    y_2_8      capacity_2 1
+    y_2_8      demand_8   1
+    y_2_9      OBJ        1166.9825414633
+    y_2_9      disruption_2 1
+    y_2_9      capacity_2 1
+    y_2_9      demand_9   1
+    y_2_10     OBJ        815.652295231699
+    y_2_10     capacity_2 1
+    y_2_10     disruption_2 1
+    y_2_10     demand_10  1
+    y_2_11     OBJ        1261.7661414979
+    y_2_11     disruption_2 1
+    y_2_11     capacity_2 1
+    y_2_11     demand_11  1
+    y_2_12     OBJ        1694.08390002119
+    y_2_12     disruption_2 1
+    y_2_12     capacity_2 1
+    y_2_12     demand_12  1
+    y_2_13     OBJ        925.300331850974
+    y_2_13     disruption_2 1
+    y_2_13     capacity_2 1
+    y_2_13     demand_13  1
+    y_2_14     OBJ        652.780465732737
+    y_2_14     disruption_2 1
+    y_2_14     capacity_2 1
+    y_2_14     demand_14  1
+    y_2_15     OBJ        995.555892577835
+    y_2_15     capacity_2 1
+    y_2_15     disruption_2 1
+    y_2_15     demand_15  1
+    y_2_16     OBJ        751.43388279499
+    y_2_16     disruption_2 1
+    y_2_16     capacity_2 1
+    y_2_16     demand_16  1
+    y_2_17     OBJ        1768.21035015763
+    y_2_17     disruption_2 1
+    y_2_17     capacity_2 1
+    y_2_17     demand_17  1
+    y_2_18     OBJ        1343.56658154836
+    y_2_18     disruption_2 1
+    y_2_18     capacity_2 1
+    y_2_18     demand_18  1
+    y_2_19     OBJ        1042.64595362452
+    y_2_19     disruption_2 1
+    y_2_19     capacity_2 1
+    y_2_19     demand_19  1
+    y_2_20     OBJ        394.937269293623
+    y_2_20     capacity_2 1
+    y_2_20     disruption_2 1
+    y_2_20     demand_20  1
+    y_2_21     OBJ        690.989175024259
+    y_2_21     disruption_2 1
+    y_2_21     capacity_2 1
+    y_2_21     demand_21  1
+    y_2_22     OBJ        914.114084566295
+    y_2_22     disruption_2 1
+    y_2_22     capacity_2 1
+    y_2_22     demand_22  1
+    y_2_23     OBJ        868.254937267732
+    y_2_23     disruption_2 1
+    y_2_23     capacity_2 1
+    y_2_23     demand_23  1
+    y_2_24     OBJ        1018.10491026596
+    y_2_24     disruption_2 1
+    y_2_24     capacity_2 1
+    y_2_24     demand_24  1
+    y_2_25     OBJ        767.316785347991
+    y_2_25     capacity_2 1
+    y_2_25     disruption_2 1
+    y_2_25     demand_25  1
+    y_2_26     OBJ        1600.15737516496
+    y_2_26     disruption_2 1
+    y_2_26     capacity_2 1
+    y_2_26     demand_26  1
+    y_2_27     OBJ        356.867084627917
+    y_2_27     disruption_2 1
+    y_2_27     capacity_2 1
+    y_2_27     demand_27  1
+    y_2_28     OBJ        1700.75699041464
+    y_2_28     disruption_2 1
+    y_2_28     capacity_2 1
+    y_2_28     demand_28  1
+    y_2_29     OBJ        812.05878733488
+    y_2_29     disruption_2 1
+    y_2_29     capacity_2 1
+    y_2_29     demand_29  1
+    y_2_30     OBJ        466.37449855572
+    y_2_30     capacity_2 1
+    y_2_30     disruption_2 1
+    y_2_30     demand_30  1
+    y_2_31     OBJ        614.506239805566
+    y_2_31     disruption_2 1
+    y_2_31     capacity_2 1
+    y_2_31     demand_31  1
+    y_2_32     OBJ        438.0016986817
+    y_2_32     disruption_2 1
+    y_2_32     capacity_2 1
+    y_2_32     demand_32  1
+    y_2_33     OBJ        1072.3068441039
+    y_2_33     disruption_2 1
+    y_2_33     capacity_2 1
+    y_2_33     demand_33  1
+    y_2_34     OBJ        1073.94624927162
+    y_2_34     disruption_2 1
+    y_2_34     capacity_2 1
+    y_2_34     demand_34  1
+    y_2_35     OBJ        728.640059899391
+    y_2_35     capacity_2 1
+    y_2_35     disruption_2 1
+    y_2_35     demand_35  1
+    y_2_36     OBJ        602.766110207079
+    y_2_36     disruption_2 1
+    y_2_36     capacity_2 1
+    y_2_36     demand_36  1
+    y_2_37     OBJ        1805.39943798879
+    y_2_37     disruption_2 1
+    y_2_37     capacity_2 1
+    y_2_37     demand_37  1
+    y_2_38     OBJ        1385.32284923347
+    y_2_38     disruption_2 1
+    y_2_38     capacity_2 1
+    y_2_38     demand_38  1
+    y_2_39     OBJ        1691.65073749668
+    y_2_39     disruption_2 1
+    y_2_39     capacity_2 1
+    y_2_39     demand_39  1
+    y_2_40     OBJ        1367.17634655932
+    y_2_40     capacity_2 1
+    y_2_40     disruption_2 1
+    y_2_40     demand_40  1
+    y_2_41     OBJ        1662.40741391378
+    y_2_41     disruption_2 1
+    y_2_41     capacity_2 1
+    y_2_41     demand_41  1
+    y_2_42     OBJ        1360.23680503978
+    y_2_42     disruption_2 1
+    y_2_42     capacity_2 1
+    y_2_42     demand_42  1
+    y_2_43     OBJ        982.016788895554
+    y_2_43     disruption_2 1
+    y_2_43     capacity_2 1
+    y_2_43     demand_43  1
+    y_2_44     OBJ        1397.71493655213
+    y_2_44     disruption_2 1
+    y_2_44     capacity_2 1
+    y_2_44     demand_44  1
+    y_3_0      OBJ        2173.99567018138
+    y_3_0      disruption_3 1
+    y_3_0      capacity_3 1
+    y_3_0      demand_0   1
+    y_3_1      OBJ        1022.86344988579
+    y_3_1      disruption_3 1
+    y_3_1      capacity_3 1
+    y_3_1      demand_1   1
+    y_3_2      OBJ        802.423311573105
+    y_3_2      capacity_3 1
+    y_3_2      disruption_3 1
+    y_3_2      demand_2   1
+    y_3_3      OBJ        0
+    y_3_3      disruption_3 1
+    y_3_3      capacity_3 1
+    y_3_3      demand_3   1
+    y_3_4      OBJ        795.494304561385
+    y_3_4      disruption_3 1
+    y_3_4      capacity_3 1
+    y_3_4      demand_4   1
+    y_3_5      OBJ        711.626732111338
+    y_3_5      disruption_3 1
+    y_3_5      capacity_3 1
+    y_3_5      demand_5   1
+    y_3_6      OBJ        662.607327702095
+    y_3_6      disruption_3 1
+    y_3_6      capacity_3 1
+    y_3_6      demand_6   1
+    y_3_7      OBJ        846.672038928958
+    y_3_7      capacity_3 1
+    y_3_7      disruption_3 1
+    y_3_7      demand_7   1
+    y_3_8      OBJ        860.872688962436
+    y_3_8      disruption_3 1
+    y_3_8      capacity_3 1
+    y_3_8      demand_8   1
+    y_3_9      OBJ        492.9722803193
+    y_3_9      disruption_3 1
+    y_3_9      capacity_3 1
+    y_3_9      demand_9   1
+    y_3_10     OBJ        228.564946125599
+    y_3_10     disruption_3 1
+    y_3_10     capacity_3 1
+    y_3_10     demand_10  1
+    y_3_11     OBJ        624.841424406677
+    y_3_11     disruption_3 1
+    y_3_11     capacity_3 1
+    y_3_11     demand_11  1
+    y_3_12     OBJ        1100.81009085458
+    y_3_12     capacity_3 1
+    y_3_12     disruption_3 1
+    y_3_12     demand_12  1
+    y_3_13     OBJ        652.429582287774
+    y_3_13     disruption_3 1
+    y_3_13     capacity_3 1
+    y_3_13     demand_13  1
+    y_3_14     OBJ        718.465741278323
+    y_3_14     disruption_3 1
+    y_3_14     capacity_3 1
+    y_3_14     demand_14  1
+    y_3_15     OBJ        916.314643606349
+    y_3_15     disruption_3 1
+    y_3_15     capacity_3 1
+    y_3_15     demand_15  1
+    y_3_16     OBJ        420.415589843137
+    y_3_16     disruption_3 1
+    y_3_16     capacity_3 1
+    y_3_16     demand_16  1
+    y_3_17     OBJ        2342.50942528634
+    y_3_17     capacity_3 1
+    y_3_17     disruption_3 1
+    y_3_17     demand_17  1
+    y_3_18     OBJ        735.044211778638
+    y_3_18     disruption_3 1
+    y_3_18     capacity_3 1
+    y_3_18     demand_18  1
+    y_3_19     OBJ        1109.67496354678
+    y_3_19     disruption_3 1
+    y_3_19     capacity_3 1
+    y_3_19     demand_19  1
+    y_3_20     OBJ        407.615846666523
+    y_3_20     disruption_3 1
+    y_3_20     capacity_3 1
+    y_3_20     demand_20  1
+    y_3_21     OBJ        176.448487371145
+    y_3_21     disruption_3 1
+    y_3_21     capacity_3 1
+    y_3_21     demand_21  1
+    y_3_22     OBJ        535.385491131217
+    y_3_22     capacity_3 1
+    y_3_22     disruption_3 1
+    y_3_22     demand_22  1
+    y_3_23     OBJ        1637.29789962538
+    y_3_23     disruption_3 1
+    y_3_23     capacity_3 1
+    y_3_23     demand_23  1
+    y_3_24     OBJ        317.156498073015
+    y_3_24     disruption_3 1
+    y_3_24     capacity_3 1
+    y_3_24     demand_24  1
+    y_3_25     OBJ        1325.16611441437
+    y_3_25     disruption_3 1
+    y_3_25     capacity_3 1
+    y_3_25     demand_25  1
+    y_3_26     OBJ        1012.6943888393
+    y_3_26     disruption_3 1
+    y_3_26     capacity_3 1
+    y_3_26     demand_26  1
+    y_3_27     OBJ        840.606578101983
+    y_3_27     capacity_3 1
+    y_3_27     disruption_3 1
+    y_3_27     demand_27  1
+    y_3_28     OBJ        2313.75389915783
+    y_3_28     disruption_3 1
+    y_3_28     capacity_3 1
+    y_3_28     demand_28  1
+    y_3_29     OBJ        927.406960554603
+    y_3_29     disruption_3 1
+    y_3_29     capacity_3 1
+    y_3_29     demand_29  1
+    y_3_30     OBJ        372.426817643633
+    y_3_30     disruption_3 1
+    y_3_30     capacity_3 1
+    y_3_30     demand_30  1
+    y_3_31     OBJ        876.805534426623
+    y_3_31     disruption_3 1
+    y_3_31     capacity_3 1
+    y_3_31     demand_31  1
+    y_3_32     OBJ        554.410799179305
+    y_3_32     capacity_3 1
+    y_3_32     disruption_3 1
+    y_3_32     demand_32  1
+    y_3_33     OBJ        565.864049403245
+    y_3_33     disruption_3 1
+    y_3_33     capacity_3 1
+    y_3_33     demand_33  1
+    y_3_34     OBJ        1699.24417519397
+    y_3_34     disruption_3 1
+    y_3_34     capacity_3 1
+    y_3_34     demand_34  1
+    y_3_35     OBJ        996.836824399514
+    y_3_35     disruption_3 1
+    y_3_35     capacity_3 1
+    y_3_35     demand_35  1
+    y_3_36     OBJ        1302.61210419804
+    y_3_36     disruption_3 1
+    y_3_36     capacity_3 1
+    y_3_36     demand_36  1
+    y_3_37     OBJ        1243.8041662383
+    y_3_37     capacity_3 1
+    y_3_37     disruption_3 1
+    y_3_37     demand_37  1
+    y_3_38     OBJ        2084.75687375508
+    y_3_38     disruption_3 1
+    y_3_38     capacity_3 1
+    y_3_38     demand_38  1
+    y_3_39     OBJ        1125.86589257929
+    y_3_39     disruption_3 1
+    y_3_39     capacity_3 1
+    y_3_39     demand_39  1
+    y_3_40     OBJ        1965.53440401853
+    y_3_40     disruption_3 1
+    y_3_40     capacity_3 1
+    y_3_40     demand_40  1
+    y_3_41     OBJ        1061.36224389178
+    y_3_41     disruption_3 1
+    y_3_41     capacity_3 1
+    y_3_41     demand_41  1
+    y_3_42     OBJ        1852.30341853314
+    y_3_42     capacity_3 1
+    y_3_42     disruption_3 1
+    y_3_42     demand_42  1
+    y_3_43     OBJ        1298.84414338845
+    y_3_43     disruption_3 1
+    y_3_43     capacity_3 1
+    y_3_43     demand_43  1
+    y_3_44     OBJ        779.323293033329
+    y_3_44     disruption_3 1
+    y_3_44     capacity_3 1
+    y_3_44     demand_44  1
+    y_4_0      OBJ        2357.24236062336
+    y_4_0      disruption_4 1
+    y_4_0      capacity_4 1
+    y_4_0      demand_0   1
+    y_4_1      OBJ        229.703155832551
+    y_4_1      disruption_4 1
+    y_4_1      capacity_4 1
+    y_4_1      demand_1   1
+    y_4_2      OBJ        1358.45076721418
+    y_4_2      disruption_4 1
+    y_4_2      capacity_4 1
+    y_4_2      demand_2   1
+    y_4_3      OBJ        795.494304561385
+    y_4_3      disruption_4 1
+    y_4_3      capacity_4 1
+    y_4_3      demand_3   1
+    y_4_4      OBJ        0
+    y_4_4      capacity_4 1
+    y_4_4      disruption_4 1
+    y_4_4      demand_4   1
+    y_4_5      OBJ        675.372012467102
+    y_4_5      disruption_4 1
+    y_4_5      capacity_4 1
+    y_4_5      demand_5   1
+    y_4_6      OBJ        322.934384567423
+    y_4_6      disruption_4 1
+    y_4_6      capacity_4 1
+    y_4_6      demand_6   1
+    y_4_7      OBJ        430.844712392011
+    y_4_7      disruption_4 1
+    y_4_7      capacity_4 1
+    y_4_7      demand_7   1
+    y_4_8      OBJ        111.868302746261
+    y_4_8      disruption_4 1
+    y_4_8      capacity_4 1
+    y_4_8      demand_8   1
+    y_4_9      OBJ        322.513442942453
+    y_4_9      capacity_4 1
+    y_4_9      disruption_4 1
+    y_4_9      demand_9   1
+    y_4_10     OBJ        612.24866879016
+    y_4_10     disruption_4 1
+    y_4_10     capacity_4 1
+    y_4_10     demand_10  1
+    y_4_11     OBJ        192.295211706852
+    y_4_11     disruption_4 1
+    y_4_11     capacity_4 1
+    y_4_11     demand_11  1
+    y_4_12     OBJ        336.013346592247
+    y_4_12     disruption_4 1
+    y_4_12     capacity_4 1
+    y_4_12     demand_12  1
+    y_4_13     OBJ        491.009029560469
+    y_4_13     disruption_4 1
+    y_4_13     capacity_4 1
+    y_4_13     demand_13  1
+    y_4_14     OBJ        824.293389567343
+    y_4_14     capacity_4 1
+    y_4_14     disruption_4 1
+    y_4_14     demand_14  1
+    y_4_15     OBJ        672.925173343225
+    y_4_15     disruption_4 1
+    y_4_15     capacity_4 1
+    y_4_15     demand_15  1
+    y_4_16     OBJ        607.108681328881
+    y_4_16     disruption_4 1
+    y_4_16     capacity_4 1
+    y_4_16     demand_16  1
+    y_4_17     OBJ        2312.20075675957
+    y_4_17     disruption_4 1
+    y_4_17     capacity_4 1
+    y_4_17     demand_17  1
+    y_4_18     OBJ        92.3832730381664
+    y_4_18     disruption_4 1
+    y_4_18     capacity_4 1
+    y_4_18     demand_18  1
+    y_4_19     OBJ        883.721167259516
+    y_4_19     capacity_4 1
+    y_4_19     disruption_4 1
+    y_4_19     demand_19  1
+    y_4_20     OBJ        1048.74613465893
+    y_4_20     disruption_4 1
+    y_4_20     capacity_4 1
+    y_4_20     demand_20  1
+    y_4_21     OBJ        756.356162376908
+    y_4_21     disruption_4 1
+    y_4_21     capacity_4 1
+    y_4_21     demand_21  1
+    y_4_22     OBJ        450.559911836142
+    y_4_22     disruption_4 1
+    y_4_22     capacity_4 1
+    y_4_22     demand_22  1
+    y_4_23     OBJ        1984.92267467158
+    y_4_23     disruption_4 1
+    y_4_23     capacity_4 1
+    y_4_23     demand_23  1
+    y_4_24     OBJ        483.855862609502
+    y_4_24     capacity_4 1
+    y_4_24     disruption_4 1
+    y_4_24     demand_24  1
+    y_4_25     OBJ        1475.12926426498
+    y_4_25     disruption_4 1
+    y_4_25     capacity_4 1
+    y_4_25     demand_25  1
+    y_4_26     OBJ        241.919954859895
+    y_4_26     disruption_4 1
+    y_4_26     capacity_4 1
+    y_4_26     demand_26  1
+    y_4_27     OBJ        1170.06560874701
+    y_4_27     disruption_4 1
+    y_4_27     capacity_4 1
+    y_4_27     demand_27  1
+    y_4_28     OBJ        2336.4221183481
+    y_4_28     disruption_4 1
+    y_4_28     capacity_4 1
+    y_4_28     demand_28  1
+    y_4_29     OBJ        876.736350363796
+    y_4_29     capacity_4 1
+    y_4_29     disruption_4 1
+    y_4_29     demand_29  1
+    y_4_30     OBJ        921.613685035328
+    y_4_30     disruption_4 1
+    y_4_30     capacity_4 1
+    y_4_30     demand_30  1
+    y_4_31     OBJ        1002.19463133492
+    y_4_31     disruption_4 1
+    y_4_31     capacity_4 1
+    y_4_31     demand_31  1
+    y_4_32     OBJ        929.046510125629
+    y_4_32     disruption_4 1
+    y_4_32     capacity_4 1
+    y_4_32     demand_32  1
+    y_4_33     OBJ        286.412201824734
+    y_4_33     disruption_4 1
+    y_4_33     capacity_4 1
+    y_4_33     demand_33  1
+    y_4_34     OBJ        1828.47205711255
+    y_4_34     capacity_4 1
+    y_4_34     disruption_4 1
+    y_4_34     demand_34  1
+    y_4_35     OBJ        1038.20545040781
+    y_4_35     disruption_4 1
+    y_4_35     capacity_4 1
+    y_4_35     demand_35  1
+    y_4_36     OBJ        1607.19494434792
+    y_4_36     disruption_4 1
+    y_4_36     capacity_4 1
+    y_4_36     demand_36  1
+    y_4_37     OBJ        460.30783436402
+    y_4_37     disruption_4 1
+    y_4_37     capacity_4 1
+    y_4_37     demand_37  1
+    y_4_38     OBJ        2256.86501995651
+    y_4_38     disruption_4 1
+    y_4_38     capacity_4 1
+    y_4_38     demand_38  1
+    y_4_39     OBJ        341.965504219926
+    y_4_39     capacity_4 1
+    y_4_39     disruption_4 1
+    y_4_39     demand_39  1
+    y_4_40     OBJ        2015.93781525261
+    y_4_40     disruption_4 1
+    y_4_40     capacity_4 1
+    y_4_40     demand_40  1
+    y_4_41     OBJ        304.054258490948
+    y_4_41     disruption_4 1
+    y_4_41     capacity_4 1
+    y_4_41     demand_41  1
+    y_4_42     OBJ        1799.98356772269
+    y_4_42     disruption_4 1
+    y_4_42     capacity_4 1
+    y_4_42     demand_42  1
+    y_4_43     OBJ        1225.72356647953
+    y_4_43     disruption_4 1
+    y_4_43     capacity_4 1
+    y_4_43     demand_43  1
+    y_4_44     OBJ        106.010955712193
+    y_4_44     capacity_4 1
+    y_4_44     disruption_4 1
+    y_4_44     demand_44  1
+    y_5_0      OBJ        1697.61275014468
+    y_5_0      disruption_5 1
+    y_5_0      capacity_5 1
+    y_5_0      demand_0   1
+    y_5_1      OBJ        845.847697510758
+    y_5_1      capacity_5 1
+    y_5_1      disruption_5 1
+    y_5_1      demand_1   1
+    y_5_2      OBJ        798.482825934405
+    y_5_2      disruption_5 1
+    y_5_2      capacity_5 1
+    y_5_2      demand_2   1
+    y_5_3      OBJ        711.626732111338
+    y_5_3      disruption_5 1
+    y_5_3      capacity_5 1
+    y_5_3      demand_3   1
+    y_5_4      OBJ        675.372012467102
+    y_5_4      disruption_5 1
+    y_5_4      capacity_5 1
+    y_5_4      demand_4   1
+    y_5_5      OBJ        0
+    y_5_5      disruption_5 1
+    y_5_5      capacity_5 1
+    y_5_5      demand_5   1
+    y_5_6      OBJ        353.160470651013
+    y_5_6      capacity_5 1
+    y_5_6      disruption_5 1
+    y_5_6      demand_6   1
+    y_5_7      OBJ        332.849899947781
+    y_5_7      disruption_5 1
+    y_5_7      capacity_5 1
+    y_5_7      demand_7   1
+    y_5_8      OBJ        787.24027965408
+    y_5_8      disruption_5 1
+    y_5_8      capacity_5 1
+    y_5_8      demand_8   1
+    y_5_9      OBJ        658.583752789388
+    y_5_9      disruption_5 1
+    y_5_9      capacity_5 1
+    y_5_9      demand_9   1
+    y_5_10     OBJ        506.189161786128
+    y_5_10     disruption_5 1
+    y_5_10     capacity_5 1
+    y_5_10     demand_10  1
+    y_5_11     OBJ        674.210191945864
+    y_5_11     capacity_5 1
+    y_5_11     disruption_5 1
+    y_5_11     demand_11  1
+    y_5_12     OBJ        984.27148347703
+    y_5_12     disruption_5 1
+    y_5_12     capacity_5 1
+    y_5_12     demand_12  1
+    y_5_13     OBJ        185.754997081716
+    y_5_13     disruption_5 1
+    y_5_13     capacity_5 1
+    y_5_13     demand_13  1
+    y_5_14     OBJ        159.918268364913
+    y_5_14     disruption_5 1
+    y_5_14     capacity_5 1
+    y_5_14     demand_14  1
+    y_5_15     OBJ        228.283738074069
+    y_5_15     disruption_5 1
+    y_5_15     capacity_5 1
+    y_5_15     demand_15  1
+    y_5_16     OBJ        294.015813920845
+    y_5_16     capacity_5 1
+    y_5_16     disruption_5 1
+    y_5_16     demand_16  1
+    y_5_17     OBJ        1727.87767694776
+    y_5_17     disruption_5 1
+    y_5_17     capacity_5 1
+    y_5_17     demand_17  1
+    y_5_18     OBJ        703.466549284415
+    y_5_18     disruption_5 1
+    y_5_18     capacity_5 1
+    y_5_18     demand_18  1
+    y_5_19     OBJ        398.150314651865
+    y_5_19     disruption_5 1
+    y_5_19     capacity_5 1
+    y_5_19     demand_19  1
+    y_5_20     OBJ        650.194286662881
+    y_5_20     disruption_5 1
+    y_5_20     capacity_5 1
+    y_5_20     demand_20  1
+    y_5_21     OBJ        546.280086061701
+    y_5_21     capacity_5 1
+    y_5_21     disruption_5 1
+    y_5_21     demand_21  1
+    y_5_22     OBJ        279.175388254265
+    y_5_22     disruption_5 1
+    y_5_22     capacity_5 1
+    y_5_22     demand_22  1
+    y_5_23     OBJ        1311.37158743273
+    y_5_23     disruption_5 1
+    y_5_23     capacity_5 1
+    y_5_23     demand_23  1
+    y_5_24     OBJ        625.166329878793
+    y_5_24     disruption_5 1
+    y_5_24     capacity_5 1
+    y_5_24     demand_24  1
+    y_5_25     OBJ        807.671514889869
+    y_5_25     disruption_5 1
+    y_5_25     capacity_5 1
+    y_5_25     demand_25  1
+    y_5_26     OBJ        896.472094346576
+    y_5_26     capacity_5 1
+    y_5_26     disruption_5 1
+    y_5_26     demand_26  1
+    y_5_27     OBJ        523.390144814566
+    y_5_27     disruption_5 1
+    y_5_27     capacity_5 1
+    y_5_27     demand_27  1
+    y_5_28     OBJ        1728.06758322383
+    y_5_28     disruption_5 1
+    y_5_28     capacity_5 1
+    y_5_28     demand_28  1
+    y_5_29     OBJ        242.283173456738
+    y_5_29     disruption_5 1
+    y_5_29     capacity_5 1
+    y_5_29     demand_29  1
+    y_5_30     OBJ        516.45541099222
+    y_5_30     disruption_5 1
+    y_5_30     capacity_5 1
+    y_5_30     demand_30  1
+    y_5_31     OBJ        326.823052537826
+    y_5_31     capacity_5 1
+    y_5_31     disruption_5 1
+    y_5_31     demand_31  1
+    y_5_32     OBJ        379.927661100254
+    y_5_32     disruption_5 1
+    y_5_32     capacity_5 1
+    y_5_32     demand_32  1
+    y_5_33     OBJ        440.979035763763
+    y_5_33     disruption_5 1
+    y_5_33     capacity_5 1
+    y_5_33     demand_33  1
+    y_5_34     OBJ        1173.53956683196
+    y_5_34     disruption_5 1
+    y_5_34     capacity_5 1
+    y_5_34     demand_34  1
+    y_5_35     OBJ        377.88016611083
+    y_5_35     disruption_5 1
+    y_5_35     capacity_5 1
+    y_5_35     demand_35  1
+    y_5_36     OBJ        933.662737234641
+    y_5_36     capacity_5 1
+    y_5_36     disruption_5 1
+    y_5_36     demand_36  1
+    y_5_37     OBJ        1065.81303013194
+    y_5_37     disruption_5 1
+    y_5_37     capacity_5 1
+    y_5_37     demand_37  1
+    y_5_38     OBJ        1598.49229167597
+    y_5_38     disruption_5 1
+    y_5_38     capacity_5 1
+    y_5_38     demand_38  1
+    y_5_39     OBJ        963.509549968536
+    y_5_39     disruption_5 1
+    y_5_39     capacity_5 1
+    y_5_39     demand_39  1
+    y_5_40     OBJ        1390.38890282169
+    y_5_40     disruption_5 1
+    y_5_40     capacity_5 1
+    y_5_40     demand_40  1
+    y_5_41     OBJ        961.701627182004
+    y_5_41     capacity_5 1
+    y_5_41     disruption_5 1
+    y_5_41     demand_41  1
+    y_5_42     OBJ        1216.23849623158
+    y_5_42     disruption_5 1
+    y_5_42     capacity_5 1
+    y_5_42     demand_42  1
+    y_5_43     OBJ        632.114666436748
+    y_5_43     disruption_5 1
+    y_5_43     capacity_5 1
+    y_5_43     demand_43  1
+    y_5_44     OBJ        753.947726921451
+    y_5_44     disruption_5 1
+    y_5_44     capacity_5 1
+    y_5_44     demand_44  1
+    y_6_0      OBJ        2044.37571773934
+    y_6_0      disruption_6 1
+    y_6_0      capacity_6 1
+    y_6_0      demand_0   1
+    y_6_1      OBJ        511.019596919364
+    y_6_1      disruption_6 1
+    y_6_1      capacity_6 1
+    y_6_1      demand_1   1
+    y_6_2      OBJ        1066.69945664124
+    y_6_2      disruption_6 1
+    y_6_2      capacity_6 1
+    y_6_2      demand_2   1
+    y_6_3      OBJ        662.607327702095
+    y_6_3      capacity_6 1
+    y_6_3      disruption_6 1
+    y_6_3      demand_3   1
+    y_6_4      OBJ        322.934384567423
+    y_6_4      disruption_6 1
+    y_6_4      capacity_6 1
+    y_6_4      demand_4   1
+    y_6_5      OBJ        353.160470651013
+    y_6_5      disruption_6 1
+    y_6_5      capacity_6 1
+    y_6_5      demand_5   1
+    y_6_6      OBJ        0
+    y_6_6      disruption_6 1
+    y_6_6      capacity_6 1
+    y_6_6      demand_6   1
+    y_6_7      OBJ        204.748558507089
+    y_6_7      disruption_6 1
+    y_6_7      capacity_6 1
+    y_6_7      demand_7   1
+    y_6_8      OBJ        434.708435041594
+    y_6_8      capacity_6 1
+    y_6_8      disruption_6 1
+    y_6_8      demand_8   1
+    y_6_9      OBJ        372.156579295491
+    y_6_9      disruption_6 1
+    y_6_9      capacity_6 1
+    y_6_9      demand_9   1
+    y_6_10     OBJ        437.410713688979
+    y_6_10     disruption_6 1
+    y_6_10     capacity_6 1
+    y_6_10     demand_10  1
+    y_6_11     OBJ        342.039696718044
+    y_6_11     disruption_6 1
+    y_6_11     capacity_6 1
+    y_6_11     demand_11  1
+    y_6_12     OBJ        642.771093255051
+    y_6_12     disruption_6 1
+    y_6_12     capacity_6 1
+    y_6_12     demand_12  1
+    y_6_13     OBJ        168.112023585501
+    y_6_13     capacity_6 1
+    y_6_13     disruption_6 1
+    y_6_13     demand_13  1
+    y_6_14     OBJ        501.59833195658
+    y_6_14     disruption_6 1
+    y_6_14     capacity_6 1
+    y_6_14     demand_14  1
+    y_6_15     OBJ        393.751789053586
+    y_6_15     disruption_6 1
+    y_6_15     capacity_6 1
+    y_6_15     demand_15  1
+    y_6_16     OBJ        334.919558215359
+    y_6_16     disruption_6 1
+    y_6_16     capacity_6 1
+    y_6_16     demand_16  1
+    y_6_17     OBJ        2034.44486885587
+    y_6_17     disruption_6 1
+    y_6_17     capacity_6 1
+    y_6_17     demand_17  1
+    y_6_18     OBJ        352.789485996443
+    y_6_18     capacity_6 1
+    y_6_18     disruption_6 1
+    y_6_18     demand_18  1
+    y_6_19     OBJ        618.327338017254
+    y_6_19     disruption_6 1
+    y_6_19     capacity_6 1
+    y_6_19     demand_19  1
+    y_6_20     OBJ        802.610457978501
+    y_6_20     disruption_6 1
+    y_6_20     capacity_6 1
+    y_6_20     demand_20  1
+    y_6_21     OBJ        558.508880545984
+    y_6_21     disruption_6 1
+    y_6_21     capacity_6 1
+    y_6_21     demand_21  1
+    y_6_22     OBJ        159.918773175791
+    y_6_22     disruption_6 1
+    y_6_22     capacity_6 1
+    y_6_22     demand_22  1
+    y_6_23     OBJ        1662.01597529187
+    y_6_23     capacity_6 1
+    y_6_23     disruption_6 1
+    y_6_23     demand_23  1
+    y_6_24     OBJ        427.075319064158
+    y_6_24     disruption_6 1
+    y_6_24     capacity_6 1
+    y_6_24     demand_24  1
+    y_6_25     OBJ        1157.59033017999
+    y_6_25     disruption_6 1
+    y_6_25     capacity_6 1
+    y_6_25     demand_25  1
+    y_6_26     OBJ        551.729463593671
+    y_6_26     disruption_6 1
+    y_6_26     capacity_6 1
+    y_6_26     demand_26  1
+    y_6_27     OBJ        851.80781579445
+    y_6_27     disruption_6 1
+    y_6_27     capacity_6 1
+    y_6_27     demand_27  1
+    y_6_28     OBJ        2047.80033816216
+    y_6_28     capacity_6 1
+    y_6_28     disruption_6 1
+    y_6_28     demand_28  1
+    y_6_29     OBJ        566.455750992552
+    y_6_29     disruption_6 1
+    y_6_29     capacity_6 1
+    y_6_29     demand_29  1
+    y_6_30     OBJ        665.033631970508
+    y_6_30     disruption_6 1
+    y_6_30     capacity_6 1
+    y_6_30     demand_30  1
+    y_6_31     OBJ        679.801043781105
+    y_6_31     disruption_6 1
+    y_6_31     capacity_6 1
+    y_6_31     demand_31  1
+    y_6_32     OBJ        629.5387394643
+    y_6_32     disruption_6 1
+    y_6_32     capacity_6 1
+    y_6_32     demand_32  1
+    y_6_33     OBJ        134.524052879388
+    y_6_33     capacity_6 1
+    y_6_33     disruption_6 1
+    y_6_33     demand_33  1
+    y_6_34     OBJ        1517.30707320733
+    y_6_34     disruption_6 1
+    y_6_34     capacity_6 1
+    y_6_34     demand_34  1
+    y_6_35     OBJ        722.391192991542
+    y_6_35     disruption_6 1
+    y_6_35     capacity_6 1
+    y_6_35     demand_35  1
+    y_6_36     OBJ        1284.2747255274
+    y_6_36     disruption_6 1
+    y_6_36     capacity_6 1
+    y_6_36     demand_36  1
+    y_6_37     OBJ        741.192947131007
+    y_6_37     disruption_6 1
+    y_6_37     capacity_6 1
+    y_6_37     demand_37  1
+    y_6_38     OBJ        1944.55266866037
+    y_6_38     capacity_6 1
+    y_6_38     disruption_6 1
+    y_6_38     demand_38  1
+    y_6_39     OBJ        630.764013024129
+    y_6_39     disruption_6 1
+    y_6_39     capacity_6 1
+    y_6_39     demand_39  1
+    y_6_40     OBJ        1718.55593095046
+    y_6_40     disruption_6 1
+    y_6_40     capacity_6 1
+    y_6_40     demand_40  1
+    y_6_41     OBJ        616.684638881493
+    y_6_41     disruption_6 1
+    y_6_41     capacity_6 1
+    y_6_41     demand_41  1
+    y_6_42     OBJ        1519.85171531279
+    y_6_42     disruption_6 1
+    y_6_42     capacity_6 1
+    y_6_42     demand_42  1
+    y_6_43     OBJ        935.661841783789
+    y_6_43     capacity_6 1
+    y_6_43     disruption_6 1
+    y_6_43     demand_43  1
+    y_6_44     OBJ        401.820599728265
+    y_6_44     disruption_6 1
+    y_6_44     capacity_6 1
+    y_6_44     demand_44  1
+    y_7_0      OBJ        1940.74125090118
+    y_7_0      capacity_7 1
+    y_7_0      disruption_7 1
+    y_7_0      demand_0   1
+    y_7_1      OBJ        545.862517322156
+    y_7_1      disruption_7 1
+    y_7_1      capacity_7 1
+    y_7_1      demand_1   1
+    y_7_2      OBJ        1124.77602430367
+    y_7_2      disruption_7 1
+    y_7_2      capacity_7 1
+    y_7_2      demand_2   1
+    y_7_3      OBJ        846.672038928958
+    y_7_3      disruption_7 1
+    y_7_3      capacity_7 1
+    y_7_3      demand_3   1
+    y_7_4      OBJ        430.844712392011
+    y_7_4      disruption_7 1
+    y_7_4      capacity_7 1
+    y_7_4      demand_4   1
+    y_7_5      OBJ        332.849899947781
+    y_7_5      capacity_7 1
+    y_7_5      disruption_7 1
+    y_7_5      demand_5   1
+    y_7_6      OBJ        204.748558507089
+    y_7_6      disruption_7 1
+    y_7_6      capacity_7 1
+    y_7_6      demand_6   1
+    y_7_7      OBJ        0
+    y_7_7      disruption_7 1
+    y_7_7      capacity_7 1
+    y_7_7      demand_7   1
+    y_7_8      OBJ        534.787742962775
+    y_7_8      disruption_7 1
+    y_7_8      capacity_7 1
+    y_7_8      demand_8   1
+    y_7_9      OBJ        570.520737807007
+    y_7_9      disruption_7 1
+    y_7_9      capacity_7 1
+    y_7_9      demand_9   1
+    y_7_10     OBJ        618.163593377591
+    y_7_10     capacity_7 1
+    y_7_10     disruption_7 1
+    y_7_10     demand_10  1
+    y_7_11     OBJ        517.237505293231
+    y_7_11     disruption_7 1
+    y_7_11     capacity_7 1
+    y_7_11     demand_11  1
+    y_7_12     OBJ        689.036758197187
+    y_7_12     disruption_7 1
+    y_7_12     capacity_7 1
+    y_7_12     demand_12  1
+    y_7_13     OBJ        218.852179129606
+    y_7_13     disruption_7 1
+    y_7_13     capacity_7 1
+    y_7_13     demand_13  1
+    y_7_14     OBJ        491.613568290405
+    y_7_14     disruption_7 1
+    y_7_14     capacity_7 1
+    y_7_14     demand_14  1
+    y_7_15     OBJ        245.96713477058
+    y_7_15     capacity_7 1
+    y_7_15     disruption_7 1
+    y_7_15     demand_15  1
+    y_7_16     OBJ        467.072046463051
+    y_7_16     disruption_7 1
+    y_7_16     capacity_7 1
+    y_7_16     demand_16  1
+    y_7_17     OBJ        1881.60415490519
+    y_7_17     disruption_7 1
+    y_7_17     capacity_7 1
+    y_7_17     demand_17  1
+    y_7_18     OBJ        493.415207710537
+    y_7_18     disruption_7 1
+    y_7_18     capacity_7 1
+    y_7_18     demand_18  1
+    y_7_19     OBJ        453.087324334977
+    y_7_19     disruption_7 1
+    y_7_19     capacity_7 1
+    y_7_19     demand_19  1
+    y_7_20     OBJ        921.484017035781
+    y_7_20     capacity_7 1
+    y_7_20     disruption_7 1
+    y_7_20     demand_20  1
+    y_7_21     OBJ        721.647687665541
+    y_7_21     disruption_7 1
+    y_7_21     capacity_7 1
+    y_7_21     demand_21  1
+    y_7_22     OBJ        312.614249243401
+    y_7_22     disruption_7 1
+    y_7_22     capacity_7 1
+    y_7_22     demand_22  1
+    y_7_23     OBJ        1614.89491353462
+    y_7_23     disruption_7 1
+    y_7_23     capacity_7 1
+    y_7_23     demand_23  1
+    y_7_24     OBJ        630.937987430387
+    y_7_24     disruption_7 1
+    y_7_24     capacity_7 1
+    y_7_24     demand_24  1
+    y_7_25     OBJ        1072.30749030477
+    y_7_25     capacity_7 1
+    y_7_25     disruption_7 1
+    y_7_25     demand_25  1
+    y_7_26     OBJ        610.184723928083
+    y_7_26     disruption_7 1
+    y_7_26     capacity_7 1
+    y_7_26     demand_26  1
+    y_7_27     OBJ        854.789181623248
+    y_7_27     disruption_7 1
+    y_7_27     capacity_7 1
+    y_7_27     demand_27  1
+    y_7_28     OBJ        1905.8923423917
+    y_7_28     disruption_7 1
+    y_7_28     capacity_7 1
+    y_7_28     demand_28  1
+    y_7_29     OBJ        470.630757942276
+    y_7_29     disruption_7 1
+    y_7_29     capacity_7 1
+    y_7_29     demand_29  1
+    y_7_30     OBJ        781.317083507442
+    y_7_30     capacity_7 1
+    y_7_30     disruption_7 1
+    y_7_30     demand_30  1
+    y_7_31     OBJ        634.133519116444
+    y_7_31     disruption_7 1
+    y_7_31     capacity_7 1
+    y_7_31     demand_31  1
+    y_7_32     OBJ        693.104604644447
+    y_7_32     disruption_7 1
+    y_7_32     capacity_7 1
+    y_7_32     demand_32  1
+    y_7_33     OBJ        337.969026530324
+    y_7_33     disruption_7 1
+    y_7_33     capacity_7 1
+    y_7_33     demand_33  1
+    y_7_34     OBJ        1411.39140681065
+    y_7_34     disruption_7 1
+    y_7_34     capacity_7 1
+    y_7_34     demand_34  1
+    y_7_35     OBJ        638.287069499584
+    y_7_35     capacity_7 1
+    y_7_35     disruption_7 1
+    y_7_35     demand_35  1
+    y_7_36     OBJ        1240.18989044905
+    y_7_36     disruption_7 1
+    y_7_36     capacity_7 1
+    y_7_36     demand_36  1
+    y_7_37     OBJ        750.064054956808
+    y_7_37     disruption_7 1
+    y_7_37     capacity_7 1
+    y_7_37     demand_37  1
+    y_7_38     OBJ        1839.8589362361
+    y_7_38     disruption_7 1
+    y_7_38     capacity_7 1
+    y_7_38     demand_38  1
+    y_7_39     OBJ        657.249401021338
+    y_7_39     disruption_7 1
+    y_7_39     capacity_7 1
+    y_7_39     demand_39  1
+    y_7_40     OBJ        1587.82943585896
+    y_7_40     capacity_7 1
+    y_7_40     disruption_7 1
+    y_7_40     demand_40  1
+    y_7_41     OBJ        673.67931314305
+    y_7_41     disruption_7 1
+    y_7_41     capacity_7 1
+    y_7_41     demand_41  1
+    y_7_42     OBJ        1369.1474613476
+    y_7_42     disruption_7 1
+    y_7_42     capacity_7 1
+    y_7_42     demand_42  1
+    y_7_43     OBJ        796.803013757033
+    y_7_43     disruption_7 1
+    y_7_43     capacity_7 1
+    y_7_43     demand_43  1
+    y_7_44     OBJ        531.258246945962
+    y_7_44     disruption_7 1
+    y_7_44     capacity_7 1
+    y_7_44     demand_44  1
+    y_8_0      OBJ        2467.23582756587
+    y_8_0      disruption_8 1
+    y_8_0      capacity_8 1
+    y_8_0      demand_0   1
+    y_8_1      OBJ        175.995199470429
+    y_8_1      disruption_8 1
+    y_8_1      capacity_8 1
+    y_8_1      demand_1   1
+    y_8_2      OBJ        1460.48109887934
+    y_8_2      capacity_8 1
+    y_8_2      disruption_8 1
+    y_8_2      demand_2   1
+    y_8_3      OBJ        860.872688962436
+    y_8_3      disruption_8 1
+    y_8_3      capacity_8 1
+    y_8_3      demand_3   1
+    y_8_4      OBJ        111.868302746261
+    y_8_4      disruption_8 1
+    y_8_4      capacity_8 1
+    y_8_4      demand_4   1
+    y_8_5      OBJ        787.24027965408
+    y_8_5      disruption_8 1
+    y_8_5      capacity_8 1
+    y_8_5      demand_5   1
+    y_8_6      OBJ        434.708435041594
+    y_8_6      disruption_8 1
+    y_8_6      capacity_8 1
+    y_8_6      demand_6   1
+    y_8_7      OBJ        534.787742962775
+    y_8_7      capacity_8 1
+    y_8_7      disruption_8 1
+    y_8_7      demand_7   1
+    y_8_8      OBJ        0
+    y_8_8      disruption_8 1
+    y_8_8      capacity_8 1
+    y_8_8      demand_8   1
+    y_8_9      OBJ        370.60549854491
+    y_8_9      disruption_8 1
+    y_8_9      capacity_8 1
+    y_8_9      demand_9   1
+    y_8_10     OBJ        694.466759820121
+    y_8_10     disruption_8 1
+    y_8_10     capacity_8 1
+    y_8_10     demand_10  1
+    y_8_11     OBJ        236.316191190189
+    y_8_11     disruption_8 1
+    y_8_11     capacity_8 1
+    y_8_11     demand_11  1
+    y_8_12     OBJ        243.157950377994
+    y_8_12     capacity_8 1
+    y_8_12     disruption_8 1
+    y_8_12     demand_12  1
+    y_8_13     OBJ        602.809036543634
+    y_8_13     disruption_8 1
+    y_8_13     capacity_8 1
+    y_8_13     demand_13  1
+    y_8_14     OBJ        935.863637530116
+    y_8_14     disruption_8 1
+    y_8_14     capacity_8 1
+    y_8_14     demand_14  1
+    y_8_15     OBJ        779.186187739411
+    y_8_15     disruption_8 1
+    y_8_15     capacity_8 1
+    y_8_15     demand_15  1
+    y_8_16     OBJ        709.436730780687
+    y_8_16     disruption_8 1
+    y_8_16     capacity_8 1
+    y_8_16     demand_16  1
+    y_8_17     OBJ        2413.13809154259
+    y_8_17     capacity_8 1
+    y_8_17     disruption_8 1
+    y_8_17     demand_17  1
+    y_8_18     OBJ        126.68276369165
+    y_8_18     disruption_8 1
+    y_8_18     capacity_8 1
+    y_8_18     demand_18  1
+    y_8_19     OBJ        985.79231892075
+    y_8_19     disruption_8 1
+    y_8_19     capacity_8 1
+    y_8_19     demand_19  1
+    y_8_20     OBJ        1139.94094326814
+    y_8_20     disruption_8 1
+    y_8_20     capacity_8 1
+    y_8_20     demand_20  1
+    y_8_21     OBJ        839.668744209747
+    y_8_21     disruption_8 1
+    y_8_21     capacity_8 1
+    y_8_21     demand_21  1
+    y_8_22     OBJ        558.372105340779
+    y_8_22     capacity_8 1
+    y_8_22     disruption_8 1
+    y_8_22     demand_22  1
+    y_8_23     OBJ        2096.60152203425
+    y_8_23     disruption_8 1
+    y_8_23     capacity_8 1
+    y_8_23     demand_23  1
+    y_8_24     OBJ        544.022450143274
+    y_8_24     disruption_8 1
+    y_8_24     capacity_8 1
+    y_8_24     demand_24  1
+    y_8_25     OBJ        1586.30660441423
+    y_8_25     disruption_8 1
+    y_8_25     capacity_8 1
+    y_8_25     demand_25  1
+    y_8_26     OBJ        152.061860525368
+    y_8_26     disruption_8 1
+    y_8_26     capacity_8 1
+    y_8_26     demand_26  1
+    y_8_27     OBJ        1280.02485277527
+    y_8_27     capacity_8 1
+    y_8_27     disruption_8 1
+    y_8_27     demand_27  1
+    y_8_28     OBJ        2440.25863627616
+    y_8_28     disruption_8 1
+    y_8_28     capacity_8 1
+    y_8_28     demand_28  1
+    y_8_29     OBJ        987.04521993843
+    y_8_29     disruption_8 1
+    y_8_29     capacity_8 1
+    y_8_29     demand_29  1
+    y_8_30     OBJ        1016.64104562907
+    y_8_30     disruption_8 1
+    y_8_30     capacity_8 1
+    y_8_30     demand_30  1
+    y_8_31     OBJ        1114.0629318925
+    y_8_31     disruption_8 1
+    y_8_31     capacity_8 1
+    y_8_31     demand_31  1
+    y_8_32     OBJ        1034.46374267451
+    y_8_32     capacity_8 1
+    y_8_32     disruption_8 1
+    y_8_32     demand_32  1
+    y_8_33     OBJ        389.190311690646
+    y_8_33     disruption_8 1
+    y_8_33     capacity_8 1
+    y_8_33     demand_33  1
+    y_8_34     OBJ        1938.22825181555
+    y_8_34     disruption_8 1
+    y_8_34     capacity_8 1
+    y_8_34     demand_34  1
+    y_8_35     OBJ        1149.24572313052
+    y_8_35     disruption_8 1
+    y_8_35     capacity_8 1
+    y_8_35     demand_35  1
+    y_8_36     OBJ        1718.8984466853
+    y_8_36     disruption_8 1
+    y_8_36     capacity_8 1
+    y_8_36     demand_36  1
+    y_8_37     OBJ        382.958216238034
+    y_8_37     capacity_8 1
+    y_8_37     disruption_8 1
+    y_8_37     demand_37  1
+    y_8_38     OBJ        2366.75156012871
+    y_8_38     disruption_8 1
+    y_8_38     capacity_8 1
+    y_8_38     demand_38  1
+    y_8_39     OBJ        265.470461062492
+    y_8_39     disruption_8 1
+    y_8_39     capacity_8 1
+    y_8_39     demand_39  1
+    y_8_40     OBJ        2122.29461752128
+    y_8_40     disruption_8 1
+    y_8_40     capacity_8 1
+    y_8_40     demand_40  1
+    y_8_41     OBJ        206.357030231407
+    y_8_41     disruption_8 1
+    y_8_41     capacity_8 1
+    y_8_41     demand_41  1
+    y_8_42     OBJ        1902.2244308962
+    y_8_42     capacity_8 1
+    y_8_42     disruption_8 1
+    y_8_42     demand_42  1
+    y_8_43     OBJ        1331.44048085161
+    y_8_43     disruption_8 1
+    y_8_43     capacity_8 1
+    y_8_43     demand_43  1
+    y_8_44     OBJ        83.7572350821062
+    y_8_44     disruption_8 1
+    y_8_44     capacity_8 1
+    y_8_44     demand_44  1
+    y_9_0      OBJ        2342.50773242294
+    y_9_0      disruption_9 1
+    y_9_0      capacity_9 1
+    y_9_0      demand_0   1
+    y_9_1      OBJ        539.409765389195
+    y_9_1      disruption_9 1
+    y_9_1      capacity_9 1
+    y_9_1      demand_1   1
+    y_9_2      OBJ        1166.9825414633
+    y_9_2      disruption_9 1
+    y_9_2      capacity_9 1
+    y_9_2      demand_2   1
+    y_9_3      OBJ        492.9722803193
+    y_9_3      disruption_9 1
+    y_9_3      capacity_9 1
+    y_9_3      demand_3   1
+    y_9_4      OBJ        322.513442942453
+    y_9_4      capacity_9 1
+    y_9_4      disruption_9 1
+    y_9_4      demand_4   1
+    y_9_5      OBJ        658.583752789388
+    y_9_5      disruption_9 1
+    y_9_5      capacity_9 1
+    y_9_5      demand_5   1
+    y_9_6      OBJ        372.156579295491
+    y_9_6      disruption_9 1
+    y_9_6      capacity_9 1
+    y_9_6      demand_6   1
+    y_9_7      OBJ        570.520737807007
+    y_9_7      disruption_9 1
+    y_9_7      capacity_9 1
+    y_9_7      demand_7   1
+    y_9_8      OBJ        370.60549854491
+    y_9_8      disruption_9 1
+    y_9_8      capacity_9 1
+    y_9_8      demand_8   1
+    y_9_9      OBJ        0
+    y_9_9      capacity_9 1
+    y_9_9      disruption_9 1
+    y_9_9      demand_9   1
+    y_9_10     OBJ        356.56952334581
+    y_9_10     disruption_9 1
+    y_9_10     capacity_9 1
+    y_9_10     demand_10  1
+    y_9_11     OBJ        135.091435136875
+    y_9_11     disruption_9 1
+    y_9_11     capacity_9 1
+    y_9_11     demand_11  1
+    y_9_12     OBJ        608.18366692615
+    y_9_12     disruption_9 1
+    y_9_12     capacity_9 1
+    y_9_12     demand_12  1
+    y_9_13     OBJ        491.401919910915
+    y_9_13     disruption_9 1
+    y_9_13     capacity_9 1
+    y_9_13     demand_13  1
+    y_9_14     OBJ        767.797440826347
+    y_9_14     capacity_9 1
+    y_9_14     disruption_9 1
+    y_9_14     demand_14  1
+    y_9_15     OBJ        759.864871137487
+    y_9_15     disruption_9 1
+    y_9_15     capacity_9 1
+    y_9_15     demand_15  1
+    y_9_16     OBJ        454.755933652789
+    y_9_16     disruption_9 1
+    y_9_16     capacity_9 1
+    y_9_16     demand_16  1
+    y_9_17     OBJ        2383.00236470944
+    y_9_17     disruption_9 1
+    y_9_17     capacity_9 1
+    y_9_17     demand_17  1
+    y_9_18     OBJ        247.692355966462
+    y_9_18     disruption_9 1
+    y_9_18     capacity_9 1
+    y_9_18     demand_18  1
+    y_9_19     OBJ        985.058530162597
+    y_9_19     capacity_9 1
+    y_9_19     disruption_9 1
+    y_9_19     demand_19  1
+    y_9_20     OBJ        810.334591685916
+    y_9_20     disruption_9 1
+    y_9_20     capacity_9 1
+    y_9_20     demand_20  1
+    y_9_21     OBJ        497.564519910033
+    y_9_21     disruption_9 1
+    y_9_21     capacity_9 1
+    y_9_21     demand_21  1
+    y_9_22     OBJ        379.433810366167
+    y_9_22     disruption_9 1
+    y_9_22     capacity_9 1
+    y_9_22     demand_22  1
+    y_9_23     OBJ        1895.7453098961
+    y_9_23     disruption_9 1
+    y_9_23     capacity_9 1
+    y_9_23     demand_23  1
+    y_9_24     OBJ        176.324296808151
+    y_9_24     capacity_9 1
+    y_9_24     disruption_9 1
+    y_9_24     demand_24  1
+    y_9_25     OBJ        1451.52403045132
+    y_9_25     disruption_9 1
+    y_9_25     capacity_9 1
+    y_9_25     demand_25  1
+    y_9_26     OBJ        521.412486332405
+    y_9_26     disruption_9 1
+    y_9_26     capacity_9 1
+    y_9_26     demand_26  1
+    y_9_27     OBJ        1057.3136699844
+    y_9_27     disruption_9 1
+    y_9_27     capacity_9 1
+    y_9_27     demand_27  1
+    y_9_28     OBJ        2386.40904060594
+    y_9_28     disruption_9 1
+    y_9_28     capacity_9 1
+    y_9_28     demand_28  1
+    y_9_29     OBJ        897.595483617585
+    y_9_29     capacity_9 1
+    y_9_29     disruption_9 1
+    y_9_29     demand_29  1
+    y_9_30     OBJ        703.296705777088
+    y_9_30     disruption_9 1
+    y_9_30     capacity_9 1
+    y_9_30     demand_30  1
+    y_9_31     OBJ        959.039082778273
+    y_9_31     disruption_9 1
+    y_9_31     capacity_9 1
+    y_9_31     demand_31  1
+    y_9_32     OBJ        775.62452459558
+    y_9_32     disruption_9 1
+    y_9_32     capacity_9 1
+    y_9_32     demand_32  1
+    y_9_33     OBJ        239.45222199571
+    y_9_33     disruption_9 1
+    y_9_33     capacity_9 1
+    y_9_33     demand_33  1
+    y_9_34     OBJ        1824.91863731386
+    y_9_34     capacity_9 1
+    y_9_34     disruption_9 1
+    y_9_34     demand_34  1
+    y_9_35     OBJ        1034.16890707693
+    y_9_35     disruption_9 1
+    y_9_35     capacity_9 1
+    y_9_35     demand_35  1
+    y_9_36     OBJ        1525.58787456645
+    y_9_36     disruption_9 1
+    y_9_36     capacity_9 1
+    y_9_36     demand_36  1
+    y_9_37     OBJ        752.996567715059
+    y_9_37     disruption_9 1
+    y_9_37     capacity_9 1
+    y_9_37     demand_37  1
+    y_9_38     OBJ        2245.00280106782
+    y_9_38     disruption_9 1
+    y_9_38     capacity_9 1
+    y_9_38     demand_38  1
+    y_9_39     OBJ        636.034173894691
+    y_9_39     capacity_9 1
+    y_9_39     disruption_9 1
+    y_9_39     demand_39  1
+    y_9_40     OBJ        2048.83169156986
+    y_9_40     disruption_9 1
+    y_9_40     capacity_9 1
+    y_9_40     demand_40  1
+    y_9_41     OBJ        568.526397436647
+    y_9_41     disruption_9 1
+    y_9_41     capacity_9 1
+    y_9_41     demand_41  1
+    y_9_42     OBJ        1869.40519652701
+    y_9_42     disruption_9 1
+    y_9_42     capacity_9 1
+    y_9_42     demand_42  1
+    y_9_43     OBJ        1282.93852092548
+    y_9_43     disruption_9 1
+    y_9_43     capacity_9 1
+    y_9_43     demand_43  1
+    y_9_44     OBJ        287.721485167885
+    y_9_44     capacity_9 1
+    y_9_44     disruption_9 1
+    y_9_44     demand_44  1
+    z_0        OBJ        2663.9557422119
+    z_0        demand_0   1
+    z_1        OBJ        2663.9557422119
+    z_1        demand_1   1
+    z_2        OBJ        2663.9557422119
+    z_2        demand_2   1
+    z_3        OBJ        2663.9557422119
+    z_3        demand_3   1
+    z_4        OBJ        2663.9557422119
+    z_4        demand_4   1
+    z_5        OBJ        2663.9557422119
+    z_5        demand_5   1
+    z_6        OBJ        2663.9557422119
+    z_6        demand_6   1
+    z_7        OBJ        2663.9557422119
+    z_7        demand_7   1
+    z_8        OBJ        2663.9557422119
+    z_8        demand_8   1
+    z_9        OBJ        2663.9557422119
+    z_9        demand_9   1
+    z_10       OBJ        2663.9557422119
+    z_10       demand_10  1
+    z_11       OBJ        2663.9557422119
+    z_11       demand_11  1
+    z_12       OBJ        2663.9557422119
+    z_12       demand_12  1
+    z_13       OBJ        2663.9557422119
+    z_13       demand_13  1
+    z_14       OBJ        2663.9557422119
+    z_14       demand_14  1
+    z_15       OBJ        2663.9557422119
+    z_15       demand_15  1
+    z_16       OBJ        2663.9557422119
+    z_16       demand_16  1
+    z_17       OBJ        2663.9557422119
+    z_17       demand_17  1
+    z_18       OBJ        2663.9557422119
+    z_18       demand_18  1
+    z_19       OBJ        2663.9557422119
+    z_19       demand_19  1
+    z_20       OBJ        2663.9557422119
+    z_20       demand_20  1
+    z_21       OBJ        2663.9557422119
+    z_21       demand_21  1
+    z_22       OBJ        2663.9557422119
+    z_22       demand_22  1
+    z_23       OBJ        2663.9557422119
+    z_23       demand_23  1
+    z_24       OBJ        2663.9557422119
+    z_24       demand_24  1
+    z_25       OBJ        2663.9557422119
+    z_25       demand_25  1
+    z_26       OBJ        2663.9557422119
+    z_26       demand_26  1
+    z_27       OBJ        2663.9557422119
+    z_27       demand_27  1
+    z_28       OBJ        2663.9557422119
+    z_28       demand_28  1
+    z_29       OBJ        2663.9557422119
+    z_29       demand_29  1
+    z_30       OBJ        2663.9557422119
+    z_30       demand_30  1
+    z_31       OBJ        2663.9557422119
+    z_31       demand_31  1
+    z_32       OBJ        2663.9557422119
+    z_32       demand_32  1
+    z_33       OBJ        2663.9557422119
+    z_33       demand_33  1
+    z_34       OBJ        2663.9557422119
+    z_34       demand_34  1
+    z_35       OBJ        2663.9557422119
+    z_35       demand_35  1
+    z_36       OBJ        2663.9557422119
+    z_36       demand_36  1
+    z_37       OBJ        2663.9557422119
+    z_37       demand_37  1
+    z_38       OBJ        2663.9557422119
+    z_38       demand_38  1
+    z_39       OBJ        2663.9557422119
+    z_39       demand_39  1
+    z_40       OBJ        2663.9557422119
+    z_40       demand_40  1
+    z_41       OBJ        2663.9557422119
+    z_41       demand_41  1
+    z_42       OBJ        2663.9557422119
+    z_42       demand_42  1
+    z_43       OBJ        2663.9557422119
+    z_43       demand_43  1
+    z_44       OBJ        2663.9557422119
+    z_44       demand_44  1
+    MARKER    'MARKER'                 'INTORG'
+    x_0        OBJ        115800
+    x_0        capacity_0 -599
+    x_1        OBJ        101800
+    x_1        capacity_1 -510
+    x_2        OBJ        72600
+    x_2        capacity_2 -688
+    x_3        OBJ        72400
+    x_3        capacity_3 -461
+    x_4        OBJ        38400
+    x_4        capacity_4 -348
+    x_5        OBJ        59200
+    x_5        capacity_5 -395
+    x_6        OBJ        66000
+    x_6        capacity_6 -504
+    x_7        OBJ        48400
+    x_7        capacity_7 -303
+    x_8        OBJ        71300
+    x_8        capacity_8 -340
+    x_9        OBJ        96600
+    x_9        capacity_9 -339
+    MARKER    'MARKER'                 'INTEND'
+RHS
+    RHS       demand_0   297.60021
+    RHS       demand_1   179.90455
+    RHS       demand_2   169.8651
+    RHS       demand_3   129.37926
+    RHS       demand_4   118.81643
+    RHS       demand_5   114.30602
+    RHS       demand_6   108.47115
+    RHS       demand_7   92.95297
+    RHS       demand_8   77.30188
+    RHS       demand_9   66.28637
+    RHS       demand_10  64.78216
+    RHS       demand_11  61.87358
+    RHS       demand_12  60.16425
+    RHS       demand_13  55.44159
+    RHS       demand_14  51.17073
+    RHS       demand_15  48.91769
+    RHS       demand_16  48.77185
+    RHS       demand_17  48.66692
+    RHS       demand_18  47.81468
+    RHS       demand_19  43.75099
+    RHS       demand_20  42.19973
+    RHS       demand_21  40.40587
+    RHS       demand_22  36.85296
+    RHS       demand_23  36.65228
+    RHS       demand_24  34.86703
+    RHS       demand_25  32.94394
+    RHS       demand_26  32.87116
+    RHS       demand_27  31.45585
+    RHS       demand_28  28.42321
+    RHS       demand_29  27.76755
+    RHS       demand_30  25.73216
+    RHS       demand_31  24.77574
+    RHS       demand_32  23.50725
+    RHS       demand_33  17.93477
+    RHS       demand_34  17.2285
+    RHS       demand_35  15.78385
+    RHS       demand_36  15.15069
+    RHS       demand_37  12.27928
+    RHS       demand_38  12.01833
+    RHS       demand_39  11.09252
+    RHS       demand_40  10.06749
+    RHS       demand_41  10.03464
+    RHS       demand_42  7.99065
+    RHS       demand_43  6.96004
+    RHS       demand_44  6.66168
+    RHS       capacity_0 -0
+    RHS       disruption_0 599
+    RHS       capacity_1 -0
+    RHS       disruption_1 510
+    RHS       capacity_2 -0
+    RHS       disruption_2 688
+    RHS       capacity_3 -0
+    RHS       disruption_3 461
+    RHS       capacity_4 -0
+    RHS       disruption_4 348
+    RHS       capacity_5 -0
+    RHS       disruption_5 395
+    RHS       capacity_6 -0
+    RHS       disruption_6 504
+    RHS       capacity_7 -0
+    RHS       disruption_7 303
+    RHS       capacity_8 -0
+    RHS       disruption_8 340
+    RHS       capacity_9 -0
+    RHS       disruption_9 339
+BOUNDS
+ LI BND       x_0        0
+ UI BND       x_0        1
+ LI BND       x_1        0
+ UI BND       x_1        1
+ LI BND       x_2        0
+ UI BND       x_2        1
+ LI BND       x_3        0
+ UI BND       x_3        1
+ LI BND       x_4        0
+ UI BND       x_4        1
+ LI BND       x_5        0
+ UI BND       x_5        1
+ LI BND       x_6        0
+ UI BND       x_6        1
+ LI BND       x_7        0
+ UI BND       x_7        1
+ LI BND       x_8        0
+ UI BND       x_8        1
+ LI BND       x_9        0
+ UI BND       x_9        1
+ LO BND       y_0_0      0
+ LO BND       y_0_1      0
+ LO BND       y_0_2      0
+ LO BND       y_0_3      0
+ LO BND       y_0_4      0
+ LO BND       y_0_5      0
+ LO BND       y_0_6      0
+ LO BND       y_0_7      0
+ LO BND       y_0_8      0
+ LO BND       y_0_9      0
+ LO BND       y_0_10     0
+ LO BND       y_0_11     0
+ LO BND       y_0_12     0
+ LO BND       y_0_13     0
+ LO BND       y_0_14     0
+ LO BND       y_0_15     0
+ LO BND       y_0_16     0
+ LO BND       y_0_17     0
+ LO BND       y_0_18     0
+ LO BND       y_0_19     0
+ LO BND       y_0_20     0
+ LO BND       y_0_21     0
+ LO BND       y_0_22     0
+ LO BND       y_0_23     0
+ LO BND       y_0_24     0
+ LO BND       y_0_25     0
+ LO BND       y_0_26     0
+ LO BND       y_0_27     0
+ LO BND       y_0_28     0
+ LO BND       y_0_29     0
+ LO BND       y_0_30     0
+ LO BND       y_0_31     0
+ LO BND       y_0_32     0
+ LO BND       y_0_33     0
+ LO BND       y_0_34     0
+ LO BND       y_0_35     0
+ LO BND       y_0_36     0
+ LO BND       y_0_37     0
+ LO BND       y_0_38     0
+ LO BND       y_0_39     0
+ LO BND       y_0_40     0
+ LO BND       y_0_41     0
+ LO BND       y_0_42     0
+ LO BND       y_0_43     0
+ LO BND       y_0_44     0
+ LO BND       y_1_0      0
+ LO BND       y_1_1      0
+ LO BND       y_1_2      0
+ LO BND       y_1_3      0
+ LO BND       y_1_4      0
+ LO BND       y_1_5      0
+ LO BND       y_1_6      0
+ LO BND       y_1_7      0
+ LO BND       y_1_8      0
+ LO BND       y_1_9      0
+ LO BND       y_1_10     0
+ LO BND       y_1_11     0
+ LO BND       y_1_12     0
+ LO BND       y_1_13     0
+ LO BND       y_1_14     0
+ LO BND       y_1_15     0
+ LO BND       y_1_16     0
+ LO BND       y_1_17     0
+ LO BND       y_1_18     0
+ LO BND       y_1_19     0
+ LO BND       y_1_20     0
+ LO BND       y_1_21     0
+ LO BND       y_1_22     0
+ LO BND       y_1_23     0
+ LO BND       y_1_24     0
+ LO BND       y_1_25     0
+ LO BND       y_1_26     0
+ LO BND       y_1_27     0
+ LO BND       y_1_28     0
+ LO BND       y_1_29     0
+ LO BND       y_1_30     0
+ LO BND       y_1_31     0
+ LO BND       y_1_32     0
+ LO BND       y_1_33     0
+ LO BND       y_1_34     0
+ LO BND       y_1_35     0
+ LO BND       y_1_36     0
+ LO BND       y_1_37     0
+ LO BND       y_1_38     0
+ LO BND       y_1_39     0
+ LO BND       y_1_40     0
+ LO BND       y_1_41     0
+ LO BND       y_1_42     0
+ LO BND       y_1_43     0
+ LO BND       y_1_44     0
+ LO BND       y_2_0      0
+ LO BND       y_2_1      0
+ LO BND       y_2_2      0
+ LO BND       y_2_3      0
+ LO BND       y_2_4      0
+ LO BND       y_2_5      0
+ LO BND       y_2_6      0
+ LO BND       y_2_7      0
+ LO BND       y_2_8      0
+ LO BND       y_2_9      0
+ LO BND       y_2_10     0
+ LO BND       y_2_11     0
+ LO BND       y_2_12     0
+ LO BND       y_2_13     0
+ LO BND       y_2_14     0
+ LO BND       y_2_15     0
+ LO BND       y_2_16     0
+ LO BND       y_2_17     0
+ LO BND       y_2_18     0
+ LO BND       y_2_19     0
+ LO BND       y_2_20     0
+ LO BND       y_2_21     0
+ LO BND       y_2_22     0
+ LO BND       y_2_23     0
+ LO BND       y_2_24     0
+ LO BND       y_2_25     0
+ LO BND       y_2_26     0
+ LO BND       y_2_27     0
+ LO BND       y_2_28     0
+ LO BND       y_2_29     0
+ LO BND       y_2_30     0
+ LO BND       y_2_31     0
+ LO BND       y_2_32     0
+ LO BND       y_2_33     0
+ LO BND       y_2_34     0
+ LO BND       y_2_35     0
+ LO BND       y_2_36     0
+ LO BND       y_2_37     0
+ LO BND       y_2_38     0
+ LO BND       y_2_39     0
+ LO BND       y_2_40     0
+ LO BND       y_2_41     0
+ LO BND       y_2_42     0
+ LO BND       y_2_43     0
+ LO BND       y_2_44     0
+ LO BND       y_3_0      0
+ LO BND       y_3_1      0
+ LO BND       y_3_2      0
+ LO BND       y_3_3      0
+ LO BND       y_3_4      0
+ LO BND       y_3_5      0
+ LO BND       y_3_6      0
+ LO BND       y_3_7      0
+ LO BND       y_3_8      0
+ LO BND       y_3_9      0
+ LO BND       y_3_10     0
+ LO BND       y_3_11     0
+ LO BND       y_3_12     0
+ LO BND       y_3_13     0
+ LO BND       y_3_14     0
+ LO BND       y_3_15     0
+ LO BND       y_3_16     0
+ LO BND       y_3_17     0
+ LO BND       y_3_18     0
+ LO BND       y_3_19     0
+ LO BND       y_3_20     0
+ LO BND       y_3_21     0
+ LO BND       y_3_22     0
+ LO BND       y_3_23     0
+ LO BND       y_3_24     0
+ LO BND       y_3_25     0
+ LO BND       y_3_26     0
+ LO BND       y_3_27     0
+ LO BND       y_3_28     0
+ LO BND       y_3_29     0
+ LO BND       y_3_30     0
+ LO BND       y_3_31     0
+ LO BND       y_3_32     0
+ LO BND       y_3_33     0
+ LO BND       y_3_34     0
+ LO BND       y_3_35     0
+ LO BND       y_3_36     0
+ LO BND       y_3_37     0
+ LO BND       y_3_38     0
+ LO BND       y_3_39     0
+ LO BND       y_3_40     0
+ LO BND       y_3_41     0
+ LO BND       y_3_42     0
+ LO BND       y_3_43     0
+ LO BND       y_3_44     0
+ LO BND       y_4_0      0
+ LO BND       y_4_1      0
+ LO BND       y_4_2      0
+ LO BND       y_4_3      0
+ LO BND       y_4_4      0
+ LO BND       y_4_5      0
+ LO BND       y_4_6      0
+ LO BND       y_4_7      0
+ LO BND       y_4_8      0
+ LO BND       y_4_9      0
+ LO BND       y_4_10     0
+ LO BND       y_4_11     0
+ LO BND       y_4_12     0
+ LO BND       y_4_13     0
+ LO BND       y_4_14     0
+ LO BND       y_4_15     0
+ LO BND       y_4_16     0
+ LO BND       y_4_17     0
+ LO BND       y_4_18     0
+ LO BND       y_4_19     0
+ LO BND       y_4_20     0
+ LO BND       y_4_21     0
+ LO BND       y_4_22     0
+ LO BND       y_4_23     0
+ LO BND       y_4_24     0
+ LO BND       y_4_25     0
+ LO BND       y_4_26     0
+ LO BND       y_4_27     0
+ LO BND       y_4_28     0
+ LO BND       y_4_29     0
+ LO BND       y_4_30     0
+ LO BND       y_4_31     0
+ LO BND       y_4_32     0
+ LO BND       y_4_33     0
+ LO BND       y_4_34     0
+ LO BND       y_4_35     0
+ LO BND       y_4_36     0
+ LO BND       y_4_37     0
+ LO BND       y_4_38     0
+ LO BND       y_4_39     0
+ LO BND       y_4_40     0
+ LO BND       y_4_41     0
+ LO BND       y_4_42     0
+ LO BND       y_4_43     0
+ LO BND       y_4_44     0
+ LO BND       y_5_0      0
+ LO BND       y_5_1      0
+ LO BND       y_5_2      0
+ LO BND       y_5_3      0
+ LO BND       y_5_4      0
+ LO BND       y_5_5      0
+ LO BND       y_5_6      0
+ LO BND       y_5_7      0
+ LO BND       y_5_8      0
+ LO BND       y_5_9      0
+ LO BND       y_5_10     0
+ LO BND       y_5_11     0
+ LO BND       y_5_12     0
+ LO BND       y_5_13     0
+ LO BND       y_5_14     0
+ LO BND       y_5_15     0
+ LO BND       y_5_16     0
+ LO BND       y_5_17     0
+ LO BND       y_5_18     0
+ LO BND       y_5_19     0
+ LO BND       y_5_20     0
+ LO BND       y_5_21     0
+ LO BND       y_5_22     0
+ LO BND       y_5_23     0
+ LO BND       y_5_24     0
+ LO BND       y_5_25     0
+ LO BND       y_5_26     0
+ LO BND       y_5_27     0
+ LO BND       y_5_28     0
+ LO BND       y_5_29     0
+ LO BND       y_5_30     0
+ LO BND       y_5_31     0
+ LO BND       y_5_32     0
+ LO BND       y_5_33     0
+ LO BND       y_5_34     0
+ LO BND       y_5_35     0
+ LO BND       y_5_36     0
+ LO BND       y_5_37     0
+ LO BND       y_5_38     0
+ LO BND       y_5_39     0
+ LO BND       y_5_40     0
+ LO BND       y_5_41     0
+ LO BND       y_5_42     0
+ LO BND       y_5_43     0
+ LO BND       y_5_44     0
+ LO BND       y_6_0      0
+ LO BND       y_6_1      0
+ LO BND       y_6_2      0
+ LO BND       y_6_3      0
+ LO BND       y_6_4      0
+ LO BND       y_6_5      0
+ LO BND       y_6_6      0
+ LO BND       y_6_7      0
+ LO BND       y_6_8      0
+ LO BND       y_6_9      0
+ LO BND       y_6_10     0
+ LO BND       y_6_11     0
+ LO BND       y_6_12     0
+ LO BND       y_6_13     0
+ LO BND       y_6_14     0
+ LO BND       y_6_15     0
+ LO BND       y_6_16     0
+ LO BND       y_6_17     0
+ LO BND       y_6_18     0
+ LO BND       y_6_19     0
+ LO BND       y_6_20     0
+ LO BND       y_6_21     0
+ LO BND       y_6_22     0
+ LO BND       y_6_23     0
+ LO BND       y_6_24     0
+ LO BND       y_6_25     0
+ LO BND       y_6_26     0
+ LO BND       y_6_27     0
+ LO BND       y_6_28     0
+ LO BND       y_6_29     0
+ LO BND       y_6_30     0
+ LO BND       y_6_31     0
+ LO BND       y_6_32     0
+ LO BND       y_6_33     0
+ LO BND       y_6_34     0
+ LO BND       y_6_35     0
+ LO BND       y_6_36     0
+ LO BND       y_6_37     0
+ LO BND       y_6_38     0
+ LO BND       y_6_39     0
+ LO BND       y_6_40     0
+ LO BND       y_6_41     0
+ LO BND       y_6_42     0
+ LO BND       y_6_43     0
+ LO BND       y_6_44     0
+ LO BND       y_7_0      0
+ LO BND       y_7_1      0
+ LO BND       y_7_2      0
+ LO BND       y_7_3      0
+ LO BND       y_7_4      0
+ LO BND       y_7_5      0
+ LO BND       y_7_6      0
+ LO BND       y_7_7      0
+ LO BND       y_7_8      0
+ LO BND       y_7_9      0
+ LO BND       y_7_10     0
+ LO BND       y_7_11     0
+ LO BND       y_7_12     0
+ LO BND       y_7_13     0
+ LO BND       y_7_14     0
+ LO BND       y_7_15     0
+ LO BND       y_7_16     0
+ LO BND       y_7_17     0
+ LO BND       y_7_18     0
+ LO BND       y_7_19     0
+ LO BND       y_7_20     0
+ LO BND       y_7_21     0
+ LO BND       y_7_22     0
+ LO BND       y_7_23     0
+ LO BND       y_7_24     0
+ LO BND       y_7_25     0
+ LO BND       y_7_26     0
+ LO BND       y_7_27     0
+ LO BND       y_7_28     0
+ LO BND       y_7_29     0
+ LO BND       y_7_30     0
+ LO BND       y_7_31     0
+ LO BND       y_7_32     0
+ LO BND       y_7_33     0
+ LO BND       y_7_34     0
+ LO BND       y_7_35     0
+ LO BND       y_7_36     0
+ LO BND       y_7_37     0
+ LO BND       y_7_38     0
+ LO BND       y_7_39     0
+ LO BND       y_7_40     0
+ LO BND       y_7_41     0
+ LO BND       y_7_42     0
+ LO BND       y_7_43     0
+ LO BND       y_7_44     0
+ LO BND       y_8_0      0
+ LO BND       y_8_1      0
+ LO BND       y_8_2      0
+ LO BND       y_8_3      0
+ LO BND       y_8_4      0
+ LO BND       y_8_5      0
+ LO BND       y_8_6      0
+ LO BND       y_8_7      0
+ LO BND       y_8_8      0
+ LO BND       y_8_9      0
+ LO BND       y_8_10     0
+ LO BND       y_8_11     0
+ LO BND       y_8_12     0
+ LO BND       y_8_13     0
+ LO BND       y_8_14     0
+ LO BND       y_8_15     0
+ LO BND       y_8_16     0
+ LO BND       y_8_17     0
+ LO BND       y_8_18     0
+ LO BND       y_8_19     0
+ LO BND       y_8_20     0
+ LO BND       y_8_21     0
+ LO BND       y_8_22     0
+ LO BND       y_8_23     0
+ LO BND       y_8_24     0
+ LO BND       y_8_25     0
+ LO BND       y_8_26     0
+ LO BND       y_8_27     0
+ LO BND       y_8_28     0
+ LO BND       y_8_29     0
+ LO BND       y_8_30     0
+ LO BND       y_8_31     0
+ LO BND       y_8_32     0
+ LO BND       y_8_33     0
+ LO BND       y_8_34     0
+ LO BND       y_8_35     0
+ LO BND       y_8_36     0
+ LO BND       y_8_37     0
+ LO BND       y_8_38     0
+ LO BND       y_8_39     0
+ LO BND       y_8_40     0
+ LO BND       y_8_41     0
+ LO BND       y_8_42     0
+ LO BND       y_8_43     0
+ LO BND       y_8_44     0
+ LO BND       y_9_0      0
+ LO BND       y_9_1      0
+ LO BND       y_9_2      0
+ LO BND       y_9_3      0
+ LO BND       y_9_4      0
+ LO BND       y_9_5      0
+ LO BND       y_9_6      0
+ LO BND       y_9_7      0
+ LO BND       y_9_8      0
+ LO BND       y_9_9      0
+ LO BND       y_9_10     0
+ LO BND       y_9_11     0
+ LO BND       y_9_12     0
+ LO BND       y_9_13     0
+ LO BND       y_9_14     0
+ LO BND       y_9_15     0
+ LO BND       y_9_16     0
+ LO BND       y_9_17     0
+ LO BND       y_9_18     0
+ LO BND       y_9_19     0
+ LO BND       y_9_20     0
+ LO BND       y_9_21     0
+ LO BND       y_9_22     0
+ LO BND       y_9_23     0
+ LO BND       y_9_24     0
+ LO BND       y_9_25     0
+ LO BND       y_9_26     0
+ LO BND       y_9_27     0
+ LO BND       y_9_28     0
+ LO BND       y_9_29     0
+ LO BND       y_9_30     0
+ LO BND       y_9_31     0
+ LO BND       y_9_32     0
+ LO BND       y_9_33     0
+ LO BND       y_9_34     0
+ LO BND       y_9_35     0
+ LO BND       y_9_36     0
+ LO BND       y_9_37     0
+ LO BND       y_9_38     0
+ LO BND       y_9_39     0
+ LO BND       y_9_40     0
+ LO BND       y_9_41     0
+ LO BND       y_9_42     0
+ LO BND       y_9_43     0
+ LO BND       y_9_44     0
+ LO BND       z_0        0
+ LO BND       z_1        0
+ LO BND       z_2        0
+ LO BND       z_3        0
+ LO BND       z_4        0
+ LO BND       z_5        0
+ LO BND       z_6        0
+ LO BND       z_7        0
+ LO BND       z_8        0
+ LO BND       z_9        0
+ LO BND       z_10       0
+ LO BND       z_11       0
+ LO BND       z_12       0
+ LO BND       z_13       0
+ LO BND       z_14       0
+ LO BND       z_15       0
+ LO BND       z_16       0
+ LO BND       z_17       0
+ LO BND       z_18       0
+ LO BND       z_19       0
+ LO BND       z_20       0
+ LO BND       z_21       0
+ LO BND       z_22       0
+ LO BND       z_23       0
+ LO BND       z_24       0
+ LO BND       z_25       0
+ LO BND       z_26       0
+ LO BND       z_27       0
+ LO BND       z_28       0
+ LO BND       z_29       0
+ LO BND       z_30       0
+ LO BND       z_31       0
+ LO BND       z_32       0
+ LO BND       z_33       0
+ LO BND       z_34       0
+ LO BND       z_35       0
+ LO BND       z_36       0
+ LO BND       z_37       0
+ LO BND       z_38       0
+ LO BND       z_39       0
+ LO BND       z_40       0
+ LO BND       z_41       0
+ LO BND       z_42       0
+ LO BND       z_43       0
+ LO BND       z_44       0
+ENDATA

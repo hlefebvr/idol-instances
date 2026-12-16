@@ -33,7 +33,10 @@ Any model of an instance can be combined with any of its uncertainty sets. The c
 - Collections: `<application>_<authors>_<year>`, e.g. `uflp_Cheng_et_al_2021`, `mkp_Lefebvre_Thuerauf_2026`.
 - Instances keep their name from the paper when they are exactly the instances of the paper. Otherwise, they are named
   `<application>_<KEY><value>_..._<index>`, e.g. `cbp_N10_0`.
-- Uncertainty sets: `budgeted-<Gamma>`, `box-l<lb>-u<ub>`, or a descriptive name for instance-specific sets.
+- Uncertainty sets: `<family>-<parameter>` (e.g. `budgeted-<Gamma>`, `knapsack-<Gamma>`), `box-l<lb>-u<ub>`,
+  `<family>-G<Gamma>-D<Delta>` for sets with two budgets (e.g. `disruption_demand-G2-D3`), or a descriptive name.
+  Sets that only depend on the dimensions of the instance are `.mps` files; sets that depend on the instance's data
+  (e.g. knapsack sets weighted by the deviations) are `.lp` files.
 
 The provenance of each collection (`exact`: the instances of the paper, `reproduced`: generated with the generator of the
 paper, `adapted`: generated with an adapted generator) is given in its `collection.toml`.

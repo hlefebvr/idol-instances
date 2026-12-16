@@ -1,0 +1,63 @@
+@RHS
+demand_0	delta_0	53
+demand_1	delta_1	6
+demand_10	delta_10	3
+demand_11	delta_11	210
+demand_12	delta_12	61
+demand_13	delta_13	101
+demand_14	delta_14	99
+demand_15	delta_15	170
+demand_16	delta_16	13
+demand_17	delta_17	23
+demand_18	delta_18	168
+demand_19	delta_19	3
+demand_2	delta_2	16
+demand_20	delta_20	20
+demand_21	delta_21	59
+demand_22	delta_22	148
+demand_23	delta_23	124
+demand_24	delta_24	218
+demand_25	delta_25	167
+demand_26	delta_26	121
+demand_27	delta_27	86
+demand_28	delta_28	61
+demand_29	delta_29	215
+demand_3	delta_3	94
+demand_4	delta_4	26
+demand_5	delta_5	39
+demand_6	delta_6	25
+demand_7	delta_7	76
+demand_8	delta_8	157
+demand_9	delta_9	216
+@OBJ
+@MAT
+capacity_0	z_0	gamma_0	1
+capacity_1	z_1	gamma_1	1
+capacity_10	z_10	gamma_10	1
+capacity_11	z_11	gamma_11	1
+capacity_12	z_12	gamma_12	1
+capacity_13	z_13	gamma_13	1
+capacity_14	z_14	gamma_14	1
+capacity_15	z_15	gamma_15	1
+capacity_16	z_16	gamma_16	1
+capacity_17	z_17	gamma_17	1
+capacity_18	z_18	gamma_18	1
+capacity_19	z_19	gamma_19	1
+capacity_2	z_2	gamma_2	1
+capacity_20	z_20	gamma_20	1
+capacity_21	z_21	gamma_21	1
+capacity_22	z_22	gamma_22	1
+capacity_23	z_23	gamma_23	1
+capacity_24	z_24	gamma_24	1
+capacity_25	z_25	gamma_25	1
+capacity_26	z_26	gamma_26	1
+capacity_27	z_27	gamma_27	1
+capacity_28	z_28	gamma_28	1
+capacity_29	z_29	gamma_29	1
+capacity_3	z_3	gamma_3	1
+capacity_4	z_4	gamma_4	1
+capacity_5	z_5	gamma_5	1
+capacity_6	z_6	gamma_6	1
+capacity_7	z_7	gamma_7	1
+capacity_8	z_8	gamma_8	1
+capacity_9	z_9	gamma_9	1

@@ -1,0 +1,34 @@
+title = "Two-stage robust RCPSP (Bold and Goerigk, 2021)"
+application = "rcpsp"
+application_name = "Resource-constrained project scheduling with uncertain durations"
+summary = "A sufficient selection of precedences (resource flows) is chosen in the first stage; start times are scheduled once the activity durations are revealed, minimizing the makespan."
+provenance = "exact"
+provenance_note = "The 480 PSPLIB j30 instances (single mode), as in Bold and Goerigk (2021) and Bruni et al. (2017). Duration deviations are ceil(theta_i / 2) and Gamma in {3, 5, 7}. Validated against the optimal makespans reported in https://github.com/boldm1/two-stage-robust-RCPSP (results/)."
+
+[[references]]
+role = "source"
+authors = "M. Bold, M. Goerigk"
+title = "A compact reformulation of the two-stage robust resource-constrained project scheduling problem"
+venue = "Computers & Operations Research"
+year = 2021
+doi = "10.1016/j.cor.2021.105232"
+
+[[references]]
+role = "problem"
+authors = "M. E. Bruni, L. Di Puglia Pugliese, P. Beraldi, F. Guerriero"
+title = "An adjustable robust optimization model for the resource-constrained project scheduling problem with uncertain activity durations"
+venue = "Omega"
+year = 2017
+doi = "10.1016/j.omega.2016.09.009"
+
+[[references]]
+role = "data"
+authors = "R. Kolisch, A. Sprecher"
+title = "PSPLIB — A project scheduling problem library"
+venue = "European Journal of Operational Research"
+year = 1997
+doi = "10.1016/S0377-2217(96)00170-1"
+
+[models.uncertain_rhs]
+description = "Activity durations theta_i + thetahat_i u_i enter the right-hand side of the big-M precedence constraints S_j - S_i - M y_ij >= theta_i - M, with M = sum_i (theta_i + thetahat_i)."
+complete_recourse = false

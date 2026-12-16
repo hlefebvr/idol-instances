@@ -22,7 +22,7 @@ function stage(title, n, c, b, i, extra) {
 function plural(n, w) { return `${n.toLocaleString()} ${w}${n === 1 ? "" : "s"}`; }
 
 function setLabel(s) {
-  return s.family === "budgeted" ? `Γ = ${s.param}` : s.family === "box" ? `[${s.param[0]}, ${s.param[1]}]` : "";
+  return paramLabel(s.family, s.param);
 }
 
 Promise.all([loadIndex(), loadInstances()]).then(([index, instances]) => {
@@ -83,8 +83,7 @@ Promise.all([loadIndex(), loadInstances()]).then(([index, instances]) => {
 
   const results = rows.map(r => {
     const objs = r.best_objective || [];
-    const labels = r.unc_family === "budgeted" ? r.unc_params.map(g => `Γ = ${g}`)
-                 : r.unc_family === "box" ? r.unc_params.map(([l, u]) => `[${l}, ${u}]`) : [r.unc_family];
+    const labels = r.unc_params.length ? r.unc_params.map(p => paramLabel(r.unc_family, p)) : [r.unc_family];
     return labels.map((label, i) => `<tr>
         <td><code>${escapeHtml(r.model)}</code></td><td>${escapeHtml(r.unc_family)}</td><td>${escapeHtml(label)}</td>
         <td>${escapeHtml(r.status)}</td>

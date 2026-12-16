@@ -1,0 +1,34 @@
+title = "Location-transportation with disruptions and uncertain demands (Flambard et al., 2026)"
+application = "fltp"
+application_name = "Facility location-transportation problem"
+summary = "Warehouses are built and their capacity is installed in the first stage; the transportation plan is decided once warehouse disruptions and customer demands are revealed. Unmet demand is penalized."
+provenance = "exact"
+provenance_note = "Raw data files RCLP_<I>_<J>_<seed>.txt are those of Flambard et al. (https://github.com/INFORMSJoC/2025.1491, data/), generated following Gabrel et al. (2014). The uncertainty sets disruption_demand-G<Gamma>-D<Delta> are those of the experiments: (Gamma, Delta) in {0, 2, 2.5} x {3, 3.5} for 10 x 10 instances, {0, 4, 4.5} x {6, 6.5} for 20 x 20 and {0, 6, 6.5} x {10, 10.5} for 30 x 30. Validated against the optimal values reported in the repository's results."
+
+[[references]]
+role = "source"
+authors = "P. Flambard, A. N. Arslan, B. Detienne"
+title = "A semi-infinite constraint generation algorithm for two-stage robust optimization problems"
+venue = "INFORMS Journal on Computing"
+year = 2026
+doi = "10.1287/ijoc.2025.1491"
+
+[[references]]
+role = "problem"
+authors = "B. Zeng, L. Zhao"
+title = "Solving two-stage robust optimization problems using a column-and-constraint generation method"
+venue = "Operations Research Letters"
+year = 2013
+doi = "10.1016/j.orl.2013.05.003"
+
+[[references]]
+role = "generator"
+authors = "V. Gabrel, M. Lacroix, C. Murat, N. Remli"
+title = "Robust location transportation problems under uncertain demands"
+venue = "Discrete Applied Mathematics"
+year = 2014
+doi = "10.1016/j.dam.2011.09.015"
+
+[models.uncertain_rhs_and_technology_matrix]
+description = "Disruptions gamma reduce the installed capacities, sum_j y_ij <= z_i (1 - gamma_i) (technology matrix); demands enter the right-hand side, sum_i y_ij + h_j >= dbar_j + dhat_j delta_j."
+complete_recourse = true
