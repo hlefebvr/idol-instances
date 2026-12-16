@@ -28,8 +28,9 @@ The uncertain parameter of activity $i$ ($1\le i\le n$) is `u_<i-1>`.
 
 The indices range over $V = \{0, \dots, n+1\}$: $y_{ij}$ and $f_{ijk}$ for $i \ne n+1$, $j \ne 0$, $i \ne j$, and the
 start times $S_i$ for $i \in V$. The first-stage decisions are the order $y$ and the resource flows $f$; the second
-stage computes the start times $S$. Any $u \in U$ only lengthens activities, so the second stage is always
-feasible.
+stage computes the start times $S$. Start times exist if and only if the arcs with $y_{ij} = 1$ form no cycle
+(through activities of positive duration). The first-stage constraints do not exclude such cycles, so the second
+stage is not feasible for every first-stage decision: there is no (relatively) complete recourse.
 
 The model follows `code/basic_model.py` of the [authors' repository](https://github.com/boldm1/two-stage-robust-RCPSP),
 commit `94e7bc2`, with three differences that do not change the optimal value:

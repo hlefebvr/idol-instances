@@ -139,18 +139,18 @@
   <div class="classes">
     <div class="cls" data-cls="static">
       <div class="top"><span class="sw" style="background:#8b5cf6"></span>Static<span class="n"></span></div>
-      <div class="formula">\[\min_{x\in X}\ c^\top x\ \text{ s.t. }\ A(u)\,x \ge b(u)\ \ \forall u\in U\]</div>
+      <div class="formula">\[\inf_{x\in X}\ \sup_{u\in U(x)} c(u)^\top x\ \text{ s.t. }\ A(u)\,x \ge b(u)\ \ \forall u\in U(x)\]</div>
       <p>Every decision is taken before the uncertainty is revealed.</p>
     </div>
     <div class="cls" data-cls="two-stage">
       <div class="top"><span class="sw" style="background:#2f42ff"></span>Two-stage<span class="n"></span></div>
-      <div class="formula">\[\min_{x\in X}\ c^\top x + \max_{u\in U}\ \min_{y\in Y(x,u)}\ d^\top y\]</div>
-      <p>Recourse decisions adapt to the revealed uncertainty, in the decision maker's interest.</p>
+      <div class="formula">\[\inf_{x\in X}\ \sup_{u\in U(x)}\ c(u)^\top x + \inf_{y\in Y(x,u)}\ d(u)^\top y\]</div>
+      <p>Recourse decisions adapt to the revealed uncertainty, in the decision maker's interest. \(Y(x,u) = \{y \in Y : T(u)x + W(u)y \ge h(u)\}\); an empty \(Y(x,u)\) counts as \(+\infty\). See <a href="format.html#definitions">definitions</a>.</p>
     </div>
     <div class="cls" data-cls="wait-and-see">
       <div class="top"><span class="sw" style="background:#f97316"></span>Wait-and-see follower<span class="n"></span></div>
-      <div class="formula">\[\min_{x\in X}\ c^\top x + \max_{u\in U}\ \min_{y\in S(x,u)}\ d^\top y\]</div>
-      <p>A follower reacts to the uncertainty by optimizing its own objective over \(Y(x,u)\) (optimistic setting).</p>
+      <div class="formula">\[\inf_{x\in X}\ \sup_{u\in U(x)}\ c(u)^\top x + \inf_{y\in S(x,u)}\ d(u)^\top y\]</div>
+      <p>A follower reacts to the uncertainty: \(S(x,u) = \arg\min\{f^\top y : y \in Y(x,u)\}\). Ties are broken in the leader's favor (optimistic setting).</p>
     </div>
   </div>
 
@@ -204,7 +204,7 @@ loadIndex().then(index => {
     [instances, "instances"],
     [index.collections.length, "collections"],
     [apps, "applications"],
-    [rows.length, "instance × model × set rows"],
+    [rows.reduce((n, r) => n + (Array.isArray(r.unc_params) && r.unc_params.length ? r.unc_params.length : 1), 0), "configurations (instance × model × uncertainty set)"],
   ].map(([v, l]) => `<div><div class="v">${v.toLocaleString()}</div><div class="l">${l}</div></div>`).join("");
 
   const total = Object.values(counts).reduce((a, b) => a + b, 0);
@@ -216,7 +216,8 @@ loadIndex().then(index => {
     el.querySelector(".n").innerHTML = `<a href="instances.html#class=${cls}">${counts[cls].toLocaleString()} →</a>`;
   });
 
-  // an instance is solved when all its (model, uncertainty set) combinations are solved to optimality
+  // an instance counts when an optimal value is known (reported by the source or computed, see each instance page)
+  // for every one of its (model, uncertainty set) configurations
   const solved = {};
   const byInstance = {};
   for (const r of rows) (byInstance[key(r)] ||= []).push(r);
@@ -224,7 +225,7 @@ loadIndex().then(index => {
     if (rs.every(r => r.status === "optimal")) solved[rs[0].collection] = (solved[rs[0].collection] || 0) + 1;
   }
   document.getElementById("collections").innerHTML =
-    `<div class="coll-row head"><div>Application</div><div>Collection</div><div>Class</div><div>Solved to optimality</div></div>` +
+    `<div class="coll-row head"><div>Application</div><div>Collection</div><div>Class</div><div>Optimal value known</div></div>` +
     index.collections.map(c => {
     const ref = c.references[0];
     const color = CLASS_COLORS[c.classes[0]] || "#64748b";
@@ -234,7 +235,7 @@ loadIndex().then(index => {
         <div class="a">${escapeHtml(ref ? `${ref.authors} (${ref.year})` : c.title)}</div></div>
       <div class="mono a" style="font-size:.8rem">${escapeHtml(c.name)}</div>
       <div>${c.classes.map(classBadge).join(" ")}</div>
-      <div class="cnt" title="${k} of ${c.n_instances} instances solved to optimality for all models and uncertainty sets">
+      <div class="cnt" title="${k} of ${c.n_instances} instances with a known optimal value for every model and uncertainty set (imported from the source publication or computed by an exact method; see the source of each value)">
         <div class="track"><div class="fill" style="width:${100 * k / c.n_instances}%;background:${color}"></div></div>
         <span class="num">${k} / ${c.n_instances}</span></div>
     </a>`;

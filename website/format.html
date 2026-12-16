@@ -113,6 +113,54 @@ model.mps</code></pre>
     <li>Without an AUX file, the problem is a <strong>static</strong> robust problem.</li>
   </ul>
 
+  <h2 id="definitions">Problem classes and definitions</h2>
+  <p>
+    Write \(x\) for the first-stage (leader) variables, \(y\) for the second-stage (recourse or follower)
+    variables listed in <code>stages.aux</code>, and \(u\) for the uncertain parameters. By
+    <code>uncertainty.par</code>, the objective coefficients \(c(u), d(u)\), the right-hand side \(b(u), h(u)\), and
+    the matrices \(A(u)\), \(T(u)\) (coefficients of \(x\) in second-stage constraints, the <em>technology
+    matrix</em>), and \(W(u)\) (coefficients of \(y\), the <em>recourse matrix</em>) are affine in \(u\). \(U(x)\) is the
+    uncertainty set; it equals a fixed set \(U\) unless the set is decision-dependent. \(X\) collects the
+    first-stage constraints, and \(Y\) the second-stage bounds and integrality, so recourse may be continuous or
+    discrete. With \(Y(x,u) = \{ y \in Y : T(u)x + W(u)y \ge h(u) \}\):
+  </p>
+  <ul>
+    <li><strong>Static:</strong> \(\inf_{x\in X} \sup_{u\in U(x)} c(u)^\top x\) subject to \(A(u)x \ge b(u)\) for all \(u \in U(x)\).</li>
+    <li><strong>Two-stage:</strong> \(\inf_{x\in X} \sup_{u\in U(x)} \big[ c(u)^\top x + \inf_{y \in Y(x,u)} d(u)^\top y \big]\).</li>
+    <li><strong>Wait-and-see follower:</strong> the inner infimum is taken over
+      \(S(x,u) = \arg\min \{ f^\top y : y \in Y(x,u) \}\), where \(f\) is the follower's objective of
+      <code>stages.aux</code>. Taking the infimum over \(S(x,u)\) means that ties are broken in favor of the leader
+      (<em>optimistic</em> setting).</li>
+  </ul>
+  <p>
+    By convention, \(\inf \emptyset = +\infty\): a first-stage decision \(x\) for which some scenario has no
+    feasible second stage is infeasible. Infima and suprema are used because they need not be attained, for
+    example with an empty \(Y(x,u)\) or with continuous sets. For a given instance, a minimum or maximum may be
+    used once attainment is established.
+  </p>
+  <p>
+    <strong>Objective sense.</strong> Every <code>model.mps</code> is a minimization problem. Maximization problems
+    of the source papers (e.g., knapsack profits) are stored with the negated objective. The reference values are
+    given in the sense of the files, so they are the negatives of the published values for these problems.
+  </p>
+  <p>
+    <strong>Reference values.</strong> An <em>instance</em> is a nominal data set; a <em>configuration</em> is an
+    instance with one model and one uncertainty set. A configuration has status <code>optimal</code> when an
+    optimal value is known: either reported as optimal in the source publication (imported) or computed by this
+    project with an exact method. The <code>source</code> field of each value tells which. Imported values were not
+    recomputed, except where the collection's notes say so. An instance counts as having a known optimal value only
+    if every one of its configurations does.
+  </p>
+  <p>
+    <strong>Complete recourse</strong> (the column of that name): the metadata <code>complete_recourse = true</code>
+    means that \(Y(x,u) \ne \emptyset\) for every \(x \in X\) and every \(u \in U(x)\). In stochastic programming,
+    this property is called <em>relatively complete recourse</em>; <em>complete recourse</em> in the strict sense
+    asks for a feasible second stage for every right-hand side, regardless of \(x\). The flag is set per model by
+    the collection's author, from the structure of the problem. It is never inferred from the files, and a zero
+    second-stage objective does not imply it either way: a feasibility second stage may or may not be always
+    feasible.
+  </p>
+
   <h2>Reading the files</h2>
   <p>
     The statistics shown on this website are computed by

@@ -555,6 +555,7 @@ def build_index(root: Path) -> dict:
                 sets.append((path, family, param, stats))
 
             inst_models = []
+            inst_results = []
             for model_dir in sorted(p for p in (inst_dir / "models").iterdir() if p.is_dir()):
                 stats = model_stats(model_dir)
                 model_name = model_dir.name
@@ -598,6 +599,10 @@ def build_index(root: Path) -> dict:
                             **{k: v for k, v in set_stats.items() if not k.startswith("_")},
                             **bk,
                         })
+                    for entry in set_entries:
+                        inst_results.append({"model": model_name, "set": entry["file"],
+                                             "objective": entry["objective"], "bound": entry["bound"],
+                                             "status": entry["status"], "source": entry["source"]})
                     if all(s == "optimal" for s in statuses):
                         status = "optimal"
                     elif all(s == "unknown" for s in statuses):
@@ -635,6 +640,7 @@ def build_index(root: Path) -> dict:
                      **{k: v for k, v in s.items() if not k.startswith("_")}}
                     for p, fam, par, s in sets
                 ],
+                "results": inst_results,
                 "files": sorted(str(p.relative_to(inst_dir)) for p in inst_dir.rglob("*") if p.is_file()),
             }
 
