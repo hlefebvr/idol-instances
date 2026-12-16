@@ -27,5 +27,5 @@ BOUNDS
  LI BND       y_1_0      0
  UI BND       y_1_0      1
  LO BND       z          0
- UP BND       z          200.207
+ UP BND       z          200.2066
 ENDATA

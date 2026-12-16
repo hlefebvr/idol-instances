@@ -9,39 +9,39 @@ ROWS
  L  invest_once_4
 COLUMNS
     MARKER    'MARKER'                 'INTORG'
-    x_0        OBJ        -5.00026
+    x_0        OBJ        -5.00026293835764
     x_0        invest_once_0 1
-    x_0        capacity   1.00005
-    x_1        OBJ        -0.503701
+    x_0        capacity   1.00005258767153
+    x_1        OBJ        -0.503700588879824
     x_1        invest_once_1 1
-    x_1        capacity   0.10074
-    x_2        OBJ        -6.99098
+    x_1        capacity   0.100740117775965
+    x_2        OBJ        -6.99098077737081
     x_2        invest_once_2 1
-    x_2        capacity   1.3982
-    x_3        OBJ        -9.92396
+    x_2        capacity   1.39819615547416
+    x_3        OBJ        -9.92396395708875
     x_3        invest_once_3 1
-    x_3        capacity   1.98479
-    x_4        OBJ        -2.67263
+    x_3        capacity   1.98479279141775
+    x_4        OBJ        -2.67262534223081
     x_4        invest_once_4 1
-    x_4        capacity   0.534525
-    y_0        OBJ        -4.00021
+    x_4        capacity   0.534525068446162
+    y_0        OBJ        -4.00021035068611
     y_0        invest_once_0 1
-    y_0        capacity   1.00005
-    y_1        OBJ        -0.40296
+    y_0        capacity   1.00005258767153
+    y_1        OBJ        -0.402960471103859
     y_1        invest_once_1 1
-    y_1        capacity   0.10074
-    y_2        OBJ        -5.59278
+    y_1        capacity   0.100740117775965
+    y_2        OBJ        -5.59278462189665
     y_2        invest_once_2 1
-    y_2        capacity   1.3982
-    y_3        OBJ        -7.93917
+    y_2        capacity   1.39819615547416
+    y_3        OBJ        -7.939171165671
     y_3        invest_once_3 1
-    y_3        capacity   1.98479
-    y_4        OBJ        -2.1381
+    y_3        capacity   1.98479279141775
+    y_4        OBJ        -2.13810027378465
     y_4        invest_once_4 1
-    y_4        capacity   0.534525
+    y_4        capacity   0.534525068446162
     MARKER    'MARKER'                 'INTEND'
 RHS
-    RHS       capacity   12.5458
+    RHS       capacity   12.5457668019639
     RHS       invest_once_0 1
     RHS       invest_once_1 1
     RHS       invest_once_2 1

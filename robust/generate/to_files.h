@@ -4,7 +4,7 @@
 // Helpers shared by all generators to write a robust instance in idol's file format.
 //
 // A model folder contains:
-//   - model.mps        the deterministic model (written by idol)
+//   - model.mps        the deterministic model (free MPS, full precision)
 //   - stages.aux       the second-stage (or follower) variables and constraints, with the
 //                      follower objective (two-stage: all zeros; wait-and-see: non-zero)
 //                      — omitted for static robust problems
@@ -46,20 +46,88 @@ namespace idol_instances {
         return ss.str();
     }
 
-    // Runs idol's MPS writer from inside the destination folder so that the NAME field of the
-    // MPS file is the plain stem (e.g. "model") rather than an absolute path.
+    // Free MPS writer. It follows idol's MpsWriter (same layout, same order of rows and columns) but
+    //   - writes every number with `precision` significant digits (idol uses the stream default, 6),
+    //   - writes FR / MI bounds for free variables and variables without lower bound (idol omits
+    //     them, which makes readers fall back to the MPS default lower bound 0).
+    // The NAME field is the plain stem (e.g. "model").
     inline void write_mps(const idol::Model& t_model, const std::filesystem::path& t_folder, const std::string& t_stem) {
-        const auto folder = std::filesystem::absolute(t_folder);
-        std::filesystem::create_directories(folder);
-        const auto cwd = std::filesystem::current_path();
-        std::filesystem::current_path(folder);
-        try {
-            idol::write_to_file(t_model, t_stem);
-        } catch (...) {
-            std::filesystem::current_path(cwd);
-            throw;
+        std::filesystem::create_directories(t_folder);
+        std::ofstream file(t_folder / (t_stem + ".mps"));
+        if (!file) {
+            throw std::runtime_error("Could not create " + (t_folder / (t_stem + ".mps")).string());
         }
-        std::filesystem::current_path(cwd);
+        const auto num = [](double t_value) { return format_number(t_value); };
+
+        file << std::left;
+        file << "NAME " << t_stem << "\n";
+        file << "ROWS\n";
+        file << " N  OBJ\n";
+        for (const auto& ctr : t_model.ctrs()) {
+            switch (t_model.get_ctr_type(ctr)) {
+                case idol::LessOrEqual: file << " L  "; break;
+                case idol::GreaterOrEqual: file << " G  "; break;
+                case idol::Equal: file << " E  "; break;
+                default: throw std::runtime_error("Unexpected constraint type.");
+            }
+            file << ctr.name() << '\n';
+        }
+
+        file << "COLUMNS\n";
+        const auto add_entry = [&](const std::string& t_var_name, const std::string& t_ctr_name, double t_value) {
+            file << "    " << std::setw(10) << t_var_name << ' ' << std::setw(10) << t_ctr_name << ' ' << num(t_value) << '\n';
+        };
+        const auto add_column = [&](const idol::Var& t_var) {
+            add_entry(t_var.name(), "OBJ", t_model.get_var_obj(t_var));
+            for (const auto& [ctr, constant] : t_model.get_var_column(t_var)) {
+                add_entry(t_var.name(), ctr.name(), constant);
+            }
+        };
+        const double obj_constant = t_model.get_obj_expr().affine().constant();
+        const bool has_obj_constant = !idol::is_zero(obj_constant, idol::Tolerance::Sparsity);
+        if (has_obj_constant) {
+            add_entry("__constant", "OBJ", 1);
+        }
+        for (const auto& var : t_model.vars()) {
+            if (t_model.get_var_type(var) == idol::Continuous) { add_column(var); }
+        }
+        bool has_integers = false;
+        for (const auto& var : t_model.vars()) {
+            if (t_model.get_var_type(var) == idol::Continuous) { continue; }
+            if (!has_integers) { file << "    MARKER    'MARKER'                 'INTORG'\n"; has_integers = true; }
+            add_column(var);
+        }
+        if (has_integers) {
+            file << "    MARKER    'MARKER'                 'INTEND'\n";
+        }
+
+        file << "RHS\n";
+        for (const auto& ctr : t_model.ctrs()) {
+            file << "    RHS       " << std::setw(10) << ctr.name() << ' ' << num(t_model.get_ctr_rhs(ctr)) << '\n';
+        }
+
+        file << "BOUNDS\n";
+        if (has_obj_constant) {
+            file << " FX BND       " << std::setw(10) << "__constant" << ' ' << num(obj_constant) << '\n';
+        }
+        for (const auto& var : t_model.vars()) {
+            const double lb = t_model.get_var_lb(var);
+            const double ub = t_model.get_var_ub(var);
+            const bool is_continuous = t_model.get_var_type(var) == idol::Continuous;
+            if (idol::is_neg_inf(lb) && idol::is_pos_inf(ub)) {
+                file << " FR BND       " << std::setw(10) << var.name() << '\n';
+                continue;
+            }
+            if (idol::is_neg_inf(lb)) {
+                file << " MI BND       " << std::setw(10) << var.name() << '\n';
+            } else {
+                file << " L" << (is_continuous ? 'O' : 'I') << " BND       " << std::setw(10) << var.name() << ' ' << num(lb) << '\n';
+            }
+            if (!idol::is_pos_inf(ub)) {
+                file << " U" << (is_continuous ? 'P' : 'I') << " BND       " << std::setw(10) << var.name() << ' ' << num(ub) << '\n';
+            }
+        }
+        file << "ENDATA\n";
     }
 
     inline void write_par(const idol::Robust::Description& t_description, const std::filesystem::path& t_file) {

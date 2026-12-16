@@ -377,5 +377,5 @@ BOUNDS
  LI BND       y_8_7      0
  UI BND       y_8_7      1
  LO BND       z          0
- UP BND       z          3785.12
+ UP BND       z          3785.122
 ENDATA
