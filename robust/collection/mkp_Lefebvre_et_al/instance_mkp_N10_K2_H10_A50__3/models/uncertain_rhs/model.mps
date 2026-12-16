@@ -3,431 +3,431 @@ ROWS
  N  OBJ
  E  assignment_0
  E  assignment_1
- L  c_6514
- L  c_6515
- L  c_6516
- L  c_6517
- L  c_6518
- L  c_6519
- L  c_6520
- L  c_6521
- L  c_6522
- L  c_6523
- L  c_6524
- L  c_6525
- L  c_6526
- L  c_6527
- L  c_6528
- L  c_6529
- L  c_6530
- L  c_6531
- L  c_6532
- L  c_6533
- L  c_6534
- L  c_6535
- L  c_6536
- L  c_6537
- L  c_6538
- L  c_6539
- L  c_6540
- L  c_6541
- L  c_6542
- L  c_6543
- G  c_6544
- G  c_6545
- G  c_6546
- G  c_6547
- G  c_6548
- G  c_6549
- G  c_6550
- G  c_6551
- G  c_6552
- G  c_6553
- G  c_6554
- G  c_6555
- G  c_6556
- G  c_6557
- G  c_6558
- G  c_6559
- G  c_6560
- G  c_6561
- G  c_6562
- G  c_6563
+ E  assignment_2
+ E  assignment_3
+ E  assignment_4
+ E  assignment_5
+ E  assignment_6
+ E  assignment_7
+ E  assignment_8
+ E  assignment_9
+ L  c_6805
+ L  c_6806
+ L  c_6807
+ L  c_6808
+ L  c_6809
+ L  c_6810
+ L  c_6811
+ L  c_6812
+ L  c_6813
+ L  c_6814
+ L  c_6815
+ L  c_6816
+ L  c_6817
+ L  c_6818
+ L  c_6819
+ L  c_6820
+ L  c_6821
+ L  c_6822
+ L  c_6823
+ L  c_6824
+ L  c_6825
+ L  c_6826
+ L  c_6827
+ L  c_6828
+ L  c_6829
+ L  c_6830
+ L  c_6831
+ L  c_6832
+ L  c_6833
+ L  c_6834
+ L  c_6835
+ L  c_6836
+ L  c_6837
+ L  c_6838
+ L  c_6839
+ L  c_6840
+ L  c_6841
+ L  c_6842
+ L  c_6843
+ L  c_6844
+ L  c_6845
+ L  c_6846
 COLUMNS
     MARKER    'MARKER'                 'INTORG'
     x_0_0      OBJ        0
-    x_0_0      c_6524     -1
+    x_0_0      c_6807     -1
     x_0_0      assignment_0 1
     x_0_1      OBJ        0
-    x_0_1      c_6525     -1
+    x_0_1      c_6808     -1
     x_0_1      assignment_0 1
-    x_0_2      OBJ        0
-    x_0_2      c_6526     -1
-    x_0_2      assignment_0 1
-    x_0_3      OBJ        0
-    x_0_3      c_6527     -1
-    x_0_3      assignment_0 1
-    x_0_4      OBJ        0
-    x_0_4      c_6528     -1
-    x_0_4      assignment_0 1
-    x_0_5      OBJ        0
-    x_0_5      c_6529     -1
-    x_0_5      assignment_0 1
-    x_0_6      OBJ        0
-    x_0_6      c_6530     -1
-    x_0_6      assignment_0 1
-    x_0_7      OBJ        0
-    x_0_7      c_6531     -1
-    x_0_7      assignment_0 1
-    x_0_8      OBJ        0
-    x_0_8      c_6532     -1
-    x_0_8      assignment_0 1
-    x_0_9      OBJ        0
-    x_0_9      c_6533     -1
-    x_0_9      assignment_0 1
     x_1_0      OBJ        0
-    x_1_0      c_6534     -1
+    x_1_0      c_6809     -1
     x_1_0      assignment_1 1
     x_1_1      OBJ        0
-    x_1_1      c_6535     -1
+    x_1_1      c_6810     -1
     x_1_1      assignment_1 1
-    x_1_2      OBJ        0
-    x_1_2      c_6536     -1
-    x_1_2      assignment_1 1
-    x_1_3      OBJ        0
-    x_1_3      c_6537     -1
-    x_1_3      assignment_1 1
-    x_1_4      OBJ        0
-    x_1_4      c_6538     -1
-    x_1_4      assignment_1 1
-    x_1_5      OBJ        0
-    x_1_5      c_6539     -1
-    x_1_5      assignment_1 1
-    x_1_6      OBJ        0
-    x_1_6      c_6540     -1
-    x_1_6      assignment_1 1
-    x_1_7      OBJ        0
-    x_1_7      c_6541     -1
-    x_1_7      assignment_1 1
-    x_1_8      OBJ        0
-    x_1_8      c_6542     -1
-    x_1_8      assignment_1 1
-    x_1_9      OBJ        0
-    x_1_9      c_6543     -1
-    x_1_9      assignment_1 1
-    y_0_0      OBJ        -276
-    y_0_0      c_6544     -1
-    y_0_0      c_6524     1
-    y_0_0      c_6514     282
-    y_0_1      OBJ        -276
-    y_0_1      c_6545     -1
-    y_0_1      c_6525     1
-    y_0_1      c_6515     282
-    y_0_2      OBJ        -276
-    y_0_2      c_6546     -1
-    y_0_2      c_6526     1
-    y_0_2      c_6516     282
-    y_0_3      OBJ        -276
-    y_0_3      c_6547     -1
-    y_0_3      c_6527     1
-    y_0_3      c_6517     282
-    y_0_4      OBJ        -276
-    y_0_4      c_6548     -1
-    y_0_4      c_6528     1
-    y_0_4      c_6518     282
-    y_0_5      OBJ        -276
-    y_0_5      c_6549     -1
-    y_0_5      c_6529     1
-    y_0_5      c_6519     282
-    y_0_6      OBJ        -276
-    y_0_6      c_6550     -1
-    y_0_6      c_6530     1
-    y_0_6      c_6520     282
-    y_0_7      OBJ        -276
-    y_0_7      c_6551     -1
-    y_0_7      c_6531     1
-    y_0_7      c_6521     282
-    y_0_8      OBJ        -276
-    y_0_8      c_6552     -1
-    y_0_8      c_6532     1
-    y_0_8      c_6522     282
-    y_0_9      OBJ        -276
-    y_0_9      c_6553     -1
-    y_0_9      c_6533     1
-    y_0_9      c_6523     282
-    y_1_0      OBJ        -841
-    y_1_0      c_6554     -1
-    y_1_0      c_6534     1
-    y_1_0      c_6514     896
-    y_1_1      OBJ        -841
-    y_1_1      c_6555     -1
-    y_1_1      c_6535     1
-    y_1_1      c_6515     896
-    y_1_2      OBJ        -841
-    y_1_2      c_6556     -1
-    y_1_2      c_6536     1
-    y_1_2      c_6516     896
-    y_1_3      OBJ        -841
-    y_1_3      c_6557     -1
-    y_1_3      c_6537     1
-    y_1_3      c_6517     896
-    y_1_4      OBJ        -841
-    y_1_4      c_6558     -1
-    y_1_4      c_6538     1
-    y_1_4      c_6518     896
-    y_1_5      OBJ        -841
-    y_1_5      c_6559     -1
-    y_1_5      c_6539     1
-    y_1_5      c_6519     896
-    y_1_6      OBJ        -841
-    y_1_6      c_6560     -1
-    y_1_6      c_6540     1
-    y_1_6      c_6520     896
-    y_1_7      OBJ        -841
-    y_1_7      c_6561     -1
-    y_1_7      c_6541     1
-    y_1_7      c_6521     896
-    y_1_8      OBJ        -841
-    y_1_8      c_6562     -1
-    y_1_8      c_6542     1
-    y_1_8      c_6522     896
-    y_1_9      OBJ        -841
-    y_1_9      c_6563     -1
-    y_1_9      c_6543     1
-    y_1_9      c_6523     896
+    x_2_0      OBJ        0
+    x_2_0      c_6811     -1
+    x_2_0      assignment_2 1
+    x_2_1      OBJ        0
+    x_2_1      c_6812     -1
+    x_2_1      assignment_2 1
+    x_3_0      OBJ        0
+    x_3_0      c_6813     -1
+    x_3_0      assignment_3 1
+    x_3_1      OBJ        0
+    x_3_1      c_6814     -1
+    x_3_1      assignment_3 1
+    x_4_0      OBJ        0
+    x_4_0      c_6815     -1
+    x_4_0      assignment_4 1
+    x_4_1      OBJ        0
+    x_4_1      c_6816     -1
+    x_4_1      assignment_4 1
+    x_5_0      OBJ        0
+    x_5_0      c_6817     -1
+    x_5_0      assignment_5 1
+    x_5_1      OBJ        0
+    x_5_1      c_6818     -1
+    x_5_1      assignment_5 1
+    x_6_0      OBJ        0
+    x_6_0      c_6819     -1
+    x_6_0      assignment_6 1
+    x_6_1      OBJ        0
+    x_6_1      c_6820     -1
+    x_6_1      assignment_6 1
+    x_7_0      OBJ        0
+    x_7_0      c_6821     -1
+    x_7_0      assignment_7 1
+    x_7_1      OBJ        0
+    x_7_1      c_6822     -1
+    x_7_1      assignment_7 1
+    x_8_0      OBJ        0
+    x_8_0      c_6823     -1
+    x_8_0      assignment_8 1
+    x_8_1      OBJ        0
+    x_8_1      c_6824     -1
+    x_8_1      assignment_8 1
+    x_9_0      OBJ        0
+    x_9_0      c_6825     -1
+    x_9_0      assignment_9 1
+    x_9_1      OBJ        0
+    x_9_1      c_6826     -1
+    x_9_1      assignment_9 1
+    y_0_0      OBJ        -797
+    y_0_0      c_6827     1
+    y_0_0      c_6807     1
+    y_0_0      c_6805     296
+    y_0_1      OBJ        -797
+    y_0_1      c_6828     1
+    y_0_1      c_6808     1
+    y_0_1      c_6806     296
+    y_1_0      OBJ        -41
+    y_1_0      c_6829     1
+    y_1_0      c_6809     1
+    y_1_0      c_6805     478
+    y_1_1      OBJ        -41
+    y_1_1      c_6830     1
+    y_1_1      c_6810     1
+    y_1_1      c_6806     478
+    y_2_0      OBJ        -771
+    y_2_0      c_6831     1
+    y_2_0      c_6811     1
+    y_2_0      c_6805     276
+    y_2_1      OBJ        -771
+    y_2_1      c_6832     1
+    y_2_1      c_6812     1
+    y_2_1      c_6806     276
+    y_3_0      OBJ        -654
+    y_3_0      c_6833     1
+    y_3_0      c_6813     1
+    y_3_0      c_6805     841
+    y_3_1      OBJ        -654
+    y_3_1      c_6834     1
+    y_3_1      c_6814     1
+    y_3_1      c_6806     841
+    y_4_0      OBJ        -269
+    y_4_0      c_6835     1
+    y_4_0      c_6815     1
+    y_4_0      c_6805     455
+    y_4_1      OBJ        -269
+    y_4_1      c_6836     1
+    y_4_1      c_6816     1
+    y_4_1      c_6806     455
+    y_5_0      OBJ        -210
+    y_5_0      c_6837     1
+    y_5_0      c_6817     1
+    y_5_0      c_6805     413
+    y_5_1      OBJ        -210
+    y_5_1      c_6838     1
+    y_5_1      c_6818     1
+    y_5_1      c_6806     413
+    y_6_0      OBJ        -947
+    y_6_0      c_6839     1
+    y_6_0      c_6819     1
+    y_6_0      c_6805     734
+    y_6_1      OBJ        -947
+    y_6_1      c_6840     1
+    y_6_1      c_6820     1
+    y_6_1      c_6806     734
+    y_7_0      OBJ        -520
+    y_7_0      c_6841     1
+    y_7_0      c_6821     1
+    y_7_0      c_6805     689
+    y_7_1      OBJ        -520
+    y_7_1      c_6842     1
+    y_7_1      c_6822     1
+    y_7_1      c_6806     689
+    y_8_0      OBJ        -848
+    y_8_0      c_6843     1
+    y_8_0      c_6823     1
+    y_8_0      c_6805     360
+    y_8_1      OBJ        -848
+    y_8_1      c_6844     1
+    y_8_1      c_6824     1
+    y_8_1      c_6806     360
+    y_9_0      OBJ        -816
+    y_9_0      c_6845     1
+    y_9_0      c_6825     1
+    y_9_0      c_6805     151
+    y_9_1      OBJ        -816
+    y_9_1      c_6846     1
+    y_9_1      c_6826     1
+    y_9_1      c_6806     151
     z_0_0      OBJ        0
-    z_0_0      c_6544     1
-    z_0_0      c_6514     654
+    z_0_0      c_6827     -1
+    z_0_0      c_6805     320
     z_0_1      OBJ        0
-    z_0_1      c_6545     1
-    z_0_1      c_6515     654
-    z_0_2      OBJ        0
-    z_0_2      c_6546     1
-    z_0_2      c_6516     654
-    z_0_3      OBJ        0
-    z_0_3      c_6547     1
-    z_0_3      c_6517     654
-    z_0_4      OBJ        0
-    z_0_4      c_6548     1
-    z_0_4      c_6518     654
-    z_0_5      OBJ        0
-    z_0_5      c_6549     1
-    z_0_5      c_6519     654
-    z_0_6      OBJ        0
-    z_0_6      c_6550     1
-    z_0_6      c_6520     654
-    z_0_7      OBJ        0
-    z_0_7      c_6551     1
-    z_0_7      c_6521     654
-    z_0_8      OBJ        0
-    z_0_8      c_6552     1
-    z_0_8      c_6522     654
-    z_0_9      OBJ        0
-    z_0_9      c_6553     1
-    z_0_9      c_6523     654
+    z_0_1      c_6828     -1
+    z_0_1      c_6806     320
     z_1_0      OBJ        0
-    z_1_0      c_6554     1
-    z_1_0      c_6514     269
+    z_1_0      c_6829     -1
+    z_1_0      c_6805     501
     z_1_1      OBJ        0
-    z_1_1      c_6555     1
-    z_1_1      c_6515     269
-    z_1_2      OBJ        0
-    z_1_2      c_6556     1
-    z_1_2      c_6516     269
-    z_1_3      OBJ        0
-    z_1_3      c_6557     1
-    z_1_3      c_6517     269
-    z_1_4      OBJ        0
-    z_1_4      c_6558     1
-    z_1_4      c_6518     269
-    z_1_5      OBJ        0
-    z_1_5      c_6559     1
-    z_1_5      c_6519     269
-    z_1_6      OBJ        0
-    z_1_6      c_6560     1
-    z_1_6      c_6520     269
-    z_1_7      OBJ        0
-    z_1_7      c_6561     1
-    z_1_7      c_6521     269
-    z_1_8      OBJ        0
-    z_1_8      c_6562     1
-    z_1_8      c_6522     269
-    z_1_9      OBJ        0
-    z_1_9      c_6563     1
-    z_1_9      c_6523     269
+    z_1_1      c_6830     -1
+    z_1_1      c_6806     501
+    z_2_0      OBJ        0
+    z_2_0      c_6831     -1
+    z_2_0      c_6805     282
+    z_2_1      OBJ        0
+    z_2_1      c_6832     -1
+    z_2_1      c_6806     282
+    z_3_0      OBJ        0
+    z_3_0      c_6833     -1
+    z_3_0      c_6805     896
+    z_3_1      OBJ        0
+    z_3_1      c_6834     -1
+    z_3_1      c_6806     896
+    z_4_0      OBJ        0
+    z_4_0      c_6835     -1
+    z_4_0      c_6805     466
+    z_4_1      OBJ        0
+    z_4_1      c_6836     -1
+    z_4_1      c_6806     466
+    z_5_0      OBJ        0
+    z_5_0      c_6837     -1
+    z_5_0      c_6805     449
+    z_5_1      OBJ        0
+    z_5_1      c_6838     -1
+    z_5_1      c_6806     449
+    z_6_0      OBJ        0
+    z_6_0      c_6839     -1
+    z_6_0      c_6805     792
+    z_6_1      OBJ        0
+    z_6_1      c_6840     -1
+    z_6_1      c_6806     792
+    z_7_0      OBJ        0
+    z_7_0      c_6841     -1
+    z_7_0      c_6805     699
+    z_7_1      OBJ        0
+    z_7_1      c_6842     -1
+    z_7_1      c_6806     699
+    z_8_0      OBJ        0
+    z_8_0      c_6843     -1
+    z_8_0      c_6805     391
+    z_8_1      OBJ        0
+    z_8_1      c_6844     -1
+    z_8_1      c_6806     391
+    z_9_0      OBJ        0
+    z_9_0      c_6845     -1
+    z_9_0      c_6805     157
+    z_9_1      OBJ        0
+    z_9_1      c_6846     -1
+    z_9_1      c_6806     157
     MARKER    'MARKER'                 'INTEND'
 RHS
     RHS       assignment_0 1
     RHS       assignment_1 1
-    RHS       c_6514     2
-    RHS       c_6515     2346
-    RHS       c_6516     2346
-    RHS       c_6517     797
-    RHS       c_6518     296
-    RHS       c_6519     320
-    RHS       c_6520     41
-    RHS       c_6521     478
-    RHS       c_6522     501
-    RHS       c_6523     771
-    RHS       c_6524     -0
-    RHS       c_6525     -0
-    RHS       c_6526     -0
-    RHS       c_6527     -0
-    RHS       c_6528     -0
-    RHS       c_6529     -0
-    RHS       c_6530     -0
-    RHS       c_6531     -0
-    RHS       c_6532     -0
-    RHS       c_6533     -0
-    RHS       c_6534     -0
-    RHS       c_6535     -0
-    RHS       c_6536     -0
-    RHS       c_6537     -0
-    RHS       c_6538     -0
-    RHS       c_6539     -0
-    RHS       c_6540     -0
-    RHS       c_6541     -0
-    RHS       c_6542     -0
-    RHS       c_6543     -0
-    RHS       c_6544     -1
-    RHS       c_6545     -1
-    RHS       c_6546     -1
-    RHS       c_6547     -1
-    RHS       c_6548     -1
-    RHS       c_6549     -1
-    RHS       c_6550     -1
-    RHS       c_6551     -1
-    RHS       c_6552     -1
-    RHS       c_6553     -1
-    RHS       c_6554     -1
-    RHS       c_6555     -1
-    RHS       c_6556     -1
-    RHS       c_6557     -1
-    RHS       c_6558     -1
-    RHS       c_6559     -1
-    RHS       c_6560     -1
-    RHS       c_6561     -1
-    RHS       c_6562     -1
-    RHS       c_6563     -1
+    RHS       assignment_2 1
+    RHS       assignment_3 1
+    RHS       assignment_4 1
+    RHS       assignment_5 1
+    RHS       assignment_6 1
+    RHS       assignment_7 1
+    RHS       assignment_8 1
+    RHS       assignment_9 1
+    RHS       c_6805     2346
+    RHS       c_6806     2346
+    RHS       c_6807     -0
+    RHS       c_6808     -0
+    RHS       c_6809     -0
+    RHS       c_6810     -0
+    RHS       c_6811     -0
+    RHS       c_6812     -0
+    RHS       c_6813     -0
+    RHS       c_6814     -0
+    RHS       c_6815     -0
+    RHS       c_6816     -0
+    RHS       c_6817     -0
+    RHS       c_6818     -0
+    RHS       c_6819     -0
+    RHS       c_6820     -0
+    RHS       c_6821     -0
+    RHS       c_6822     -0
+    RHS       c_6823     -0
+    RHS       c_6824     -0
+    RHS       c_6825     -0
+    RHS       c_6826     -0
+    RHS       c_6827     1
+    RHS       c_6828     1
+    RHS       c_6829     1
+    RHS       c_6830     1
+    RHS       c_6831     1
+    RHS       c_6832     1
+    RHS       c_6833     1
+    RHS       c_6834     1
+    RHS       c_6835     1
+    RHS       c_6836     1
+    RHS       c_6837     1
+    RHS       c_6838     1
+    RHS       c_6839     1
+    RHS       c_6840     1
+    RHS       c_6841     1
+    RHS       c_6842     1
+    RHS       c_6843     1
+    RHS       c_6844     1
+    RHS       c_6845     1
+    RHS       c_6846     1
 BOUNDS
  LI BND       x_0_0      0
  UI BND       x_0_0      1
  LI BND       x_0_1      0
  UI BND       x_0_1      1
- LI BND       x_0_2      0
- UI BND       x_0_2      1
- LI BND       x_0_3      0
- UI BND       x_0_3      1
- LI BND       x_0_4      0
- UI BND       x_0_4      1
- LI BND       x_0_5      0
- UI BND       x_0_5      1
- LI BND       x_0_6      0
- UI BND       x_0_6      1
- LI BND       x_0_7      0
- UI BND       x_0_7      1
- LI BND       x_0_8      0
- UI BND       x_0_8      1
- LI BND       x_0_9      0
- UI BND       x_0_9      1
  LI BND       x_1_0      0
  UI BND       x_1_0      1
  LI BND       x_1_1      0
  UI BND       x_1_1      1
- LI BND       x_1_2      0
- UI BND       x_1_2      1
- LI BND       x_1_3      0
- UI BND       x_1_3      1
- LI BND       x_1_4      0
- UI BND       x_1_4      1
- LI BND       x_1_5      0
- UI BND       x_1_5      1
- LI BND       x_1_6      0
- UI BND       x_1_6      1
- LI BND       x_1_7      0
- UI BND       x_1_7      1
- LI BND       x_1_8      0
- UI BND       x_1_8      1
- LI BND       x_1_9      0
- UI BND       x_1_9      1
+ LI BND       x_2_0      0
+ UI BND       x_2_0      1
+ LI BND       x_2_1      0
+ UI BND       x_2_1      1
+ LI BND       x_3_0      0
+ UI BND       x_3_0      1
+ LI BND       x_3_1      0
+ UI BND       x_3_1      1
+ LI BND       x_4_0      0
+ UI BND       x_4_0      1
+ LI BND       x_4_1      0
+ UI BND       x_4_1      1
+ LI BND       x_5_0      0
+ UI BND       x_5_0      1
+ LI BND       x_5_1      0
+ UI BND       x_5_1      1
+ LI BND       x_6_0      0
+ UI BND       x_6_0      1
+ LI BND       x_6_1      0
+ UI BND       x_6_1      1
+ LI BND       x_7_0      0
+ UI BND       x_7_0      1
+ LI BND       x_7_1      0
+ UI BND       x_7_1      1
+ LI BND       x_8_0      0
+ UI BND       x_8_0      1
+ LI BND       x_8_1      0
+ UI BND       x_8_1      1
+ LI BND       x_9_0      0
+ UI BND       x_9_0      1
+ LI BND       x_9_1      0
+ UI BND       x_9_1      1
  LI BND       y_0_0      0
  UI BND       y_0_0      1
  LI BND       y_0_1      0
  UI BND       y_0_1      1
- LI BND       y_0_2      0
- UI BND       y_0_2      1
- LI BND       y_0_3      0
- UI BND       y_0_3      1
- LI BND       y_0_4      0
- UI BND       y_0_4      1
- LI BND       y_0_5      0
- UI BND       y_0_5      1
- LI BND       y_0_6      0
- UI BND       y_0_6      1
- LI BND       y_0_7      0
- UI BND       y_0_7      1
- LI BND       y_0_8      0
- UI BND       y_0_8      1
- LI BND       y_0_9      0
- UI BND       y_0_9      1
  LI BND       y_1_0      0
  UI BND       y_1_0      1
  LI BND       y_1_1      0
  UI BND       y_1_1      1
- LI BND       y_1_2      0
- UI BND       y_1_2      1
- LI BND       y_1_3      0
- UI BND       y_1_3      1
- LI BND       y_1_4      0
- UI BND       y_1_4      1
- LI BND       y_1_5      0
- UI BND       y_1_5      1
- LI BND       y_1_6      0
- UI BND       y_1_6      1
- LI BND       y_1_7      0
- UI BND       y_1_7      1
- LI BND       y_1_8      0
- UI BND       y_1_8      1
- LI BND       y_1_9      0
- UI BND       y_1_9      1
+ LI BND       y_2_0      0
+ UI BND       y_2_0      1
+ LI BND       y_2_1      0
+ UI BND       y_2_1      1
+ LI BND       y_3_0      0
+ UI BND       y_3_0      1
+ LI BND       y_3_1      0
+ UI BND       y_3_1      1
+ LI BND       y_4_0      0
+ UI BND       y_4_0      1
+ LI BND       y_4_1      0
+ UI BND       y_4_1      1
+ LI BND       y_5_0      0
+ UI BND       y_5_0      1
+ LI BND       y_5_1      0
+ UI BND       y_5_1      1
+ LI BND       y_6_0      0
+ UI BND       y_6_0      1
+ LI BND       y_6_1      0
+ UI BND       y_6_1      1
+ LI BND       y_7_0      0
+ UI BND       y_7_0      1
+ LI BND       y_7_1      0
+ UI BND       y_7_1      1
+ LI BND       y_8_0      0
+ UI BND       y_8_0      1
+ LI BND       y_8_1      0
+ UI BND       y_8_1      1
+ LI BND       y_9_0      0
+ UI BND       y_9_0      1
+ LI BND       y_9_1      0
+ UI BND       y_9_1      1
  LI BND       z_0_0      0
  UI BND       z_0_0      1
  LI BND       z_0_1      0
  UI BND       z_0_1      1
- LI BND       z_0_2      0
- UI BND       z_0_2      1
- LI BND       z_0_3      0
- UI BND       z_0_3      1
- LI BND       z_0_4      0
- UI BND       z_0_4      1
- LI BND       z_0_5      0
- UI BND       z_0_5      1
- LI BND       z_0_6      0
- UI BND       z_0_6      1
- LI BND       z_0_7      0
- UI BND       z_0_7      1
- LI BND       z_0_8      0
- UI BND       z_0_8      1
- LI BND       z_0_9      0
- UI BND       z_0_9      1
  LI BND       z_1_0      0
  UI BND       z_1_0      1
  LI BND       z_1_1      0
  UI BND       z_1_1      1
- LI BND       z_1_2      0
- UI BND       z_1_2      1
- LI BND       z_1_3      0
- UI BND       z_1_3      1
- LI BND       z_1_4      0
- UI BND       z_1_4      1
- LI BND       z_1_5      0
- UI BND       z_1_5      1
- LI BND       z_1_6      0
- UI BND       z_1_6      1
- LI BND       z_1_7      0
- UI BND       z_1_7      1
- LI BND       z_1_8      0
- UI BND       z_1_8      1
- LI BND       z_1_9      0
- UI BND       z_1_9      1
+ LI BND       z_2_0      0
+ UI BND       z_2_0      1
+ LI BND       z_2_1      0
+ UI BND       z_2_1      1
+ LI BND       z_3_0      0
+ UI BND       z_3_0      1
+ LI BND       z_3_1      0
+ UI BND       z_3_1      1
+ LI BND       z_4_0      0
+ UI BND       z_4_0      1
+ LI BND       z_4_1      0
+ UI BND       z_4_1      1
+ LI BND       z_5_0      0
+ UI BND       z_5_0      1
+ LI BND       z_5_1      0
+ UI BND       z_5_1      1
+ LI BND       z_6_0      0
+ UI BND       z_6_0      1
+ LI BND       z_6_1      0
+ UI BND       z_6_1      1
+ LI BND       z_7_0      0
+ UI BND       z_7_0      1
+ LI BND       z_7_1      0
+ UI BND       z_7_1      1
+ LI BND       z_8_0      0
+ UI BND       z_8_0      1
+ LI BND       z_8_1      0
+ UI BND       z_8_1      1
+ LI BND       z_9_0      0
+ UI BND       z_9_0      1
+ LI BND       z_9_1      0
+ UI BND       z_9_1      1
 ENDATA

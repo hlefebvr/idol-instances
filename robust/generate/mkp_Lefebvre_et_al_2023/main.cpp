@@ -22,7 +22,9 @@ Instance read_instance(const std::string& t_file) {
     }
 
     Instance inst;
-    file >> inst.n_knapsacks >> inst.n_items;
+    unsigned int n_devs;
+    file >> inst.n_items >> inst.n_knapsacks >> n_devs;
+    assert(n_devs == 2);
     inst.capacity.resize(inst.n_knapsacks);
 
     for (int k = 0; k < inst.n_knapsacks; ++k) {
@@ -87,8 +89,12 @@ build_uncertain_rhs_model(Env& t_env, const Instance& t_instance) {
 
     for (auto j : Range(t_instance.n_items)) {
         for (auto k : Range(t_instance.n_knapsacks)) {
+            /*
             const auto c = model.add_ctr(z[j][k] >= y[j][k] - 1); // z[j][k] >= y[j][k] + u[j] - 1
             robust_description.set_uncertain_rhs(c, u[j]);
+            */
+            const auto c = model.add_ctr(y[j][k] - z[j][k]<=  1); // 1 - u[j]  >= y[j][k] - z[j][k]
+            robust_description.set_uncertain_rhs(c, -u[j]);
         }
     }
 
