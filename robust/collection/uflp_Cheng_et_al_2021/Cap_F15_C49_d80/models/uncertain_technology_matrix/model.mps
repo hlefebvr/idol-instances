@@ -1,4 +1,4 @@
-NAME /Users/henri/Research/solvers/instances/idol-instances/robust/collection/uflp_Cheng_et_al_2021/Cap_F15_C49_d80/models/uncertain_technology_matrix/
+NAME model
 ROWS
  N  OBJ
  G  demand_0
@@ -786,7 +786,6 @@ ROWS
  L  activation_14_47
  L  activation_14_48
 COLUMNS
-    __constant OBJ        1
     y_0_0      OBJ        0
     y_0_0      activation_0_0 1
     y_0_0      demand_0   1
@@ -4628,7 +4627,6 @@ RHS
     RHS       activation_14_47 -0
     RHS       activation_14_48 -0
 BOUNDS
- FX BND       __constant 0
  LI BND       x_0        0
  UI BND       x_0        1
  LI BND       x_1        0

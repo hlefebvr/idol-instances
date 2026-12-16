@@ -1,4 +1,4 @@
-NAME /Users/henri/Research/solvers/instances/idol-instances/robust/collection/kp_Arslan_et_al_2021/RKP_UN_n60_R1000_H100_h80_dev0.1_d1/models/uncertain_obj/
+NAME model
 ROWS
  N  OBJ
  L  capacity

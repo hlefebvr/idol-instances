@@ -199,7 +199,10 @@ int main(int t_argc, const char** t_argv) {
         if (entry.path().extension() != ".txt") { continue; }
 
         const auto instance      = read_instance(entry.path().string());
-        const auto instance_name = entry.path().stem().string();
+        // instance_srp_I12_J3_T21__0 -> srp_I12_J3_T21_0
+        auto instance_name = entry.path().stem().string();
+        if (instance_name.starts_with("instance_")) { instance_name = instance_name.substr(9); }
+        if (const auto pos = instance_name.rfind("__"); pos != std::string::npos) { instance_name.replace(pos, 2, "_"); }
         const auto instance_folder = destination_folder + "/" + instance_name;
 
         to_files(build_uncertain_rhs_model(env, instance), instance_folder + "/models/uncertain_rhs/");

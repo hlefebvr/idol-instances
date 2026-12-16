@@ -1,4 +1,4 @@
-NAME /Users/henri/Research/solvers/instances/idol-instances/robust/collection/uflp_Cheng_et_al_2021/Cap_F25_C45_d80/models/uncertain_rhs/
+NAME model
 ROWS
  N  OBJ
  G  demand_0
@@ -2297,7 +2297,6 @@ ROWS
  L  disruption_24_43
  L  disruption_24_44
 COLUMNS
-    __constant OBJ        1
     y_0_0      OBJ        0
     y_0_0      disruption_0_0 1
     y_0_0      activation_0_0 1
@@ -10337,7 +10336,6 @@ RHS
     RHS       disruption_24_43 1
     RHS       disruption_24_44 1
 BOUNDS
- FX BND       __constant 0
  LI BND       x_0        0
  UI BND       x_0        1
  LI BND       x_1        0

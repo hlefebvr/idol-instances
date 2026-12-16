@@ -1,4 +1,4 @@
-NAME /Users/henri/Research/solvers/instances/idol-instances/robust/collection/cflp_Cheng_et_al_2021/Cap_F15_C45_d100/models/uncertain_rhs/
+NAME model
 ROWS
  N  OBJ
  G  demand_0

@@ -93,7 +93,7 @@ build_uncertain_technology_matrix_model(Env& t_env, const unsigned int t_n, std:
 
     // Interdiction constraints
     for (auto i : Range(t_n)) {
-        model.add_ctr(x[i] + y[i] <= 1);
+        model.add_ctr(x[i] + y[i] <= 1, "invest_once_" + std::to_string(i));
     }
 
     // Objective function (remember it is a maximization problem!)
@@ -139,10 +139,10 @@ int main(int t_argc, const char** t_argv) {
     for (unsigned int n = 5 ; n <= 30 ; n += 5) {
         for (unsigned int index = 0 ; index < 20 ; ++index) {
 
-            const auto& instance_name = "CapBud_N" + std::to_string(n) + "_" + std::to_string(index);
+            const auto& instance_name = "cbp_N" + std::to_string(n) + "_" + std::to_string(index);
             const auto instance_folder = destination_folder + "/" + instance_name;
 
-            to_files(build_uncertain_technology_matrix_model(env, n, engine), instance_folder + "/models/uncertain_technology_matrix/");
+            to_files(build_uncertain_technology_matrix_model(env, n, engine), instance_folder + "/models/uncertain_obj_and_matrix/");
 
             // Create uncertainty sets
             generate_box_uncertainty_set_files(

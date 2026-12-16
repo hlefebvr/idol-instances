@@ -1,0 +1,45 @@
+@RHS
+demand_0	u_0	5
+demand_1	u_1	5
+demand_10	u_10	4
+demand_11	u_11	5
+demand_12	u_12	6
+demand_13	u_13	3
+demand_14	u_14	3
+demand_15	u_15	5
+demand_16	u_16	6
+demand_17	u_17	7
+demand_18	u_18	7
+demand_19	u_19	5
+demand_2	u_2	5
+demand_20	u_20	6
+demand_21	u_21	7
+demand_22	u_22	5
+demand_23	u_23	7
+demand_24	u_24	5
+demand_25	u_25	6
+demand_26	u_26	4
+demand_27	u_27	5
+demand_28	u_28	8
+demand_29	u_29	5
+demand_3	u_3	8
+demand_30	u_30	7
+demand_31	u_31	6
+demand_32	u_32	8
+demand_33	u_33	5
+demand_34	u_34	4
+demand_35	u_35	3
+demand_36	u_36	3
+demand_37	u_37	4
+demand_38	u_38	6
+demand_39	u_39	5
+demand_4	u_4	6
+demand_40	u_40	4
+demand_41	u_41	7
+demand_5	u_5	5
+demand_6	u_6	6
+demand_7	u_7	8
+demand_8	u_8	5
+demand_9	u_9	6
+@OBJ
+@MAT

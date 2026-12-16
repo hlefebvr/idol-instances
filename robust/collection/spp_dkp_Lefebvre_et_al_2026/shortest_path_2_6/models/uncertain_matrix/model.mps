@@ -1,0 +1,31 @@
+NAME model
+ROWS
+ N  OBJ
+ E  flow_cons_source
+ E  flow_cons_target
+ G  epigraph
+COLUMNS
+    z          OBJ        1
+    z          epigraph   1
+    MARKER    'MARKER'                 'INTORG'
+    y_0_1      OBJ        0
+    y_0_1      flow_cons_target 1
+    y_0_1      epigraph   -62.27
+    y_0_1      flow_cons_source 1
+    y_1_0      OBJ        0
+    y_1_0      flow_cons_target -1
+    y_1_0      epigraph   -62.27
+    y_1_0      flow_cons_source -1
+    MARKER    'MARKER'                 'INTEND'
+RHS
+    RHS       flow_cons_source 1
+    RHS       flow_cons_target 1
+    RHS       epigraph   -0
+BOUNDS
+ LI BND       y_0_1      0
+ UI BND       y_0_1      1
+ LI BND       y_1_0      0
+ UI BND       y_1_0      1
+ LO BND       z          0
+ UP BND       z          150.693
+ENDATA

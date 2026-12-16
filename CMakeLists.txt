@@ -8,7 +8,7 @@ include(FetchContent)
 FetchContent_Declare(
         idol
         GIT_REPOSITORY https://github.com/hlefebvr/idol.git
-        GIT_TAG        origin/dev
+        GIT_TAG        origin/main
 )
 
 FetchContent_MakeAvailable(idol)
@@ -18,5 +18,5 @@ add_subdirectory(robust/generate/cflp_Cheng_et_al_2021)
 add_subdirectory(robust/generate/cbp_Subramanyam_et_al_2020)
 add_subdirectory(robust/generate/kp_Arslan_et_al_2021)
 add_subdirectory(robust/generate/spp_dkp_Lefebvre_et_al_2026)
-add_subdirectory(robust/generate/mkp_Lefebvre_et_al_2023)
+add_subdirectory(robust/generate/mkp_Lefebvre_et_al_2024)
 add_subdirectory(robust/generate/srp_Subramanyam_2022)

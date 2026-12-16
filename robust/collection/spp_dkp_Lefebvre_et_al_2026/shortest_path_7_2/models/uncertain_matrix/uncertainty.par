@@ -1,0 +1,37 @@
+@RHS
+@OBJ
+@MAT
+epigraph	y_0_1	u_0_1	-2.86
+epigraph	y_0_2	u_0_2	-5.814
+epigraph	y_0_3	u_0_3	-3.821
+epigraph	y_0_4	u_0_4	-6.476
+epigraph	y_0_5	u_0_5	-5.727
+epigraph	y_0_6	u_0_6	-6.801
+epigraph	y_1_0	u_1_0	-2.86
+epigraph	y_1_3	u_1_3	-6.451
+epigraph	y_2_0	u_2_0	-5.814
+epigraph	y_2_3	u_2_3	-3.453
+epigraph	y_2_4	u_2_4	-2.983
+epigraph	y_2_5	u_2_5	-1.612
+epigraph	y_2_6	u_2_6	-6.168
+epigraph	y_3_0	u_3_0	-3.821
+epigraph	y_3_1	u_3_1	-6.451
+epigraph	y_3_2	u_3_2	-3.453
+epigraph	y_3_4	u_3_4	-2.731
+epigraph	y_3_5	u_3_5	-2.441
+epigraph	y_3_6	u_3_6	-3.612
+epigraph	y_4_0	u_4_0	-6.476
+epigraph	y_4_2	u_4_2	-2.983
+epigraph	y_4_3	u_4_3	-2.731
+epigraph	y_4_5	u_4_5	-1.421
+epigraph	y_4_6	u_4_6	-3.506
+epigraph	y_5_0	u_5_0	-5.727
+epigraph	y_5_2	u_5_2	-1.612
+epigraph	y_5_3	u_5_3	-2.441
+epigraph	y_5_4	u_5_4	-1.421
+epigraph	y_5_6	u_5_6	-4.588
+epigraph	y_6_0	u_6_0	-6.801
+epigraph	y_6_2	u_6_2	-6.168
+epigraph	y_6_3	u_6_3	-3.612
+epigraph	y_6_4	u_6_4	-3.506
+epigraph	y_6_5	u_6_5	-4.588
