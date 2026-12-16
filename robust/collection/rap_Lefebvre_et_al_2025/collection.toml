@@ -3,7 +3,7 @@ application = "rap"
 application_name = "Resource allocation problem"
 summary = "Resource capacities are bought in the first stage; once the customers' demands are revealed, resources are allocated to customers so that every demand is satisfied."
 provenance = "adapted"
-provenance_note = "Raw data files of https://github.com/hlefebvr/AD-convex-adjustable-robust-optimization (RAP/data), for (|I|, |J|) in {10, 15, 20} x {20, 30}. Linear version of the paper's (convex, congested) RAP: the congestion factors b_i are not used. Instance rap_S<I>_C<J>_<k>_r<25|50> has demand deviations equal to 25% or 50% of the nominal demands. Uncertainty sets: continuous budgeted sets and knapsack sets sum_j dtilde_j xi_j <= ceil(Gamma sum_j dtilde_j / |J|), with Gamma = floor(p |J|), p in {0.1, 0.2, 0.3}."
+provenance_note = "Raw data files of https://github.com/hlefebvr/AD-convex-adjustable-robust-optimization (RAP/data), for (|I|, |J|) in {10, 15, 20} x {20, 30}. Linear version of the paper's (convex, congested) RAP: the congestion factors b_i are not used. Instance rap_S<I>_C<J>_<k>_r<25|50> has demand deviations equal to 25% or 50% of the nominal demands. Deviations and budgets follow RAP/experiments/run_all.sh of the authors' code (commit d249897); the |J| = 40 instances of the repository are not included. Uncertainty sets: continuous budgeted sets (as in the authors' code) and, as an addition of this library, knapsack sets sum_j dtilde_j xi_j <= ceil(Gamma sum_j dtilde_j / |J|), with Gamma = floor(p |J|), p in {0.1, 0.2, 0.3}."
 
 [[references]]
 role = "source"

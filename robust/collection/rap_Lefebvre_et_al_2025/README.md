@@ -20,3 +20,24 @@ Instances `rap_S<|I|>_C<|J|>_<k>_r25` and `_r50` use $\tilde d_j = 0.25\,\bar d_
 Uncertainty sets, with $\Gamma = \lfloor p|J| \rfloor$, $p\in\{0.1, 0.2, 0.3\}$:
 - `budgeted-<Gamma>.mps`: $\{\xi\in[0,1]^{|J|} : \sum_j \xi_j \le \Gamma\}$;
 - `knapsack-<Gamma>.lp`: $\{\xi\in[0,1]^{|J|} : \sum_j \tilde d_j \xi_j \le \lceil \Gamma \sum_j \tilde d_j / |J| \rceil\}$.
+
+## Provenance
+
+The model is the second stage of the paper's RAP without congestion. In the paper, congestion makes the resource
+constraints convex. The first stage buys the capacities $x$; the second stage allocates $y$ and has no cost.
+Feasibility is not guaranteed for every $x$, so the problem does not have complete recourse.
+
+The setup follows the authors' code, [`RAP/experiments/run_all.sh`](https://github.com/hlefebvr/AD-convex-adjustable-robust-optimization),
+commit `d249897`:
+- $\tilde d_j \in \{0.25, 0.50\}\,\bar d_j$;
+- $\Gamma = \lfloor p |J| \rfloor$ with $p \in \{0.10, 0.20, 0.30\}$;
+- the budgeted set $\{\xi \in [0,1]^{|J|} : \sum_j \xi_j \le \Gamma\}$.
+
+Differences:
+- The **knapsack sets are additions of this library**; the authors' code uses only the budgeted set.
+- The repository has 10 instances for each of $|I| \in \{10, 15, 20\}$ and $|J| \in \{20, 30, 40\}$. The library
+  includes only $|J| \in \{20, 30\}$.
+- The thesis version of this study (Lefebvre, 2023, Section 7.3.2) used $\tilde d_j \in \{0.05, 0.10\}\,\bar d_j$,
+  $p \in \{0.05, 0.10, 0.20\}$, and sizes $(10,20)$, $(10,30)$, $(15,30)$, $(15,40)$, $(20,40)$, $(20,50)$.
+
+These choices were not checked against the published article, which could not be retrieved during the 2026 audit.

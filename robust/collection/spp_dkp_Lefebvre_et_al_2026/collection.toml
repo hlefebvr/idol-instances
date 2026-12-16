@@ -3,7 +3,7 @@ application = "spp"
 application_name = "Shortest path with decision-dependent uncertainty"
 summary = "Static robust shortest path in which the arc costs deviate; the set of possible deviations is a discrete knapsack set whose capacity grows with the chosen arcs."
 provenance = "exact"
-provenance_note = "The 100 instances shortest_path_<n>_<k> (n in {2, 4, ..., 20} nodes) with discrete knapsack uncertainty of Section 5.5.2, from https://github.com/simstevens/ddro-via-bilevel (instances/shortest_path_discrete_knapsack). Models are built from the .graphml and .kp files: dhat_a = 0.5 dbar_a and U(y) = { u in {0,1}^A : f^T u <= b + w^T y }. They coincide with the authors' .mps files (the one of shortest_path_18_8 is missing from their repository)."
+provenance_note = "The 100 instances shortest_path_<n>_<k> (n in {2, 4, ..., 20} nodes) with discrete knapsack uncertainty of Section 5.5.2, from https://github.com/simstevens/ddro-via-bilevel (instances/shortest_path_discrete_knapsack). Models are built from the .graphml and .kp files: dhat_a = 0.5 dbar_a and U(y) = { u in {0,1}^A : f^T u <= b + w^T y }. The nominal costs, the deviations and the knapsack row (coefficients of u and y, right-hand side) were compared with the authors' .mps files for the 99 instances that have one (December 2026): all coincide. The .mps file of shortest_path_18_8 is missing from their repository."
 
 [[references]]
 role = "source"

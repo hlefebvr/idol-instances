@@ -25,3 +25,15 @@ where:
 - $U = \{u\in[0,1]^n : \sum_i u_i \le \Gamma\}$ with $\Gamma\in\{3,5,7\}$ (`budgeted-<Gamma>.mps`).
 
 The uncertain parameter of activity $i$ ($1\le i\le n$) is `u_<i-1>`.
+
+The indices range over $V = \{0, \dots, n+1\}$: $y_{ij}$ and $f_{ijk}$ for $i \ne n+1$, $j \ne 0$, $i \ne j$, and the
+start times $S_i$ for $i \in V$. The first-stage decisions are the order $y$ and the resource flows $f$; the second
+stage computes the start times $S$. Any $u \in U$ only lengthens activities, so the second stage is always
+feasible.
+
+The model follows `code/basic_model.py` of the [authors' repository](https://github.com/boldm1/two-stage-robust-RCPSP),
+commit `94e7bc2`, with three differences that do not change the optimal value:
+- the code enumerates the integral scenarios layer by layer ($g = 0, \dots, \Gamma$), whereas the library uses the
+  polyhedral set $U$, whose worst case is attained at an integral vertex because $\Gamma$ is an integer;
+- the code also defines self-arcs $y_{ii}$, which are forced to 0 for activities of positive duration;
+- the code bounds the flows by $R_k + 10^{-4}$, a numerical tolerance.
