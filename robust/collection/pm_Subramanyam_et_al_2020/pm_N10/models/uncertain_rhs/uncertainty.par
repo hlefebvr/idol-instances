@@ -1,0 +1,9 @@
+@RHS
+precedence_2_4	u_0	1
+precedence_3_4	u_0	-1
+precedence_5_7	u_1	1
+precedence_6_7	u_1	-1
+precedence_8_10	u_2	1
+precedence_9_10	u_2	-1
+@OBJ
+@MAT

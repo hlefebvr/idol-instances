@@ -38,6 +38,7 @@ COLLECTIONS=(
   "rcpsp_Bold_Goerigk_2021|rcpsp_Bold_Goerigk_2021/rcpsp_Bold_Goerigk_2021|$HERE/rcpsp_Bold_Goerigk_2021/src"
   "wntj_Clautiaux_et_al_2023|wntj_Clautiaux_et_al_2023/wntj_Clautiaux_et_al_2023|$HERE/wntj_Clautiaux_et_al_2023/src"
   "spp_Hanasusanto_et_al_2015|spp_Hanasusanto_et_al_2015/spp_Hanasusanto_et_al_2015|"
+  "pm_Subramanyam_et_al_2020|pm_Subramanyam_et_al_2020/pm_Subramanyam_et_al_2020|"
 )
 
 for entry in "${COLLECTIONS[@]}"; do
