@@ -3,68 +3,95 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>idol-instances · Robust optimization instance library</title>
+  <title>Robust Instance Library</title>
+  <meta name="description" content="Instances of static, two-stage and wait-and-see robust optimization problems in a common file format.">
   <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <script src="assets/common.js"></script>
 </head>
 <body>
-<main class="narrow">
-  <h1>A library of robust optimization instances</h1>
-  <p class="lead">
-    Instances of static robust, two-stage robust, and robust bilevel problems with a wait-and-see follower,
-    taken from or generated as in the literature, in a single, solver-independent
-    <a href="format.html">file format</a> based on MPS files.
-  </p>
+<main>
+  <section class="hero">
+    <div>
+      <div class="page-head"><div class="eyebrow">Benchmark library</div></div>
+      <h1>Instances for <span class="highlight">robust</span> optimization under uncertainty</h1>
+      <p class="lead">
+        Static robust, two-stage robust and robust bilevel problems with a wait-and-see follower,
+        taken from or generated as in the literature, in a single MPS-based <a href="format.html">file format</a>,
+        with the statistics you need to pick a solution method.
+      </p>
+      <div class="actions">
+        <a class="btn primary" href="instances.html">Browse the instances →</a>
+        <a class="btn" href="collections.html">Collections</a>
+        <a class="btn" href="downloads.html">Download</a>
+      </div>
+    </div>
+<pre><code><span style="color:#94a3b8"># one instance</span>
+Cap_F10_C10_d100/
+├── models/
+│   ├── uncertain_rhs/
+│   │   ├── model.mps          <span style="color:#94a3b8"># deterministic model</span>
+│   │   ├── stages.aux         <span style="color:#94a3b8"># second stage</span>
+│   │   └── uncertainty.par    <span style="color:#94a3b8"># where u enters</span>
+│   └── uncertain_technology_matrix/
+└── uncertainty_sets/
+    ├── budgeted-2.mps
+    ├── budgeted-3.mps
+    └── …</code></pre>
+  </section>
 
-  <div class="stats" id="stats"></div>
-
-  <p>
-    <a class="button" href="instances.html">Browse the instances</a>
-    <a class="button" href="collections.html">See the collections</a>
-    <a class="button" href="downloads.html">Download</a>
-  </p>
+  <div class="grid stats" id="stats"></div>
 
   <h2>Problem classes</h2>
-  <dl class="kv">
-    <dt>Static</dt>
-    <dd>\(\min_{x\in X}\ \{ c^\top x : A(u)x \ge b(u),\ \forall u\in U \}\).
-      All decisions are taken before the uncertainty is revealed.</dd>
-    <dt>Two-stage</dt>
-    <dd>\(\min_{x\in X}\ c^\top x + \max_{u\in U}\ \min_{y\in Y(x,u)}\ d^\top y\).
-      Second-stage decisions \(y\) are taken once \(u\) is known, in the interest of the decision maker.</dd>
-    <dt>Wait-and-see</dt>
-    <dd>\(\min_{x\in X}\ c^\top x + \max_{u\in U}\ \min_{y\in S(x,u)}\ d^\top y\) with
-      \(S(x,u) = \arg\min_{y'}\{ f^\top y' : y' \in Y(x,u) \}\).
-      The second stage is decided by a follower with its own objective, after the uncertainty is revealed
-      (optimistic robust bilevel optimization with a wait-and-see follower).</dd>
-  </dl>
+  <div class="grid cols-3">
+    <div class="card class-card">
+      <h3><span class="badge static">static</span></h3>
+      <div class="formula">\[\min_{x\in X}\ c^\top x \ \text{ s.t. }\ A(u)\,x \ge b(u)\ \ \forall u\in U\]</div>
+      <p>All decisions are taken before the uncertainty is revealed.</p>
+      <div class="count" id="count-static"></div>
+    </div>
+    <div class="card class-card">
+      <h3><span class="badge two-stage">two-stage</span></h3>
+      <div class="formula">\[\min_{x\in X}\ c^\top x + \max_{u\in U}\ \min_{y\in Y(x,u)}\ d^\top y\]</div>
+      <p>Second-stage decisions are taken once the uncertainty is revealed, in the interest of the decision maker.</p>
+      <div class="count" id="count-two-stage"></div>
+    </div>
+    <div class="card class-card">
+      <h3><span class="badge wait-and-see">wait-and-see</span></h3>
+      <div class="formula">\[\min_{x\in X}\ c^\top x + \max_{u\in U}\ \min_{y\in S(x,u)}\ d^\top y\]</div>
+      <p>The second stage is decided by a follower who optimizes its own objective \(f^\top y\) over \(Y(x,u)\)
+        once the uncertainty is revealed (optimistic setting).</p>
+      <div class="count" id="count-wait-and-see"></div>
+    </div>
+  </div>
 
-  <h2>How instances are organized</h2>
-  <p>
-    A <a href="collections.html">collection</a> gathers the instances of one paper. Each instance has
-    one or several <em>models</em>, which describe where the uncertainty enters (objective, right-hand side,
-    technology matrix, recourse matrix), and one or several <em>uncertainty sets</em>. Any model can be combined with any
-    uncertainty set of the instance. Generic sets come in families, e.g., the budgeted sets for different values of Γ.
-  </p>
-  <p>
-    For each collection, we say whether the instances are <strong>exactly</strong> those of the paper, were
-    generated with the <strong>same generator</strong>, or with an <strong>adapted generator</strong>.
-    Generators are available in the <a href="https://github.com/hlefebvr/idol-instances">repository</a>.
-  </p>
+  <h2>Collections</h2>
+  <div class="grid cols-3" id="collections"><p class="loading">Loading…</p></div>
 
-  <h2>Solving the instances</h2>
-  <p>
-    Every instance can be read and solved with the command-line interface of
-    <a href="https://henrilefebvre.com/idol">idol</a>, e.g.,
-  </p>
-  <pre><code>idol_cl robust solve model.mps --aux stages.aux --par uncertainty.par --unc budgeted-2.mps</code></pre>
-
-  <h2>Contributing</h2>
-  <p>
-    New instances and better solutions are welcome. See <a href="about.html">About</a>.
-  </p>
+  <div class="grid cols-2" style="margin-top:2.6rem">
+    <div class="card">
+      <h3>How instances are organized</h3>
+      <p class="muted">
+        A collection gathers the instances of one paper. Each instance has one or several <em>models</em>, which
+        say where the uncertainty enters (objective, right-hand side, technology or recourse matrix), and one or
+        several <em>uncertainty sets</em>. Any model can be combined with any uncertainty set of its instance.
+        Each collection states whether its instances are <strong>exactly</strong> those of the paper, were
+        generated with the <strong>same generator</strong>, or with an <strong>adapted generator</strong>.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Solve them with idol</h3>
+      <p class="muted">
+        All instances can be read and solved with the command-line interface of
+        <a href="https://henrilefebvre.com/idol">idol</a>:
+      </p>
+<pre><code>idol_cl robust solve model.mps \
+    --aux stages.aux \
+    --par uncertainty.par \
+    --unc budgeted-2.mps</code></pre>
+    </div>
+  </div>
 </main>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script>
@@ -73,17 +100,29 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 loadIndex().then(index => {
   const rows = index.records;
-  const count = cls => new Set(rows.filter(r => r.class === cls).map(r => `${r.collection}/${r.instance}`)).size;
-  const instances = new Set(rows.map(r => `${r.collection}/${r.instance}`)).size;
+  const key = r => `${r.collection}/${r.instance}`;
+  const count = cls => new Set(rows.filter(r => r.class === cls).map(key)).size;
+  const instances = new Set(rows.map(key)).size;
   const stats = [
-    [index.collections.length, "collections"],
-    [instances.toLocaleString(), "instances"],
-    [count("two-stage").toLocaleString(), "two-stage"],
-    [count("wait-and-see").toLocaleString(), "wait-and-see"],
-    [count("static").toLocaleString(), "static"],
+    [instances, "instances", `${rows.length.toLocaleString()} instance × model × set rows`],
+    [index.collections.length, "collections", `${new Set(index.collections.map(c => c.application)).size} applications`],
+    [count("two-stage"), "two-stage", "instances"],
+    [count("wait-and-see"), "wait-and-see", "instances"],
+    [count("static"), "static", "instances"],
   ];
-  document.getElementById("stats").innerHTML = stats.map(([v, l]) =>
-    `<div class="stat"><div class="value">${v}</div><div class="label">${l}</div></div>`).join("");
+  document.getElementById("stats").innerHTML = stats.map(([v, l, s]) =>
+    `<div class="tile"><div class="value">${v.toLocaleString()}</div><div class="label">${l}</div><div class="sub">${s}</div></div>`).join("");
+  for (const cls of ["static", "two-stage", "wait-and-see"]) {
+    document.getElementById(`count-${cls}`).innerHTML =
+      `<a href="instances.html#class=${cls}">${count(cls).toLocaleString()} instances →</a>`;
+  }
+  document.getElementById("collections").innerHTML = index.collections.map(c => `
+    <a class="card coll-card" href="collections.html#${encodeURIComponent(c.name)}">
+      <div class="meta">${c.classes.map(classBadge).join("")}${provenanceBadge(c.provenance)}</div>
+      <h3>${escapeHtml(c.application_name || c.application)}</h3>
+      <p>${escapeHtml(c.references[0] ? `${c.references[0].authors} (${c.references[0].year})` : c.title)}</p>
+      <div class="foot"><span class="mono">${escapeHtml(c.name)}</span><span>${c.n_instances}</span></div>
+    </a>`).join("");
 });
 </script>
 </body>

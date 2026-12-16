@@ -3,18 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Downloads · idol-instances</title>
+  <title>Downloads · Robust Instance Library</title>
   <link rel="stylesheet" href="assets/style.css">
   <script src="assets/common.js"></script>
 </head>
 <body>
 <main class="narrow">
+  <div class="page-head">
+  <div class="eyebrow">Get the data</div>
   <h1>Downloads</h1>
   <p class="lead">
     Download the whole library, one collection, or single instances (from the page of each instance).
     To download a selection of instances, filter them on the <a href="instances.html">instances page</a> and
     click on “Download script”.
   </p>
+  </div>
   <div id="downloads"><p>Loading…</p></div>
   <h2>From the repository</h2>
   <p>All files are also available from the Git repository:</p>
@@ -23,17 +26,18 @@
 <script>
 Promise.all([loadIndex(), fetch("data/downloads.json").then(r => r.json())]).then(([index, downloads]) => {
   const rows = index.collections.map(c => `<tr>
-      <td><a href="downloads/${encodeURIComponent(c.name)}.tar.gz">${escapeHtml(c.name)}.tar.gz</a></td>
+      <td><a class="mono" style="font-size:.85rem" href="downloads/${encodeURIComponent(c.name)}.tar.gz">${escapeHtml(c.name)}.tar.gz</a></td>
       <td>${c.classes.map(classBadge).join(" ")}</td>
       <td class="num">${c.n_instances}</td>
       <td class="num">${fmtBytes(downloads.collections[c.name])}</td></tr>`).join("");
   document.getElementById("downloads").innerHTML = `
-    <p><a class="button" href="downloads/robust.tar.gz">robust.tar.gz</a>
-      <span class="hint">all collections · ${fmtBytes(downloads.all)}</span></p>
-    <table class="plain">
+    <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1.2rem">
+      <div><h3 style="margin:0">Whole library</h3><span class="hint">all collections · ${fmtBytes(downloads.all)}</span></div>
+      <a class="btn primary" href="downloads/robust.tar.gz">Download robust.tar.gz</a></div>
+    <div class="table-plain-wrap"><table class="plain">
       <thead><tr><th>Collection</th><th>Class</th><th class="num">Instances</th><th class="num">Size</th></tr></thead>
       <tbody>${rows}</tbody>
-    </table>`;
+    </table></div>`;
 });
 </script>
 </body>

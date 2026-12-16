@@ -2,8 +2,13 @@
 
 const PAGE_SIZE = 100;
 
+const kindCol = (key, letter, group, what) => ({
+  key, label: letter, group, type: "num", kind: true,
+  title: `${{ C: "continuous", B: "binary", I: "general integer" }[letter]} ${what}`,
+});
+
 const COLUMNS = [
-  { key: "instance", label: "Instance", group: "Instance", type: "text",
+  { key: "instance", label: "Instance", group: "Instance", type: "text", first: true,
     render: r => `<a href="instance.html#${encodeURIComponent(r.collection + "/" + r.instance)}">${escapeHtml(r.instance)}</a>` },
   { key: "collection", label: "Collection", group: "Instance", type: "text", hidden: true },
   { key: "application", label: "App.", group: "Instance", type: "text", title: "application" },
@@ -11,30 +16,30 @@ const COLUMNS = [
   { key: "class", label: "Class", group: "Instance", type: "text", render: r => classBadge(r.class) },
 
   { key: "n_x", label: "n<sub>x</sub>", group: "First stage", type: "num", title: "number of first-stage variables" },
-  { key: "n_x_c", label: "C", group: "First stage", type: "num", hidden: true, title: "continuous first-stage variables" },
-  { key: "n_x_b", label: "B", group: "First stage", type: "num", hidden: true, title: "binary first-stage variables" },
-  { key: "n_x_i", label: "I", group: "First stage", type: "num", hidden: true, title: "general integer first-stage variables" },
+  kindCol("n_x_c", "C", "First stage", "first-stage variables"),
+  kindCol("n_x_b", "B", "First stage", "first-stage variables"),
+  kindCol("n_x_i", "I", "First stage", "first-stage variables"),
   { key: "m_x", label: "m<sub>x</sub>", group: "First stage", type: "num", title: "number of first-stage constraints" },
 
   { key: "n_y", label: "n<sub>y</sub>", group: "Second stage", type: "num", title: "number of second-stage variables" },
-  { key: "n_y_c", label: "C", group: "Second stage", type: "num", title: "continuous second-stage variables" },
-  { key: "n_y_b", label: "B", group: "Second stage", type: "num", title: "binary second-stage variables" },
-  { key: "n_y_i", label: "I", group: "Second stage", type: "num", title: "general integer second-stage variables" },
+  kindCol("n_y_c", "C", "Second stage", "second-stage variables"),
+  kindCol("n_y_b", "B", "Second stage", "second-stage variables"),
+  kindCol("n_y_i", "I", "Second stage", "second-stage variables"),
   { key: "m_y", label: "m<sub>y</sub>", group: "Second stage", type: "num", title: "number of second-stage constraints" },
   { key: "m_y_eq", label: "m<sub>y</sub><sup>=</sup>", group: "Second stage", type: "num", title: "number of second-stage equality constraints" },
   { key: "n_link", label: "n<sub>link</sub>", group: "Second stage", type: "num", hidden: true, title: "first-stage variables appearing in second-stage constraints" },
   { key: "nnz", label: "nnz", group: "Second stage", type: "num", hidden: true, title: "non-zeros of the constraint matrix (nominal)" },
 
+  { key: "n_u", label: "n<sub>u</sub>", group: "Uncertainty", type: "num", title: "number of uncertain parameters" },
+  kindCol("n_u_c", "C", "Uncertainty", "uncertain parameters"),
+  kindCol("n_u_b", "B", "Uncertainty", "uncertain parameters"),
+  kindCol("n_u_i", "I", "Uncertainty", "uncertain parameters"),
+  { key: "m_u", label: "m<sub>u</sub>", group: "Uncertainty", type: "num", title: "number of constraints of the uncertainty set" },
   { key: "unc_in", label: "Enters", group: "Uncertainty", type: "text", sortable: false, title: "where the uncertain parameters enter the model",
     value: r => ["unc_obj", "unc_rhs", "unc_mat_x", "unc_mat_y"].filter(k => r[k]).map(k => UNC_LABELS[k]).join(" "),
     render: r => uncertaintyLocation(r) },
   { key: "unc_family", label: "Set", group: "Uncertainty", type: "text", render: r => fmtFamily(r),
     value: r => `${r.unc_family} ${fmtParams(r.unc_family, r.unc_params)}` },
-  { key: "n_u", label: "n<sub>u</sub>", group: "Uncertainty", type: "num", title: "number of uncertain parameters" },
-  { key: "n_u_c", label: "C", group: "Uncertainty", type: "num", hidden: true, title: "continuous uncertain parameters" },
-  { key: "n_u_b", label: "B", group: "Uncertainty", type: "num", hidden: true, title: "binary uncertain parameters" },
-  { key: "n_u_i", label: "I", group: "Uncertainty", type: "num", hidden: true, title: "general integer uncertain parameters" },
-  { key: "m_u", label: "m<sub>u</sub>", group: "Uncertainty", type: "num", title: "number of constraints of the uncertainty set" },
   { key: "decision_dependent", label: "DD", group: "Uncertainty", type: "bool", title: "decision-dependent uncertainty set" },
 
   { key: "complete_recourse", label: "CR", group: "Properties", type: "bool", title: "complete recourse" },
@@ -47,9 +52,16 @@ const COLUMNS = [
     render: r => r.best_objective ? r.best_objective.map(x => x === null ? "–" : x).join(", ") : '<span class="na">–</span>' },
 ];
 
+const FILTER_LABELS = {
+  q: "Search", class: "Class", application: "Application", collection: "Collection", unc_in: "Uncertainty",
+  family: "Set", u_type: "Parameters", decision_dependent: "Decision-dependent", y_type: "Second stage",
+  y_eq: "Second-stage equalities", complete_recourse: "Complete recourse", big_m: "Big-M", provenance: "Provenance", status: "Status",
+};
+
 const state = { sort: { key: "instance", dir: 1 }, page: 0, masks: {}, filters: {}, hidden: null };
 let INDEX = null;
 let FILTERED = [];
+const form = () => document.getElementById("filters");
 
 function colValue(col, r) {
   return col.value ? col.value(r) : r[col.key];
@@ -69,11 +81,11 @@ function parseMask(text, type) {
       } else if ((m = part.match(/^(-?\d*\.?\d+)\s*-\s*(-?\d*\.?\d+)$/))) {
         const a = parseFloat(m[1]), b = parseFloat(m[2]);
         tests.push(x => x !== null && x >= a && x <= b);
-      } else if ((m = part.match(/^-?\d*\.?\d+$/))) {
+      } else if (/^-?\d*\.?\d+$/.test(part)) {
         const v = parseFloat(part);
         tests.push(x => x === v);
       } else {
-        return null; // invalid
+        return null;
       }
     } else if (type === "bool") {
       const t = part.toLowerCase();
@@ -90,7 +102,7 @@ function parseMask(text, type) {
   return x => tests.every(t => t(x));
 }
 
-// ---------- top filters ----------
+// ---------- panel filters ----------
 const FILTERS = {
   q: (r, v) => `${r.instance} ${r.collection} ${r.model} ${r.application}`.toLowerCase().includes(v.toLowerCase()),
   class: (r, v) => r.class === v,
@@ -155,30 +167,39 @@ function loadState() {
 }
 
 // ---------- rendering ----------
+function groupStarts(cols) {
+  const starts = new Set();
+  let prev = null;
+  cols.forEach((c, i) => { if (i > 0 && c.group !== prev) starts.add(c.key); prev = c.group; });
+  return starts;
+}
+
+function cellClass(c, starts) {
+  return [c.type !== "num" ? "text" : "", starts.has(c.key) ? "group-start" : "", c.kind ? "kind" : "", c.first ? "first" : ""].join(" ");
+}
+
 function renderHead() {
   const cols = visibleColumns();
+  const starts = groupStarts(cols);
   const groups = [];
   for (const c of cols) {
     if (groups.length && groups[groups.length - 1].name === c.group) groups[groups.length - 1].span++;
-    else groups.push({ name: c.group, span: 1 });
+    else groups.push({ name: c.group, span: 1, first: c.first });
   }
   const thead = document.querySelector("#table thead");
-  let first = new Set();
-  let prev = null;
-  for (const c of cols) { if (c.group !== prev) first.add(c.key); prev = c.group; }
   thead.innerHTML =
     `<tr class="groups">${groups.map((g, i) => `<th colspan="${g.span}" class="${i ? "group-start" : ""}">${g.name}</th>`).join("")}</tr>` +
     `<tr class="heads">${cols.map(c => {
       const arrow = state.sort.key === c.key ? `<span class="arrow">${state.sort.dir > 0 ? "▲" : "▼"}</span>` : "";
-      return `<th data-key="${c.key}" class="${c.type !== "num" ? "text" : ""} ${first.has(c.key) && c !== cols[0] ? "group-start" : ""}" title="${escapeHtml(c.title || "")}">${c.label} ${arrow}</th>`;
+      return `<th data-key="${c.key}" class="${cellClass(c, starts)}" title="${escapeHtml(c.title || "")}">${c.label}${arrow}</th>`;
     }).join("")}</tr>` +
     `<tr class="masks">${cols.map(c =>
-      `<th class="${first.has(c.key) && c !== cols[0] ? "group-start" : ""}"><input data-key="${c.key}" value="${escapeHtml(state.masks[c.key] || "")}" placeholder="${c.type === "num" ? "e.g. >10" : c.type === "bool" ? "yes/no" : "filter"}"></th>`).join("")}</tr>`;
+      `<th class="${cellClass(c, starts)}"><input data-key="${c.key}" value="${escapeHtml(state.masks[c.key] || "")}" placeholder="${c.type === "num" ? "…" : c.type === "bool" ? "y/n" : "filter"}" aria-label="filter ${escapeHtml(c.key)}"></th>`).join("")}</tr>`;
 
   thead.querySelectorAll("tr.heads th").forEach(th => th.addEventListener("click", () => {
     const col = COLUMNS.find(c => c.key === th.dataset.key);
     if (col.sortable === false) return;
-    state.sort = state.sort.key === col.key ? { key: col.key, dir: -state.sort.dir } : { key: col.key, dir: 1 };
+    state.sort = state.sort.key === col.key ? { key: col.key, dir: -state.sort.dir } : { key: col.key, dir: col.type === "num" ? -1 : 1 };
     state.page = 0;
     update(true);
   }));
@@ -191,8 +212,14 @@ function renderHead() {
 
 function renderColumnMenu() {
   const menu = document.getElementById("column-menu");
-  menu.innerHTML = COLUMNS.map(c =>
-    `<label><input type="checkbox" data-key="${c.key}" ${state.hidden.has(c.key) ? "" : "checked"}> ${c.group}: ${c.label}</label>`).join("");
+  let html = "";
+  let prev = null;
+  for (const c of COLUMNS) {
+    if (c.group !== prev) { html += `<div class="group">${c.group}</div>`; prev = c.group; }
+    const label = c.kind ? `${c.label} <span class="hint">(${c.title})</span>` : c.label;
+    html += `<label><input type="checkbox" data-key="${c.key}" ${state.hidden.has(c.key) ? "" : "checked"}> ${label}</label>`;
+  }
+  menu.innerHTML = html;
   menu.querySelectorAll("input").forEach(cb => cb.addEventListener("change", () => {
     if (cb.checked) state.hidden.delete(cb.dataset.key); else state.hidden.add(cb.dataset.key);
     update(true);
@@ -208,7 +235,7 @@ function applyFilters() {
     if (!col) continue;
     const test = parseMask(v, col.type);
     const input = document.querySelector(`tr.masks input[data-key="${k}"]`);
-    if (input) input.style.borderColor = test ? "" : "#c53030";
+    if (input) input.classList.toggle("invalid", !test);
     if (test) tests.push(r => test(colValue(col, r)));
   }
   FILTERED = INDEX.records.filter(r => tests.every(t => t(r)));
@@ -228,38 +255,77 @@ function applyFilters() {
 
 function renderBody() {
   const cols = visibleColumns();
-  let first = new Set(); let prev = null;
-  for (const c of cols) { if (c.group !== prev) first.add(c.key); prev = c.group; }
+  const starts = groupStarts(cols);
   const pages = Math.max(1, Math.ceil(FILTERED.length / PAGE_SIZE));
   state.page = Math.min(state.page, pages - 1);
   const slice = FILTERED.slice(state.page * PAGE_SIZE, (state.page + 1) * PAGE_SIZE);
-  document.querySelector("#table tbody").innerHTML = slice.map(r => `<tr>${cols.map(c => {
-    const v = c.render ? c.render(r) : c.type === "bool" ? fmtBool(r[c.key]) : escapeHtml(r[c.key]);
-    return `<td class="${c.type !== "num" ? "text" : ""} ${first.has(c.key) && c !== cols[0] ? "group-start" : ""}">${v}</td>`;
-  }).join("")}</tr>`).join("");
+  const tbody = document.querySelector("#table tbody");
+  tbody.innerHTML = slice.length ? slice.map(r => `<tr>${cols.map(c => {
+    const raw = r[c.key];
+    const v = c.render ? c.render(r) : c.type === "bool" ? fmtBool(raw) : escapeHtml(raw);
+    return `<td class="${cellClass(c, starts)}${c.kind && raw === 0 ? " zero" : ""}">${v}</td>`;
+  }).join("")}</tr>`).join("") : `<tr><td colspan="${cols.length}" class="empty text">No instance matches these filters.</td></tr>`;
 
   const instances = new Set(FILTERED.map(r => `${r.collection}/${r.instance}`)).size;
-  document.getElementById("count").textContent =
-    `${FILTERED.length.toLocaleString()} rows (${instances.toLocaleString()} instances) out of ${INDEX.records.length.toLocaleString()}`;
+  document.getElementById("count").innerHTML =
+    `${FILTERED.length.toLocaleString()} rows <span class="muted">· ${instances.toLocaleString()} instances</span>`;
 
   const pager = document.getElementById("pager");
-  pager.innerHTML = pages > 1 ? `
-    <button data-p="0" ${state.page === 0 ? "disabled" : ""}>«</button>
-    <button data-p="${state.page - 1}" ${state.page === 0 ? "disabled" : ""}>‹</button>
+  const from = FILTERED.length ? state.page * PAGE_SIZE + 1 : 0;
+  const to = Math.min(FILTERED.length, (state.page + 1) * PAGE_SIZE);
+  pager.innerHTML = `<span class="hint" style="margin-right:auto">${from}–${to} of ${FILTERED.length.toLocaleString()}</span>` + (pages > 1 ? `
+    <button class="small" data-p="0" ${state.page === 0 ? "disabled" : ""}>«</button>
+    <button class="small" data-p="${state.page - 1}" ${state.page === 0 ? "disabled" : ""}>‹</button>
     <span class="hint">page ${state.page + 1} / ${pages}</span>
-    <button data-p="${state.page + 1}" ${state.page >= pages - 1 ? "disabled" : ""}>›</button>
-    <button data-p="${pages - 1}" ${state.page >= pages - 1 ? "disabled" : ""}>»</button>` : "";
+    <button class="small" data-p="${state.page + 1}" ${state.page >= pages - 1 ? "disabled" : ""}>›</button>
+    <button class="small" data-p="${pages - 1}" ${state.page >= pages - 1 ? "disabled" : ""}>»</button>` : "");
   pager.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
     state.page = parseInt(b.dataset.p, 10);
     update(false);
-    window.scrollTo({ top: document.getElementById("table").offsetTop - 80 });
+    document.querySelector(".table-scroll").scrollTop = 0;
   }));
+}
+
+function renderChips() {
+  const chips = [];
+  for (const [k, v] of Object.entries(state.filters)) {
+    if (!v) continue;
+    const el = form().elements[k];
+    const opt = el && el.tagName === "SELECT" ? [...el.options].find(o => o.value === v) : null;
+    const text = opt ? opt.text : v;
+    chips.push({ label: `${FILTER_LABELS[k] || k}: ${text}`, clear: () => { state.filters[k] = ""; syncForm(); } });
+  }
+  for (const [k, v] of Object.entries(state.masks)) {
+    if (!v) continue;
+    const col = COLUMNS.find(c => c.key === k);
+    const name = col ? col.label.replace(/<[^>]+>/g, "") : k;
+    chips.push({ label: `${col && col.kind ? `${col.group} ` : ""}${name} ${v}`, clear: () => { state.masks[k] = ""; renderHead(); } });
+  }
+  const box = document.getElementById("chips");
+  box.innerHTML = chips.map((c, i) => `<span class="chip">${escapeHtml(c.label)}<button type="button" data-i="${i}" aria-label="remove">×</button></span>`).join("");
+  box.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+    chips[+b.dataset.i].clear();
+    state.page = 0;
+    update(false);
+  }));
+}
+
+function syncForm() {
+  for (const el of form().elements) {
+    if (!el.name) continue;
+    el.value = state.filters[el.name] || "";
+    el.closest(".field")?.classList.toggle("active", !!el.value);
+    const seg = el.parentElement.querySelector(".seg");
+    if (seg) seg.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.v === el.value));
+  }
 }
 
 function update(rebuildHead) {
   if (rebuildHead) { renderHead(); renderColumnMenu(); }
   applyFilters();
   renderBody();
+  renderChips();
+  syncForm();
   saveState();
 }
 
@@ -280,7 +346,7 @@ function exportCsv() {
     return /[",\n]/.test(String(s)) ? `"${String(s).replace(/"/g, '""')}"` : String(s);
   };
   const lines = [cols.join(",")].concat(FILTERED.map(r => cols.map(c => quote(r[c])).join(",")));
-  download("idol-instances.csv", lines.join("\n") + "\n", "text/csv");
+  download("robust-instances.csv", lines.join("\n") + "\n", "text/csv");
 }
 
 function exportScript() {
@@ -300,29 +366,45 @@ function exportScript() {
 }
 
 // ---------- init ----------
+function buildSegments() {
+  for (const select of form().querySelectorAll("select.seg-source")) {
+    select.hidden = true;
+    const seg = document.createElement("div");
+    seg.className = "seg";
+    seg.innerHTML = [...select.options].map(o => `<button type="button" data-v="${escapeHtml(o.value)}">${escapeHtml(o.text)}</button>`).join("");
+    select.after(seg);
+    seg.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+      state.filters[select.name] = b.dataset.v;
+      state.page = 0;
+      update(false);
+    }));
+  }
+}
+
 loadIndex().then(index => {
   INDEX = index;
   loadState();
 
-  const form = document.getElementById("filters");
-  const fill = (name, values, label = v => v) => {
-    const select = form.elements[name];
-    for (const v of values) select.insertAdjacentHTML("beforeend", `<option value="${escapeHtml(v)}">${escapeHtml(label(v))}</option>`);
+  const f = form();
+  const fill = (name, values) => {
+    const select = f.elements[name];
+    for (const v of values) select.insertAdjacentHTML("beforeend", `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`);
   };
   fill("application", [...new Set(index.records.map(r => r.application))].sort());
   fill("collection", index.collections.map(c => c.name));
+  buildSegments();
 
-  for (const el of form.elements) {
-    if (state.filters[el.name]) el.value = state.filters[el.name];
+  for (const el of f.elements) {
+    if (!el.name) continue;
     el.addEventListener(el.tagName === "SELECT" ? "change" : "input", () => {
       state.filters[el.name] = el.value;
       state.page = 0;
       update(false);
     });
   }
+  f.addEventListener("submit", e => e.preventDefault());
   document.getElementById("reset").addEventListener("click", () => {
     state.filters = {}; state.masks = {}; state.page = 0;
-    form.reset();
     update(true);
   });
   document.getElementById("export-csv").addEventListener("click", exportCsv);

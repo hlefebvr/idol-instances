@@ -3,18 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>File format · idol-instances</title>
+  <title>File format · Robust Instance Library</title>
   <link rel="stylesheet" href="assets/style.css">
   <script src="assets/common.js"></script>
 </head>
 <body>
 <main class="narrow">
+  <div class="page-head">
+  <div class="eyebrow">Documentation</div>
   <h1>File format</h1>
   <p class="lead">
-    Instances are stored in the format read by <a href="https://henrilefebvre.com/idol">idol</a>.
-    It extends the MPS/AUX format of <a href="https://bobilib.org">BOBILib</a> and
+    Instances are stored as plain text files. The format extends the MPS/AUX format of <a href="https://bobilib.org">BOBILib</a> and
     <a href="https://github.com/coin-or/MibS">MibS</a> with two files describing the uncertainty.
   </p>
+  </div>
 
   <h2>Folder structure</h2>
 <pre><code>robust/collection/
@@ -65,14 +67,14 @@ End</code></pre>
 
   <h2>The parameterization (<code>uncertainty.par</code>)</h2>
   <p>A plain text file with three sections, each possibly empty:</p>
-  <table class="plain">
+  <div class="table-plain-wrap"><table class="plain">
     <thead><tr><th>Section</th><th>Meaning</th><th>Line format</th></tr></thead>
     <tbody>
       <tr><td><code>@RHS</code></td><td>uncertain right-hand sides</td><td><code>&lt;ctr&gt; &lt;u&gt; &lt;coeff&gt;</code></td></tr>
       <tr><td><code>@OBJ</code></td><td>uncertain objective coefficients</td><td><code>&lt;var&gt; &lt;u&gt; &lt;coeff&gt;</code></td></tr>
       <tr><td><code>@MAT</code></td><td>uncertain matrix coefficients</td><td><code>&lt;ctr&gt; &lt;var&gt; &lt;u&gt; &lt;coeff&gt;</code></td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p>
     A line <code>c x u_1 2</code> in <code>@MAT</code> means that the coefficient of <code>x</code> in
     constraint <code>c</code> is its nominal value plus \(2u_1\). Contributions on the same entry add up.
@@ -112,19 +114,10 @@ model.mps</code></pre>
   </ul>
 
   <h2>Reading the files</h2>
-  <p>With idol's command-line interface:</p>
-<pre><code>idol_cl robust solve models/uncertain_rhs/model.mps \
-    --aux models/uncertain_rhs/stages.aux \
-    --par models/uncertain_rhs/uncertainty.par \
-    --unc uncertainty_sets/budgeted-2.mps</code></pre>
-  <p>With idol's C++ library:</p>
-<pre><code>Env env;
-auto [model, bilevel_description] = Bilevel::read_from_file&lt;Gurobi&gt;(env, "stages.aux");
-auto robust_description = Robust::read_from_file(model, "uncertainty.par", "budgeted-2.mps");</code></pre>
   <p>
     The statistics shown on this website are computed by
     <a href="https://github.com/hlefebvr/idol-instances/blob/main/scripts/indexer.py">scripts/indexer.py</a>,
-    which also contains simple Python readers for all these files.
+    which also contains simple, dependency-free Python readers for all these files.
   </p>
 </main>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
