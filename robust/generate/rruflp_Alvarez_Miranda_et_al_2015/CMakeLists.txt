@@ -1,0 +1,2 @@
+add_executable(rruflp_Alvarez_Miranda_et_al_2015 main.cpp)
+target_link_libraries(rruflp_Alvarez_Miranda_et_al_2015 PUBLIC idol)
