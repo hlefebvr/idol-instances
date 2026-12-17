@@ -1,0 +1,36 @@
+title = "Robust unit commitment with a DC network (after Bertsimas et al., 2013)"
+application = "ruc"
+application_name = "Unit commitment with uncertain loads"
+summary = "Commitment decisions are taken in the first stage; once the nodal loads are revealed, generation, reserves and DC power flows are dispatched in the second stage. Budgeted uncertainty on the nodal loads, per period."
+data_provenance = "new"
+uncertainty_provenance = "adapted"
+provenance_note = "The ISO-NE data of the paper are not public. The 12 days of PGLib-UC rts_gmlc (commit 39a7f38, CC BY 4.0) give the units, costs, system demand and spinning reserve; the RTS-GMLC source data (commit 3ece0d3; the repository has no license file) give the 73-bus network, the bus of every unit and the bus load shares used to split the system demand. The uncertainty set is the paper's (5) with dhat = 0.1 dbar and Delta = k sqrt(N_d), k in {0.5, 1, ..., 3} (Table II), applied to these nodal loads."
+
+[[references]]
+role = "source"
+authors = "D. Bertsimas, E. Litvinov, X. A. Sun, J. Zhao, T. Zheng"
+title = "Adaptive robust optimization for the security constrained unit commitment problem"
+venue = "IEEE Transactions on Power Systems 28(1), 52-63"
+year = 2013
+url = "https://doi.org/10.1109/TPWRS.2012.2205021"
+
+[[references]]
+role = "data"
+authors = "IEEE PES Power Grid Library"
+title = "PGLib-UC: unit commitment benchmark library, rts_gmlc cases (commit 39a7f38, CC BY 4.0)"
+venue = "GitHub"
+year = 2019
+url = "https://github.com/power-grid-lib/pglib-uc"
+
+[[references]]
+role = "data"
+authors = "C. Barrows, A. Bloom, A. Ehlen, J. Ikäheimo, J. Jorgenson, D. Krishnamurthy, J. Lau, et al."
+title = "The IEEE Reliability Test System: a proposed 2019 update (RTS-GMLC; source data of PGLib-UC rts_gmlc)"
+venue = "IEEE Transactions on Power Systems 35(1), 119-127"
+year = 2020
+url = "https://ieeexplore.ieee.org/document/8753693"
+
+[models.dc_network]
+formulation = "adapted"
+description = "PGLib-UC unit commitment model, commitment variables in the first stage and dispatch in the second stage as in the paper; DC power flow (bus angles, continuous branch ratings, DC line) with one energy balance per bus, base case only (no N-1 contingency rows); load shedding, over-generation, reserve shortfall and branch overload at 5000 $/MWh."
+complete_recourse = true

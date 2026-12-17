@@ -1,0 +1,6 @@
+add_executable(ruc_Bertsimas_et_al_2013 main.cpp)
+target_link_libraries(ruc_Bertsimas_et_al_2013 PUBLIC idol)
+
+add_executable(ruc_cp_Bertsimas_et_al_2013 main.cpp)
+target_compile_definitions(ruc_cp_Bertsimas_et_al_2013 PRIVATE COPPER_PLATE)
+target_link_libraries(ruc_cp_Bertsimas_et_al_2013 PUBLIC idol)
