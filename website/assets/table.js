@@ -58,7 +58,7 @@ const COLUMNS = [
 ];
 
 const FILTER_LABELS = {
-  q: "Search", class: "Class", family: "Problem family", collection: "Collection", unc_in: "Uncertainty",
+  q: "Search", class: "Class", problem_family: "Problem family", collection: "Collection", unc_in: "Uncertainty",
   family: "Set", u_type: "Parameters", decision_dependent: "Decision-dependent", y_type: "Second stage",
   y_eq: "Second-stage equalities", complete_recourse: "Complete recourse", big_m: "Big-M", data_provenance: "Data", uncertainty_provenance: "Uncertainty sets", formulation: "Formulation", status: "Status",
 };
@@ -112,7 +112,7 @@ function parseMask(text, type) {
 const FILTERS = {
   q: (r, v) => `${r.instance} ${r.collection} ${r.model} ${r.family}`.toLowerCase().includes(v.toLowerCase()),
   class: (r, v) => r.class === v,
-  family: (r, v) => r.family === v,
+  problem_family: (r, v) => r.family === v,
   collection: (r, v) => r.collection === v,
   unc_in: (r, v) => ({
     only_obj: r.unc_obj && !r.unc_rhs && !r.unc_mat_x && !r.unc_mat_y,
@@ -396,7 +396,7 @@ loadIndex().then(index => {
     const select = f.elements[name];
     for (const v of values) select.insertAdjacentHTML("beforeend", `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`);
   };
-  fill("family", [...new Set(index.records.map(r => r.family))].sort());
+  fill("problem_family", [...new Set(index.records.map(r => r.family))].sort());
   fill("collection", index.collections.map(c => c.name));
   buildSegments();
 
