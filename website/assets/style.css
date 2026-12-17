@@ -376,6 +376,17 @@ details.readme { margin-top: 1.2rem; border-top: 1px solid var(--line-2); paddin
 details.readme summary { cursor: pointer; font-weight: 600; color: var(--primary); }
 details.readme h2 { font-size: 1.1rem; margin-top: 1.4rem; }
 details.readme h3 { font-size: 1rem; }
+.collection-detail .head h1 { margin: 0 0 0.4rem; }
+div.readme { margin-top: 1.6rem; }
+div.readme h2 { font-size: 1.25rem; margin-top: 1.8rem; }
+div.readme h3 { font-size: 1.05rem; margin-top: 1.3rem; }
+div.readme table { border-collapse: collapse; margin: .8rem 0; font-size: .9rem; }
+div.readme th, div.readme td { border-bottom: 1px solid var(--line-2); padding: .35rem .6rem; text-align: left; }
+.set-toggle { cursor: pointer; background: none; border: 0; padding: 0 .3rem 0 0; color: var(--primary); font-size: .8rem; }
+tr.sub td { background: var(--bg-2, #f7f8fa); }
+tr.sub table.sets { border-collapse: collapse; font-size: .82rem; margin: .2rem 0 .2rem 1.4rem; }
+tr.sub table.sets th, tr.sub table.sets td { padding: .2rem .8rem .2rem 0; text-align: left; border: 0; background: none; height: auto; }
+tr.sub table.sets th { color: var(--muted, #64748b); font-weight: 600; font-size: .72rem; text-transform: uppercase; letter-spacing: .04em; position: static; }
 .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.2rem 0; }
 
 /* ── instance page ───────────────────────────────────────────────────── */

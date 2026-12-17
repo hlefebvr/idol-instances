@@ -530,6 +530,7 @@ COLUMNS = [
     "unc_obj", "unc_rhs", "unc_mat_x", "unc_mat_y",
     "unc_family", "unc_params", "n_u", "n_u_c", "n_u_b", "n_u_i", "m_u", "decision_dependent",
     "complete_recourse", "big_m", "data_provenance", "uncertainty_provenance", "formulation", "status", "best_objective",
+    "sets",
 ]
 
 
@@ -656,6 +657,8 @@ def build_index(root: Path) -> dict:
                         "formulation": model_meta.get("formulation", ""),
                         "status": status,
                         "best_objective": best if any(b is not None for b in best) else None,
+                        # one entry per uncertainty set of the family: [parameter, status, objective, origin]
+                        "sets": [[e["param"], e["status"], e["objective"], e["origin"]] for e in set_entries],
                     }
                     rows.append([row[c] for c in COLUMNS])
                     coll_rows += 1

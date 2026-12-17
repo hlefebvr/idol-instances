@@ -5,10 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Collections · Robust Instance Library</title>
   <link rel="stylesheet" href="assets/style.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <script src="assets/common.js"></script>
 </head>
 <body>
@@ -17,73 +13,28 @@
     <div class="eyebrow">Sources</div>
     <h1>Collections</h1>
     <p class="lead">
-      A collection gathers the instances of one paper. Each instance comes with one or several models
-      (where the uncertainty enters the problem) and one or several uncertainty sets.
+      A collection gathers the instances of one paper and one application. Each instance comes with one or several
+      models (where the uncertainty enters the problem) and one or several uncertainty sets. For a given instance and
+      uncertainty set, all models of a collection have the same optimal value.
     </p>
   </div>
-  <div class="table-plain-wrap" id="toc"></div>
-  <div id="collections" style="margin-top:2rem"><p class="loading">Loading…</p></div>
+  <div class="table-plain-wrap" id="toc"><p class="loading">Loading…</p></div>
 </main>
 <script>
-// GitHub-flavoured math: ```math blocks become display math, $$...$$ and $...$ are kept for KaTeX.
-function renderMarkdown(md) {
-  const blocks = [];
-  const protect = s => { blocks.push(s); return `@@MATH${blocks.length - 1}@@`; };
-  md = md.replace(/```math\n([\s\S]*?)```/g, (_, m) => protect(`$$${m}$$`))
-         .replace(/\$\$([\s\S]*?)\$\$/g, (all) => protect(all))
-         .replace(/\$([^$\n]+?)\$/g, (all) => protect(all));
-  let html = window.marked ? marked.parse(md) : `<pre>${escapeHtml(md)}</pre>`;
-  return html.replace(/@@MATH(\d+)@@/g, (_, i) => escapeHtml(blocks[+i]));
-}
-
-function modelTable(coll) {
-  return `<div class="table-plain-wrap" style="margin-top:1rem"><table class="plain"><thead><tr><th>Model</th><th>Description</th><th>Formulation</th><th>Complete recourse</th></tr></thead><tbody>${
-    Object.entries(coll.models).map(([name, m]) =>
-      `<tr><td><code>${escapeHtml(name)}</code></td><td>${escapeHtml(m.description || "")}</td><td>${provenanceBadge("formulation", m.formulation)}</td><td>${fmtBool(m.complete_recourse ?? null)}</td></tr>`).join("")
-  }</tbody></table></div>`;
-}
-
 loadIndex().then(index => {
   document.getElementById("toc").innerHTML = `<table class="plain">
-    <thead><tr><th>Collection</th><th>Application</th><th>Class</th><th class="num">Instances</th><th>Provenance (data, sets)</th></tr></thead>
+    <thead><tr><th>Collection</th><th>Application</th><th>Class</th><th>Models</th><th class="num">Instances</th><th>Provenance (data, sets)</th><th></th></tr></thead>
     <tbody>${index.collections.map(c => `<tr>
-      <td><a href="#${encodeURIComponent(c.name)}" class="mono" style="font-size:.85rem">${escapeHtml(c.name)}</a></td>
+      <td><a href="${collectionUrl(c.name)}">${escapeHtml(c.title)}</a><div class="mono hint" style="font-size:.78rem">${escapeHtml(c.name)}</div></td>
       <td>${escapeHtml(c.application_name || c.application)}</td>
       <td>${c.classes.map(classBadge).join(" ")}</td>
-      <td class="num">${c.n_instances}</td>
-      <td>${provenanceBadges(c)}</td></tr>`).join("")}</tbody></table>`;
-
-  document.getElementById("collections").innerHTML = index.collections.map(c => `
-    <section class="card collection-detail" id="${escapeHtml(c.name)}">
-      <div class="head">
-        <div>
-          <h2>${escapeHtml(c.title)}</h2>
-          <div style="display:flex;gap:.4rem;flex-wrap:wrap;align-items:center">${c.classes.map(classBadge).join("")}${provenanceBadges(c)}<code>${escapeHtml(c.name)}</code></div>
-        </div>
-        <div class="actions">
-          <a class="btn small primary" href="instances.html#collection=${encodeURIComponent(c.name)}">Browse ${c.n_instances} instances</a>
-          <a class="btn small" href="downloads/${encodeURIComponent(c.name)}.tar.xz">Download</a>
-          <a class="btn small" href="${index.meta.source_url}/${encodeURIComponent(c.name)}">GitHub</a>
-        </div>
-      </div>
-      <p style="margin-top:1rem">${escapeHtml(c.summary)}</p>
-      <dl class="kv">
-        <dt>Application</dt><dd>${escapeHtml(c.application_name || c.application)}</dd>
-        <dt>Uncertainty sets</dt><dd>${c.uncertainty_families.map(escapeHtml).join(", ")}</dd>
-        <dt>Provenance</dt><dd>${provenanceDetails(c)}</dd>
-        <dt>References</dt><dd><ul class="refs">${c.references.map(r => `<li>${formatReference(r)} <span class="hint">(${escapeHtml(r.role)})</span></li>`).join("") || '<li class="na">to be added</li>'}</ul></dd>
-      </dl>
-      ${modelTable(c)}
-      ${c.readme ? `<details class="readme"><summary>Mathematical description of the models</summary>${renderMarkdown(c.readme)}</details>` : ""}
-    </section>`).join("");
-
-  if (window.renderMathInElement) {
-    renderMathInElement(document.getElementById("collections"), {
-      delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }],
-      throwOnError: false,
-    });
-  }
-  if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+      <td>${Object.keys(c.models).map(m => `<code>${escapeHtml(m)}</code>`).join(" ")}</td>
+      <td class="num"><a href="instances.html#collection=${encodeURIComponent(c.name)}">${c.n_instances}</a></td>
+      <td>${provenanceBadges(c)}</td>
+      <td><a class="btn small" href="downloads/${encodeURIComponent(c.name)}.tar.xz">.tar.xz</a></td></tr>`).join("")}</tbody></table>`;
+  // old links collections.html#<name> now go to the collection's page
+  const old = decodeURIComponent(location.hash.slice(1));
+  if (old && index.collectionsByName[old]) location.replace(collectionUrl(old));
 });
 </script>
 </body>

@@ -230,7 +230,7 @@ loadIndex().then(index => {
     const ref = c.references[0];
     const color = CLASS_COLORS[c.classes[0]] || "#64748b";
     const k = solved[c.name] || 0;
-    return `<a class="coll-row" href="collections.html#${encodeURIComponent(c.name)}">
+    return `<a class="coll-row" href="${collectionUrl(c.name)}">
       <div><div class="t">${escapeHtml(c.application_name || c.application)}</div>
         <div class="a">${escapeHtml(ref ? `${ref.authors} (${ref.year})` : c.title)}</div></div>
       <div class="mono a" style="font-size:.8rem">${escapeHtml(c.name)}</div>

@@ -9,7 +9,7 @@ const kindCol = (key, letter, group, what) => ({
 
 const COLUMNS = [
   { key: "instance", label: "Instance", group: "Instance", type: "text", first: true,
-    render: r => `<a href="instance.html#${encodeURIComponent(r.collection + "/" + r.instance)}">${escapeHtml(r.instance)}</a>` },
+    render: r => `<button type="button" class="set-toggle" data-id="${escapeHtml(r.id)}" title="one line per uncertainty set" aria-expanded="${OPEN.has(r.id)}">${OPEN.has(r.id) ? "▾" : "▸"}</button><a href="instance.html#${encodeURIComponent(r.collection + "/" + r.instance)}">${escapeHtml(r.instance)}</a>` },
   { key: "collection", label: "Collection", group: "Instance", type: "text", hidden: true },
   { key: "application", label: "App.", group: "Instance", type: "text", title: "application" },
   { key: "model", label: "Model", group: "Instance", type: "text" },
@@ -50,8 +50,11 @@ const COLUMNS = [
 
   { key: "status", label: "Status", group: "Solution", type: "text" },
   { key: "best_objective", label: "Best obj.", group: "Solution", type: "text", sortable: false,
+    title: "best known objective values, one per uncertainty set of the family (expand the row for details)",
     value: r => (r.best_objective || []).filter(x => x !== null).join(" "),
-    render: r => r.best_objective ? r.best_objective.map(x => x === null ? "–" : x).join(", ") : '<span class="na">–</span>' },
+    render: r => !r.best_objective ? '<span class="na">–</span>'
+      : r.sets.length === 1 ? escapeHtml(r.best_objective[0])
+      : `${r.best_objective.filter(x => x !== null).length} / ${r.sets.length} known` },
 ];
 
 const FILTER_LABELS = {
@@ -61,6 +64,7 @@ const FILTER_LABELS = {
 };
 
 const state = { sort: { key: "instance", dir: 1 }, page: 0, masks: {}, filters: {}, hidden: null };
+const OPEN = new Set(); // ids of the expanded rows (one sub-row per uncertainty set)
 let INDEX = null;
 let FILTERED = [];
 const form = () => document.getElementById("filters");
@@ -268,7 +272,11 @@ function renderBody() {
     const raw = r[c.key];
     const v = c.render ? c.render(r) : c.type === "bool" ? fmtBool(raw) : escapeHtml(raw);
     return `<td class="${cellClass(c, starts)}${c.kind && raw === 0 ? " zero" : ""}">${v}</td>`;
-  }).join("")}</tr>`).join("") : `<tr><td colspan="${cols.length}" class="empty text">No instance matches these filters.</td></tr>`;
+  }).join("")}</tr>${OPEN.has(r.id) ? setRows(r, cols.length) : ""}`).join("") : `<tr><td colspan="${cols.length}" class="empty text">No instance matches these filters.</td></tr>`;
+  tbody.querySelectorAll(".set-toggle").forEach(b => b.addEventListener("click", () => {
+    if (OPEN.has(b.dataset.id)) OPEN.delete(b.dataset.id); else OPEN.add(b.dataset.id);
+    renderBody();
+  }));
 
   const instances = new Set(FILTERED.map(r => `${r.collection}/${r.instance}`)).size;
   document.getElementById("count").innerHTML =
@@ -288,6 +296,18 @@ function renderBody() {
     update(false);
     document.querySelector(".table-scroll").scrollTop = 0;
   }));
+}
+
+// sub-row of an expanded row: one line per uncertainty set of the family
+function setRows(r, span) {
+  const lines = r.sets.map(([param, status, objective, origin]) => `<tr>
+      <td>${escapeHtml(r.unc_family)} ${param === null ? "" : `<span class="hint">${escapeHtml(paramLabel(r.unc_family, param))}</span>`}</td>
+      <td>${escapeHtml(status)}</td>
+      <td class="num">${objective ?? '<span class="na">–</span>'}</td>
+      <td>${origin ? provenanceBadge("origin", origin) : ""}</td></tr>`).join("");
+  return `<tr class="sub"><td colspan="${span}" class="text"><table class="sets">
+    <thead><tr><th>Uncertainty set</th><th>Status</th><th>Best objective</th><th>Origin</th></tr></thead>
+    <tbody>${lines}</tbody></table></td></tr>`;
 }
 
 function renderChips() {

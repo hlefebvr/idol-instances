@@ -124,14 +124,24 @@ model.mps</code></pre>
     first-stage constraints, and \(Y\) the second-stage bounds and integrality, so recourse may be continuous or
     discrete. With \(Y(x,u) = \{ y \in Y : T(u)x + W(u)y \ge h(u) \}\):
   </p>
-  <ul>
-    <li><strong>Static:</strong> \(\inf_{x\in X} \sup_{u\in U(x)} c(u)^\top x\) subject to \(A(u)x \ge b(u)\) for all \(u \in U(x)\).</li>
-    <li><strong>Two-stage:</strong> \(\inf_{x\in X} \sup_{u\in U(x)} \big[ c(u)^\top x + \inf_{y \in Y(x,u)} d(u)^\top y \big]\).</li>
-    <li><strong>Wait-and-see follower:</strong> the inner infimum is taken over
-      \(S(x,u) = \arg\min \{ f^\top y : y \in Y(x,u) \}\), where \(f\) is the follower's objective of
-      <code>stages.aux</code>. Taking the infimum over \(S(x,u)\) means that ties are broken in favor of the leader
-      (<em>optimistic</em> setting).</li>
-  </ul>
+  <p><strong>Static.</strong></p>
+  \[
+    \inf_{x \in X} \ \sup_{u \in U(x)} \ c(u)^\top x
+    \quad \text{subject to} \quad A(u)\,x \ge b(u) \quad \forall u \in U(x).
+  \]
+  <p><strong>Two-stage.</strong></p>
+  \[
+    \inf_{x \in X} \ \sup_{u \in U(x)} \ \Big[ c(u)^\top x + \inf_{y \in Y(x,u)} d(u)^\top y \Big].
+  \]
+  <p><strong>Wait-and-see follower.</strong> The inner infimum is taken over the follower's optimal solutions,</p>
+  \[
+    \inf_{x \in X} \ \sup_{u \in U(x)} \ \Big[ c(u)^\top x + \inf_{y \in S(x,u)} d(u)^\top y \Big],
+    \qquad S(x,u) = \operatorname*{arg\,min} \big\{ f^\top y : y \in Y(x,u) \big\},
+  \]
+  <p>
+    where \(f\) is the follower's objective of <code>stages.aux</code>. Taking the infimum over \(S(x,u)\) means
+    that ties are broken in favor of the leader (<em>optimistic</em> setting).
+  </p>
   <p>
     By convention, \(\inf \emptyset = +\infty\): a first-stage decision \(x\) for which some scenario has no
     feasible second stage is infeasible. Infima and suprema are used because they need not be attained, for

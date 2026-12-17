@@ -31,7 +31,8 @@ const GITHUB_ICON = `<svg width="16" height="16" viewBox="0 0 24 24" fill="curre
 
 function renderChrome() {
   const here = location.pathname.split("/").pop() || "index.html";
-  const active = href => here === href || (here === "instance.html" && href === "instances.html");
+  const active = href => here === href || (here === "instance.html" && href === "instances.html")
+    || (here === "collection.html" && href === "collections.html");
   const header = document.createElement("header");
   header.className = "site";
   header.innerHTML = `<div class="inner">
@@ -99,6 +100,29 @@ function instanceScript(meta, ids, details, origin) {
   }
   return lines.join("\n") + "\n";
 }
+
+// Markdown with GitHub-flavoured math: ```math blocks become display math, $$...$$ and $...$ are kept for KaTeX.
+function renderMarkdown(md) {
+  const blocks = [];
+  const protect = s => { blocks.push(s); return `@@MATH${blocks.length - 1}@@`; };
+  md = md.replace(/```math\n([\s\S]*?)```/g, (_, m) => protect(`$$${m}$$`))
+         .replace(/\$\$([\s\S]*?)\$\$/g, (all) => protect(all))
+         .replace(/\$([^$\n]+?)\$/g, (all) => protect(all));
+  const html = window.marked ? marked.parse(md) : `<pre>${escapeHtml(md)}</pre>`;
+  return html.replace(/@@MATH(\d+)@@/g, (_, i) => escapeHtml(blocks[+i]));
+}
+
+// Typeset the $...$ and $$...$$ of an element with KaTeX (pages that load it).
+function renderMath(el) {
+  if (el && window.renderMathInElement) {
+    renderMathInElement(el, {
+      delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }],
+      throwOnError: false,
+    });
+  }
+}
+
+function collectionUrl(name) { return `collection.html#${encodeURIComponent(name)}`; }
 
 function escapeHtml(s) {
   return String(s ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));

@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Instance · Robust Instance Library</title>
   <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <script src="assets/common.js"></script>
 </head>
 <body>
@@ -91,7 +94,7 @@ Promise.all([loadIndex(), loadInstances()]).then(([index, instances]) => {
       </tr>`).join("");
 
   main.innerHTML = `
-    <div class="crumbs"><a href="instances.html">Instances</a> / <a href="collections.html#${encodeURIComponent(collName)}">${escapeHtml(collName)}</a></div>
+    <div class="crumbs"><a href="instances.html">Instances</a> / <a href="${collectionUrl(collName)}">${escapeHtml(collName)}</a></div>
     <div class="instance-head">
       <div>
         <h1>${escapeHtml(instName)}</h1>
@@ -106,7 +109,7 @@ Promise.all([loadIndex(), loadInstances()]).then(([index, instances]) => {
     <div class="card">
       <dl class="kv">
         <dt>Application</dt><dd>${escapeHtml(coll.application_name || coll.application)}</dd>
-        <dt>Collection</dt><dd><a href="collections.html#${encodeURIComponent(collName)}">${escapeHtml(coll.title)}</a></dd>
+        <dt>Collection</dt><dd><a href="${collectionUrl(collName)}">${escapeHtml(coll.title)}</a> <span class="hint">(problem definition and models)</span></dd>
         <dt>Provenance</dt><dd>${provenanceDetails(coll)}</dd>
         <dt>References</dt><dd><ul class="refs">${coll.references.map(ref => `<li>${formatReference(ref)} <span class="hint">(${escapeHtml(ref.role)})</span></li>`).join("") || '<li class="na">to be added</li>'}</ul></dd>
       </dl>
@@ -130,6 +133,7 @@ Promise.all([loadIndex(), loadInstances()]).then(([index, instances]) => {
       <tbody>${results}</tbody>
     </table></div>
   `;
+  renderMath(main);
   document.getElementById("download-script").addEventListener("click", () => {
     download(`download-${instName}.sh`, instanceScript(meta, [id], instances, location.href), "text/x-shellscript");
   });
