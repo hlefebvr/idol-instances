@@ -4,7 +4,7 @@
 # Usage: ./build_and_run.sh [--no-build] [port]   (default port: 8000)
 #        PYTHON=/path/to/python3 ./build_and_run.sh
 #
-#   --no-build   do not rebuild the archives (downloads/*.tar.xz, slow): the pages and the index are rebuilt,
+#   --no-build   do not rebuild the archives (downloads/*.tar.gz): the pages and the index are rebuilt,
 #                and the archives of the previous build in _site/downloads are kept as they are (possibly outdated)
 #
 # Requires Python 3.11 or later (standard library only). Can be run from any directory.

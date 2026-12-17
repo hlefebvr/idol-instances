@@ -13,28 +13,25 @@
   <div class="eyebrow">Get the data</div>
   <h1>Downloads</h1>
   <p class="lead">
-    Download the whole library or one collection as a <code>.tar.xz</code> archive (extract it with
-    <code>tar -xJf &lt;file&gt;</code>). To download single instances, use the “Download script” button of an instance
+    Download one collection as a <code>.tar.gz</code> archive (extract it with <code>tar -xzf &lt;file&gt;</code>),
+    or the whole library from the Git repository (below). To download single instances, use the “Download script” button of an instance
     page, or filter the instances on the <a href="instances.html">instances page</a> and click on “Download script”:
     the script fetches the files from the repository.
   </p>
   </div>
   <div id="downloads"><p>Loading…</p></div>
-  <h2>From the repository</h2>
-  <p>All files are also available from the Git repository:</p>
+  <h2>Whole library</h2>
+  <p>All collections are in the Git repository:</p>
   <pre><code>git clone https://github.com/hlefebvr/idol-instances.git</code></pre>
 </main>
 <script>
 Promise.all([loadIndex(), fetch("data/downloads.json").then(r => r.json())]).then(([index, downloads]) => {
   const rows = index.collections.map(c => `<tr>
-      <td><a class="mono" style="font-size:.85rem" href="downloads/${encodeURIComponent(c.name)}.tar.xz">${escapeHtml(c.name)}.tar.xz</a></td>
+      <td><a class="mono" style="font-size:.85rem" href="downloads/${encodeURIComponent(c.name)}.tar.gz">${escapeHtml(c.name)}.tar.gz</a></td>
       <td>${c.classes.map(classBadge).join(" ")}</td>
       <td class="num">${c.n_instances}</td>
       <td class="num">${fmtBytes(downloads.collections[c.name])}</td></tr>`).join("");
   document.getElementById("downloads").innerHTML = `
-    <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1.2rem">
-      <div><h3 style="margin:0">Whole library</h3><span class="hint">all collections · ${fmtBytes(downloads.all)}</span></div>
-      <a class="btn primary" href="downloads/robust.tar.xz">Download robust.tar.xz</a></div>
     <div class="table-plain-wrap"><table class="plain">
       <thead><tr><th>Collection</th><th>Class</th><th class="num">Instances</th><th class="num">Size</th></tr></thead>
       <tbody>${rows}</tbody>

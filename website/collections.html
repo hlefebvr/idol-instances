@@ -31,7 +31,7 @@ loadIndex().then(index => {
       <td>${Object.keys(c.models).map(m => `<code>${escapeHtml(m)}</code>`).join(" ")}</td>
       <td class="num"><a href="instances.html#collection=${encodeURIComponent(c.name)}">${c.n_instances}</a></td>
       <td>${provenanceBadges(c)}</td>
-      <td><a class="btn small" href="downloads/${encodeURIComponent(c.name)}.tar.xz">.tar.xz</a></td></tr>`).join("")}</tbody></table>`;
+      <td><a class="btn small" href="downloads/${encodeURIComponent(c.name)}.tar.gz">.tar.gz</a></td></tr>`).join("")}</tbody></table>`;
   // old links collections.html#<name> now go to the collection's page
   const old = decodeURIComponent(location.hash.slice(1));
   if (old && index.collectionsByName[old]) location.replace(collectionUrl(old));

@@ -6,8 +6,7 @@
     data/index.json                 table rows and collections (scripts/indexer.py)
     data/instances.json             per-instance details (files, uncertainty sets)
     data/downloads.json             archive sizes
-    downloads/<collection>.tar.xz   one archive per collection
-    downloads/robust.tar.xz         every collection
+    downloads/<collection>.tar.gz   one archive per collection
 
 Archives are deterministic (sorted entries, fixed timestamps), so rebuilding from the same commit
 gives the same bytes.
@@ -19,7 +18,7 @@ Environment: GITHUB_REPOSITORY (owner/repo), GITHUB_SHA (commit), used for links
 from __future__ import annotations
 
 import argparse
-import lzma
+import gzip
 import json
 import os
 import shutil
@@ -40,21 +39,21 @@ def sorted_files(folder: Path):
     return sorted((p for p in folder.rglob("*") if p.is_file()), key=lambda p: p.as_posix())
 
 
-def write_tar_xz(target: Path, folders: list[tuple[Path, str]]) -> None:
-    """folders: (folder, name of the folder inside the archive). The tar stream is compressed on the fly with
-    xz -9, whose 64 MiB dictionary exploits the redundancy between the instances of a collection."""
+def write_tar_gz(target: Path, folder: Path, arcname: str) -> None:
+    """Archive folder as arcname/... in a gzip-compressed tar (level 6). The gzip header has no file name and a zero
+    timestamp, so the bytes depend only on the files."""
     target.parent.mkdir(parents=True, exist_ok=True)
-    with lzma.open(target, "wb", format=lzma.FORMAT_XZ, check=lzma.CHECK_CRC64, preset=9) as xz, \
-            tarfile.open(fileobj=xz, mode="w", format=tarfile.PAX_FORMAT) as tar:
-        for folder, arcname in folders:
-            for path in sorted_files(folder):
-                info = tar.gettarinfo(str(path), arcname=f"{arcname}/{path.relative_to(folder).as_posix()}")
-                info.mtime = FIXED_MTIME
-                info.uid = info.gid = 0
-                info.uname = info.gname = ""
-                info.mode = 0o644
-                with path.open("rb") as f:
-                    tar.addfile(info, f)
+    with target.open("wb") as raw, \
+            gzip.GzipFile(filename="", mode="wb", fileobj=raw, compresslevel=6, mtime=0) as gz, \
+            tarfile.open(fileobj=gz, mode="w", format=tarfile.PAX_FORMAT) as tar:
+        for path in sorted_files(folder):
+            info = tar.gettarinfo(str(path), arcname=f"{arcname}/{path.relative_to(folder).as_posix()}")
+            info.mtime = FIXED_MTIME
+            info.uid = info.gid = 0
+            info.uname = info.gname = ""
+            info.mode = 0o644
+            with path.open("rb") as f:
+                tar.addfile(info, f)
 
 
 def git_commit() -> str:
@@ -111,25 +110,19 @@ def main(argv=None) -> int:
     with (data / "instances.json").open("w") as f:
         json.dump(index["instances"], f, separators=(",", ":"))
 
-    downloads = {"collections": {}, "all": None}
+    # one archive per collection; there is no archive of the whole library, which would double the size of the
+    # site (the GitHub Pages limit is 1 GB): the whole library is available from the Git repository
+    downloads = {"collections": {}}
     if args.keep_archives:
-        for archive in sorted((out / "downloads").glob("*.tar.xz")):
-            name = archive.name[:-len(".tar.xz")]
-            if name == "robust":
-                downloads["all"] = archive.stat().st_size
-            else:
-                downloads["collections"][name] = archive.stat().st_size
+        for archive in sorted((out / "downloads").glob("*.tar.gz")):
+            downloads["collections"][archive.name[:-len(".tar.gz")]] = archive.stat().st_size
     elif not args.no_archives:
         collection_root = ROOT / "robust" / "collection"
-        folders = sorted(p for p in collection_root.iterdir() if p.is_dir())
-        for coll in folders:
-            target = out / "downloads" / f"{coll.name}.tar.xz"
-            write_tar_xz(target, [(coll, coll.name)])
+        for coll in sorted(p for p in collection_root.iterdir() if p.is_dir()):
+            target = out / "downloads" / f"{coll.name}.tar.gz"
+            write_tar_gz(target, coll, coll.name)
             downloads["collections"][coll.name] = target.stat().st_size
             print(f"archived {coll.name}", file=sys.stderr)
-        target = out / "downloads" / "robust.tar.xz"
-        write_tar_xz(target, [(coll, f"robust/{coll.name}") for coll in folders])
-        downloads["all"] = target.stat().st_size
     with (data / "downloads.json").open("w") as f:
         json.dump(downloads, f)
 
