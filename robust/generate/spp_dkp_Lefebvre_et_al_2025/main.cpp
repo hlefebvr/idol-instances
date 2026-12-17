@@ -7,6 +7,7 @@
 // https://github.com/simstevens/ddro-via-bilevel (instances/shortest_path_discrete_knapsack):
 //   - <name>.graphml: directed graph, arc costs dbar_a, source and target nodes;
 //   - <name>.kp: seed, budget b, decision-dependence weights w_a, knapsack weights f_a (arcs in graphml order).
+// The 2-node graphs are skipped: their only s-t path is the arc s -> t, so there is no decision to make.
 // The models are built from these files (the authors' .mps file of shortest_path_18_8 is missing from their
 // repository); for the other 99 instances, they coincide with the authors' .mps files.
 //
@@ -178,7 +179,9 @@ int main(int t_argc, const char** t_argv) {
 
     std::set<std::filesystem::path> files;
     for (const auto& entry : std::filesystem::directory_iterator(src_folder)) {
-        if (entry.path().extension() == ".graphml") { files.insert(entry.path()); }
+        if (entry.path().extension() != ".graphml") { continue; }
+        if (entry.path().stem().string().rfind("shortest_path_2_", 0) == 0) { continue; }  // a single s-t path
+        files.insert(entry.path());
     }
 
     Env env;

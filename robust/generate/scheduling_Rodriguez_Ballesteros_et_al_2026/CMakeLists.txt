@@ -1,2 +1,0 @@
-add_executable(scheduling_Rodriguez_Ballesteros_et_al_2026 main.cpp)
-target_link_libraries(scheduling_Rodriguez_Ballesteros_et_al_2026 PUBLIC idol)

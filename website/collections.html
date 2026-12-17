@@ -25,7 +25,7 @@ loadIndex().then(index => {
   document.getElementById("toc").innerHTML = `<table class="plain">
     <thead><tr><th>Collection</th><th>Application</th><th>Class</th><th>Models</th><th class="num">Instances</th><th>Provenance (data, sets)</th><th></th></tr></thead>
     <tbody>${index.collections.map(c => `<tr>
-      <td><a href="${collectionUrl(c.name)}">${escapeHtml(c.title)}</a><div class="mono hint" style="font-size:.78rem">${escapeHtml(c.name)}</div></td>
+      <td><a class="mono" style="font-size:.85rem" href="${collectionUrl(c.name)}">${escapeHtml(c.name)}</a></td>
       <td>${escapeHtml(c.application_name || c.application)}</td>
       <td>${c.classes.map(classBadge).join(" ")}</td>
       <td>${Object.keys(c.models).map(m => `<code>${escapeHtml(m)}</code>`).join(" ")}</td>

@@ -40,8 +40,9 @@ Epigraph form, in which the deviations are coefficients of the constraint matrix
 
 ## Instances
 
-There are 100 instances, `shortest_path_<n>_<k>`, with $n \in \{2, 4, \dots, 20\}$ nodes and $k = 1, \dots, 10$. As
-described in Section 5.2.1 of the paper:
+There are 90 instances, `shortest_path_<n>_<k>`, with $n \in \{4, 6, \dots, 20\}$ nodes and $k = 1, \dots, 10$. The
+repository also has 10 graphs with 2 nodes, which are left out: their only $s$-$t$ path is the arc $s \to t$, so
+there is no decision to make. The graphs are generated as described in Section 5.2.1 of the paper:
 - nodes are uniform points on a $100\times 100$ grid, and $\bar d_a$ is the Euclidean distance;
 - $s$ and $t$ are the two furthest nodes;
 - the 20% longest arcs of the complete graph are removed;
