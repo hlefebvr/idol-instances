@@ -17,7 +17,8 @@ U(x) = \Big\{ u \in \{0,1\}^{A} : \sum_{a\in A} u_a \le \Gamma, \ u_a \le 1 - x_
 ```
 
 where $Y$ is the set of $s$-$t$ paths, and $\Gamma = 0.1\,|A|$, as in the authors' files. Since $u$ is binary, this
-is equivalent to $\lfloor 0.1 |A| \rfloor$. Hedging an arc ($x_a = 1$) removes its uncertainty. In the discrete
+is equivalent to $\lfloor 0.1 |A| \rfloor$. For the 10 instances with 2 nodes, $|A| = 2$ and $\Gamma = 0.2$: no arc can
+deviate, as in the authors' files. Hedging an arc ($x_a = 1$) removes its uncertainty. In the discrete
 set, the reduction fraction $\gamma_a$ of the continuous set is 1; the `rate` 0.2 stored in the `.graphml` files is
 only used by the continuous set.
 
@@ -53,4 +54,6 @@ in Section 5.2.1:
 The library builds the models from the `.graphml` files; the `.kp` files of that folder of the repository are not
 used by this problem.
 
-Uncertainty set: `discrete_budgeted.lp`, decision-dependent.
+Uncertainty set: `discrete_budgeted.lp`, decision-dependent. Its hedging variables `x_<i>_<j>` are the decision variables of `model.mps`
+(matched by name), fixed when the adversary chooses $u$: they are not uncertain parameters. A reader that treats
+them as adversarial variables solves a different problem (see the file format page).

@@ -9,9 +9,8 @@
 //   first stage:  commitment u, start-up v, shut-down w, start-up categories delta, with the constraints and costs
 //                 involving only them (no-load cost CP^1 u, start-up costs);
 //   second stage: dispatch p, reserves r, piecewise cost c and lambda, renewable output, and
-//                 - network (default): DC power flow on the RTS-GMLC network (bus angles, branch flows with their
-//                   continuous rating, the DC line), one energy balance per bus and period;
-//                 - copper plate (COPPER_PLATE): one energy balance per period, no network.
+//                 DC power flow on the RTS-GMLC network (bus angles, branch flows with their continuous rating,
+//                 the DC line), one energy balance per bus and period.
 // Uncertain nodal loads (paper, eq. (5)): d_bt = dbar_bt + dhat_bt (up_bt - um_bt), with dbar_bt = D(t) * share_b
 // (RTS-GMLC bus load shares), dhat = 0.1 dbar, and per period sum_b (up_bt + um_bt) <= Delta, up, um in [0, 1].
 // Slacks (paper, Section III: slack in the energy balance; Section V: penalty kappa = 5000 $/MWh on energy,
@@ -143,7 +142,7 @@ Day read_day(const std::filesystem::path& t_path) {
 std::string id(const std::string& t_name, unsigned int t) { return t_name + "_" + std::to_string(t); }
 
 std::tuple<Model, Robust::Description, Bilevel::Description>
-build_model(Env& t_env, const Day& t_day, const Network& t_network, bool t_copper_plate) {
+build_model(Env& t_env, const Day& t_day, const Network& t_network) {
 
     const unsigned int T = t_day.T;
     Model model(t_env);
@@ -245,7 +244,7 @@ build_model(Env& t_env, const Day& t_day, const Network& t_network, bool t_coppe
 
     // ---------- second stage: dispatch ----------
     std::map<std::string, LinExpr<Var>> injection_by_bus_t;   // key: bus_t
-    std::vector<LinExpr<Var>> injection_t(T + 1), reserve_t(T + 1);
+    std::vector<LinExpr<Var>> reserve_t(T + 1);
     const auto key = [](const std::string& b, unsigned int t) { return b + "#" + std::to_string(t); };
 
     for (const auto& g : t_day.thermal) {
@@ -278,7 +277,6 @@ build_model(Env& t_env, const Day& t_day, const Network& t_network, bool t_coppe
             }
             const LinExpr<Var> output = p.back() + g.p_min * u_g[t - 1];
             injection_by_bus_t[key(g.bus, t)] += output;
-            injection_t[t] += output;
             reserve_t[t] += r.back();
         }
         const double initial = g.on_t0 * (g.p_t0 - g.p_min);
@@ -289,7 +287,6 @@ build_model(Env& t_env, const Day& t_day, const Network& t_network, bool t_coppe
         for (unsigned int t = 1 ; t <= T ; ++t) {
             const auto pw = lower(model.add_var(ren.p_min[t - 1], ren.p_max[t - 1], Continuous, 0, "pw_" + id(ren.name, t)));
             injection_by_bus_t[key(ren.bus, t)] += pw;
-            injection_t[t] += pw;
         }
     }
     for (unsigned int t = 1 ; t <= T ; ++t) {   // (3) with shortfall
@@ -307,47 +304,36 @@ build_model(Env& t_env, const Day& t_day, const Network& t_network, bool t_coppe
         return result;
     };
 
-    if (t_copper_plate) {
-        for (unsigned int t = 1 ; t <= T ; ++t) {   // (2) with shedding and over-generation
-            const auto shed = lower(model.add_var(0, Inf, Continuous, PENALTY, "shed_" + std::to_string(t)));
-            const auto over = lower(model.add_var(0, Inf, Continuous, PENALTY, "over_" + std::to_string(t)));
-            const auto balance = lower(model.add_ctr(injection_t[t] + shed - over == t_day.demand[t - 1], "balance_" + std::to_string(t)));
-            LinExpr<Var> total;
-            for (const auto& b : t_network.buses) { total += load_deviation(b, t); }
-            robust_description.set_uncertain_rhs(balance, total);
+    for (unsigned int t = 1 ; t <= T ; ++t) {
+        std::map<std::string, LinExpr<Var>> net = {};
+        for (const auto& b : t_network.buses) { net[b] = injection_by_bus_t[key(b, t)]; }
+        std::map<std::string, Var> theta;
+        for (const auto& b : t_network.buses) {
+            const double bound = b == t_network.reference ? 0. : Inf;
+            theta.emplace(b, lower(model.add_var(-bound, bound, Continuous, 0, "theta_" + id(b, t))));
         }
-    } else {
-        for (unsigned int t = 1 ; t <= T ; ++t) {
-            std::map<std::string, LinExpr<Var>> net = {};
-            for (const auto& b : t_network.buses) { net[b] = injection_by_bus_t[key(b, t)]; }
-            std::map<std::string, Var> theta;
-            for (const auto& b : t_network.buses) {
-                const double bound = b == t_network.reference ? 0. : Inf;
-                theta.emplace(b, lower(model.add_var(-bound, bound, Continuous, 0, "theta_" + id(b, t))));
-            }
-            for (const auto& br : t_network.branches) {
-                const auto flow = lower(model.add_var(-Inf, Inf, Continuous, 0, "flow_" + id(br.name, t)));
-                const auto overload = lower(model.add_var(0, Inf, Continuous, PENALTY, "overload_" + id(br.name, t)));
-                // flow = BASE_MVA (theta_from - theta_to) / x
-                lower(model.add_ctr(br.x * flow - BASE_MVA * theta.at(br.from) + BASE_MVA * theta.at(br.to) == 0, "dc_flow_" + id(br.name, t)));
-                lower(model.add_ctr(flow - overload <= br.rating, "limit_up_" + id(br.name, t)));
-                lower(model.add_ctr(flow + overload >= -br.rating, "limit_down_" + id(br.name, t)));
-                net[br.from] += -1. * flow;
-                net[br.to] += flow;
-            }
-            for (const auto& dc : t_network.dc_lines) {
-                const auto flow = lower(model.add_var(-dc.rating, dc.rating, Continuous, 0, "dc_line_" + id(dc.name, t)));
-                net[dc.from] += -1. * flow;
-                net[dc.to] += flow;
-            }
-            for (const auto& b : t_network.buses) {
-                const auto shed = lower(model.add_var(0, Inf, Continuous, PENALTY, "shed_" + id(b, t)));
-                const auto over = lower(model.add_var(0, Inf, Continuous, PENALTY, "over_" + id(b, t)));
-                const double dbar = t_day.demand[t - 1] * t_network.share.at(b);
-                const auto balance = lower(model.add_ctr(net[b] + shed - over == dbar, "balance_" + id(b, t)));
-                const auto dev = load_deviation(b, t);
-                if (!dev.empty()) { robust_description.set_uncertain_rhs(balance, dev); }
-            }
+        for (const auto& br : t_network.branches) {
+            const auto flow = lower(model.add_var(-Inf, Inf, Continuous, 0, "flow_" + id(br.name, t)));
+            const auto overload = lower(model.add_var(0, Inf, Continuous, PENALTY, "overload_" + id(br.name, t)));
+            // flow = BASE_MVA (theta_from - theta_to) / x
+            lower(model.add_ctr(br.x * flow - BASE_MVA * theta.at(br.from) + BASE_MVA * theta.at(br.to) == 0, "dc_flow_" + id(br.name, t)));
+            lower(model.add_ctr(flow - overload <= br.rating, "limit_up_" + id(br.name, t)));
+            lower(model.add_ctr(flow + overload >= -br.rating, "limit_down_" + id(br.name, t)));
+            net[br.from] += -1. * flow;
+            net[br.to] += flow;
+        }
+        for (const auto& dc : t_network.dc_lines) {
+            const auto flow = lower(model.add_var(-dc.rating, dc.rating, Continuous, 0, "dc_line_" + id(dc.name, t)));
+            net[dc.from] += -1. * flow;
+            net[dc.to] += flow;
+        }
+        for (const auto& b : t_network.buses) {
+            const auto shed = lower(model.add_var(0, Inf, Continuous, PENALTY, "shed_" + id(b, t)));
+            const auto over = lower(model.add_var(0, Inf, Continuous, PENALTY, "over_" + id(b, t)));
+            const double dbar = t_day.demand[t - 1] * t_network.share.at(b);
+            const auto balance = lower(model.add_ctr(net[b] + shed - over == dbar, "balance_" + id(b, t)));
+            const auto dev = load_deviation(b, t);
+            if (!dev.empty()) { robust_description.set_uncertain_rhs(balance, dev); }
         }
     }
 
@@ -376,12 +362,6 @@ int main(int t_argc, const char** t_argv) {
         return 1;
     }
 
-#ifdef COPPER_PLATE
-    constexpr bool copper_plate = true;
-#else
-    constexpr bool copper_plate = false;
-#endif
-
     const std::filesystem::path src_folder = t_argv[1];
     const std::filesystem::path destination_folder = t_argv[2];
     const auto network = read_network(src_folder / "network.txt");
@@ -399,7 +379,7 @@ int main(int t_argc, const char** t_argv) {
         Env env;
         const auto day = read_day(file);
         const auto folder = destination_folder / ("rts_gmlc_" + day.name);
-        to_files(build_model(env, day, network, copper_plate), folder / "models" / (copper_plate ? "copper_plate" : "dc_network"));
+        to_files(build_model(env, day, network), folder / "models" / "dc_network");
         // Delta = k sqrt(N_d), k in {0.5, 1, ..., 3} (Table II of the paper), rounded to 4 decimals
         for (const double k : { .5, 1., 1.5, 2., 2.5, 3. }) {
             const double budget = std::round(1e4 * k * std::sqrt((double) n_loads)) / 1e4;

@@ -1,6 +1,5 @@
 Two-stage adaptive robust unit commitment with uncertain nodal loads and a DC network, after
-[Bertsimas et al. (2013)](https://doi.org/10.1109/TPWRS.2012.2205021). The copper-plate variant is the collection
-`ruc_cp_Bertsimas_et_al_2013`.
+[Bertsimas et al. (2013)](https://doi.org/10.1109/TPWRS.2012.2205021).
 
 **These are not the paper's instances.** The paper uses ISO New England data (312 units, 174 loads, 2816 nodes),
 which are not public. The instances combine public data with the paper's two-stage structure and uncertainty set;

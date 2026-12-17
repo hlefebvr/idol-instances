@@ -1,4 +1,4 @@
-"""ruc_Bertsimas_et_al_2013 and ruc_cp_Bertsimas_et_al_2013: nodal loads and deviations from the PGLib-UC demand and
+"""ruc_Bertsimas_et_al_2013: nodal loads and deviations from the PGLib-UC demand and
 the RTS-GMLC bus shares, the first stage made of the commitment variables only, the PGLib-UC costs, and the
 per-period budgets k sqrt(N_d)."""
 import csv
@@ -49,24 +49,14 @@ class RobustUnitCommitment(unittest.TestCase):
                 for p, value in expected.items():
                     self.assertTrue(math.isclose(par.rhs[f"balance_{b}_{t}"][p], value, rel_tol=1e-9))
 
-    def test_copper_plate(self):
-        mps, par = self.check_common(COLLECTIONS / "ruc_cp_Bertsimas_et_al_2013" / f"rts_gmlc_{DAY}" / "models" / "copper_plate")
-        for t in range(1, self.data["time_periods"] + 1):
-            D = self.data["demand"][t - 1]
-            self.assertEqual(mps.rhs[f"balance_{t}"], D)
-            deviation = par.rhs[f"balance_{t}"]
-            self.assertEqual(len(deviation), 2 * sum(s > 0 for s in self.share.values()))
-            self.assertTrue(math.isclose(sum(v for p, v in deviation.items() if p.startswith("up_")), .1 * D, rel_tol=1e-9))
-
     def test_budgets(self):
         n_loads = sum(s > 0 for s in self.share.values())
-        for collection in ["ruc_Bertsimas_et_al_2013", "ruc_cp_Bertsimas_et_al_2013"]:
-            folder = COLLECTIONS / collection / f"rts_gmlc_{DAY}" / "uncertainty_sets"
-            budgets = sorted(float(p.stem.split("-")[1]) for p in folder.iterdir())
-            self.assertEqual(budgets, [round(k * math.sqrt(n_loads), 4) for k in (.5, 1, 1.5, 2, 2.5, 3)])
-            mps = Mps(folder / f"nodal_budgeted-{budgets[0]:g}.mps")
-            self.assertEqual(len(mps.coef["budget_1"]), 2 * n_loads)
-            self.assertEqual(mps.rhs["budget_1"], budgets[0])
+        folder = COLLECTIONS / "ruc_Bertsimas_et_al_2013" / f"rts_gmlc_{DAY}" / "uncertainty_sets"
+        budgets = sorted(float(p.stem.split("-")[1]) for p in folder.iterdir())
+        self.assertEqual(budgets, [round(k * math.sqrt(n_loads), 4) for k in (.5, 1, 1.5, 2, 2.5, 3)])
+        mps = Mps(folder / f"nodal_budgeted-{budgets[0]:g}.mps")
+        self.assertEqual(len(mps.coef["budget_1"]), 2 * n_loads)
+        self.assertEqual(mps.rhs["budget_1"], budgets[0])
 
 
 if __name__ == "__main__":

@@ -16,11 +16,11 @@ doi = "10.1007/s11081-022-09710-x"
 
 [[references]]
 role = "problem"
-authors = "B. Zeng, L. Zhao"
-title = "Solving two-stage robust optimization problems using a column-and-constraint generation method"
-venue = "Operations Research Letters 41(5):457-461"
-year = 2013
-doi = "10.1016/j.orl.2013.05.003"
+authors = "L. Zhao, B. Zeng"
+title = "An exact algorithm for two-stage robust optimization with mixed integer recourse problems"
+venue = "Technical report, University of South Florida (Optimization Online 3310)"
+year = 2012
+url = "https://optimization-online.org/2012/01/3310/"
 
 [[references]]
 role = "related"

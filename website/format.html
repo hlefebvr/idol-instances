@@ -62,7 +62,14 @@ Generals
 End</code></pre>
   <p>
     If the uncertainty set contains variables of the deterministic model, the uncertainty set is
-    <em>decision-dependent</em>.
+    <em>decision-dependent</em>. Such a variable is matched <strong>by name</strong> with the variable of
+    <code>model.mps</code> and is <strong>not</strong> chosen by the adversary: it is the decision maker's
+    (first-stage) variable, fixed at its value when the adversary chooses \(u\). The uncertainty set is then
+    \(U(x) = \{ u : (x, u) \text{ satisfies the constraints of the file} \}\), and the file declares such a variable
+    only so that it is a valid LP file (its bounds and type repeat those of <code>model.mps</code>). For example, with
+    <code>hedging_a: x_a + u_a &lt;= 1</code>, hedging arc \(a\) (\(x_a = 1\)) forces \(u_a = 0\). A reader that does
+    not apply this convention, e.g., one that treats <code>x_a</code> as one more uncertain parameter, solves a
+    different problem.
   </p>
 
   <h2>The parameterization (<code>uncertainty.par</code>)</h2>

@@ -52,4 +52,6 @@ The library builds the models from the `.graphml` (graph, $\bar d$, $s$, $t$) an
 arc order of the `.graphml`) files. The repository lacks the `.mps` file of `shortest_path_18_8`; the raw data of
 that instance are present.
 
-Uncertainty set: `discrete_knapsack.lp`, decision-dependent.
+Uncertainty set: `discrete_knapsack.lp`, decision-dependent. Its path variables `y_<i>_<j>` are the decision variables of `model.mps`
+(matched by name), fixed when the adversary chooses $u$: they are not uncertain parameters. A reader that treats
+them as adversarial variables solves a different problem (see the file format page).

@@ -15,7 +15,7 @@ year = 2026
 url = "https://optimization-online.org/?p=34583"
 
 [[references]]
-role = "related"
+role = "data"
 authors = "C. Cheng, Y. Adulyasak, L.-M. Rousseau"
 title = "Robust facility location under disruptions"
 venue = "INFORMS Journal on Optimization"

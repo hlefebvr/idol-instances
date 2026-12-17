@@ -30,7 +30,6 @@ COLLECTIONS=(
   "mkp_Lefebvre_et_al_2024|mkp_Lefebvre_et_al_2024/mkp_Lefebvre_et_al_2024|$HERE/mkp_Lefebvre_et_al_2024/src"
   "srp_Subramanyam_2022|srp_Subramanyam_2022/srp_Subramanyam_2022|$HERE/srp_Subramanyam_2022/src"
   "ruc_Bertsimas_et_al_2013|ruc_Bertsimas_et_al_2013/ruc_Bertsimas_et_al_2013|$HERE/ruc_Bertsimas_et_al_2013/src"
-  "ruc_cp_Bertsimas_et_al_2013|ruc_Bertsimas_et_al_2013/ruc_cp_Bertsimas_et_al_2013|$HERE/ruc_Bertsimas_et_al_2013/src"
   "rruflp_Alvarez_Miranda_et_al_2015|rruflp_Alvarez_Miranda_et_al_2015/rruflp_Alvarez_Miranda_et_al_2015|$HERE/rruflp_Alvarez_Miranda_et_al_2015/src"
   "scheduling_Rodriguez_Ballesteros_et_al_2026|scheduling_Rodriguez_Ballesteros_et_al_2026/scheduling_Rodriguez_Ballesteros_et_al_2026|$HERE/scheduling_Rodriguez_Ballesteros_et_al_2026/src"
   "spp_db_Lefebvre_et_al_2025|spp_db_Lefebvre_et_al_2025/spp_db_Lefebvre_et_al_2025|$HERE/spp_db_Lefebvre_et_al_2025/src"
@@ -45,7 +44,6 @@ COLLECTIONS=(
   "wntj_Clautiaux_et_al_2023|wntj_Clautiaux_et_al_2023/wntj_Clautiaux_et_al_2023|$HERE/wntj_Clautiaux_et_al_2023/src"
   "wntjof_Clautiaux_et_al_2023|wntj_Clautiaux_et_al_2023/wntjof_Clautiaux_et_al_2023|$HERE/wntj_Clautiaux_et_al_2023/src"
   "spp_Hanasusanto_et_al_2015|spp_Hanasusanto_et_al_2015/spp_Hanasusanto_et_al_2015|"
-  "pm_Subramanyam_et_al_2020|pm_Subramanyam_et_al_2020/pm_Subramanyam_et_al_2020|"
   "scd_Hanasusanto_et_al_2015|scd_Hanasusanto_et_al_2015/scd_Hanasusanto_et_al_2015|"
 )
 

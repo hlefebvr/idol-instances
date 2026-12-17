@@ -1,5 +1,8 @@
 Staff rostering under demand uncertainty, from Section 5.3 of
-[Subramanyam (2022)](https://doi.org/10.1007/s11081-022-09710-x), on the problem of Zeng and Zhao (2013).
+[Subramanyam (2022)](https://doi.org/10.1007/s11081-022-09710-x). The problem, with part-time staff scheduled in the second
+stage (mixed-integer recourse), was introduced by
+[Zhao and Zeng (2012)](https://optimization-online.org/2012/01/3310/), a technical report of the University of South
+Florida. The instances are generated with the code of Subramanyam (2022), whose uncertainty set is discrete.
 
 ## Problem definition
 
