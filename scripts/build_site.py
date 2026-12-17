@@ -11,7 +11,7 @@
 Archives are deterministic (sorted entries, fixed timestamps), so rebuilding from the same commit
 gives the same bytes.
 
-Usage: python3 scripts/build_site.py [--out _site] [--no-archives | --keep-archives]
+Usage: python3 scripts/build_site.py [--out _site] [--strict] [--no-archives | --keep-archives]
 Environment: GITHUB_REPOSITORY (owner/repo), GITHUB_SHA (commit), used for links to the sources.
 """
 
@@ -68,6 +68,7 @@ def git_commit() -> str:
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--out", type=Path, default=ROOT / "_site")
+    parser.add_argument("--strict", action="store_true", help="fail on indexing errors (as indexer.py --strict)")
     parser.add_argument("--no-archives", action="store_true", help="skip building the archives (faster, for development)")
     parser.add_argument("--keep-archives", action="store_true",
                         help="reuse the archives already in <out>/downloads instead of rebuilding them (they may be outdated)")
@@ -91,6 +92,9 @@ def main(argv=None) -> int:
     index = indexer.build_index(ROOT)
     for error in index["errors"]:
         print(f"warning: {error}", file=sys.stderr)
+    if args.strict and index["errors"]:
+        print(f"error: {len(index['errors'])} indexing error(s)", file=sys.stderr)
+        return 1
 
     repository = os.environ.get("GITHUB_REPOSITORY", "hlefebvr/idol-instances")
     commit = git_commit()

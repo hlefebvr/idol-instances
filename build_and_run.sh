@@ -4,14 +4,15 @@
 # Usage: ./build_and_run.sh [--no-build] [port]   (default port: 8000)
 #        PYTHON=/path/to/python3 ./build_and_run.sh
 #
-#   --no-build   do not rebuild the archives (downloads/*.tar.gz): the pages and the index are rebuilt,
-#                and the archives of the previous build in _site/downloads are kept as they are (possibly outdated)
+#   --no-build   do not rebuild anything: copy the pages (website/) over the previous build in _site/ and serve it.
+#                The index and the archives of the previous build are kept (outdated if the collections changed).
+#                Takes seconds; use it when editing the website.
 #
 # Requires Python 3.11 or later (standard library only). Can be run from any directory.
 
 set -euo pipefail
 
-ARCHIVES="build"
+ARCHIVES="build"  # "keep": --no-build
 if [ "${1:-}" = "--no-build" ]; then
   ARCHIVES="keep"
   shift
@@ -36,15 +37,16 @@ fi
 
 cd "$ROOT"
 
-echo "== Checking the collections"
-"$PYTHON" scripts/indexer.py --strict
-
 if [ "$ARCHIVES" = "keep" ]; then
-  echo "== Building the site into _site/ (keeping the existing archives)"
-  "$PYTHON" scripts/build_site.py --out _site --keep-archives
+  if [ ! -f _site/data/index.json ]; then
+    echo "error: no previous build in _site/; run ./build_and_run.sh once without --no-build." >&2
+    exit 1
+  fi
+  echo "== Copying the pages into _site/ (keeping the index and archives of the previous build)"
+  cp -R website/. _site/
 else
-  echo "== Building the site into _site/"
-  "$PYTHON" scripts/build_site.py --out _site
+  echo "== Checking the collections and building the site into _site/"
+  "$PYTHON" scripts/build_site.py --out _site --strict
 fi
 
 echo "== Serving on http://127.0.0.1:$PORT (Ctrl-C to stop)"
