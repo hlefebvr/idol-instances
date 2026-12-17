@@ -1,5 +1,5 @@
-"""mkp_Lefebvre_et_al_2024: the two models differ only by the coefficient of z in the capacity constraints:
-wbar (uncertain_rhs, authors' code) and wbar - w (uncertain_rhs_paper_weights, paper)."""
+"""mkp_Lefebvre_et_al_2024: in the capacity constraints, y has the nominal weight w and z the increase wbar - w, so
+that a deviated item weighs wbar (the worst-case weight of the raw files)."""
 import unittest
 
 from files import COLLECTIONS, ROOT, Mps
@@ -27,17 +27,16 @@ class MultipleKnapsack(unittest.TestCase):
         for raw in raws:
             n, K, capacities, items = read_raw(raw)
             folder = COLLECTION / raw.stem / "models"
-            code, paper = Mps(folder / "uncertain_rhs" / "model.mps"), Mps(folder / "uncertain_rhs_paper_weights" / "model.mps")
+            mps = Mps(folder / "uncertain_rhs" / "model.mps")
             for k in range(K):
                 row = f"capacity_{k}"
                 for j, (p, w, wbar) in enumerate(items):
                     with self.subTest(instance=raw.stem, j=j, k=k):
-                        self.assertEqual(code.coef[row].get(f"y_{j}_{k}", 0.), w)
-                        self.assertEqual(paper.coef[row].get(f"y_{j}_{k}", 0.), w)
-                        self.assertEqual(code.coef[row].get(f"z_{j}_{k}", 0.), wbar)
-                        self.assertEqual(paper.coef[row].get(f"z_{j}_{k}", 0.), wbar - w)
+                        self.assertEqual(mps.coef[row].get(f"y_{j}_{k}", 0.), w)
+                        self.assertEqual(mps.coef[row].get(f"z_{j}_{k}", 0.), wbar - w)
                         self.assertGreaterEqual(wbar, w)
-                        self.assertEqual(code.obj.get(f"y_{j}_{k}", 0.), -p)
+                        self.assertEqual(mps.obj.get(f"y_{j}_{k}", 0.), -p)
+            self.assertEqual(sorted(p.name for p in folder.iterdir()), ["uncertain_rhs"])
 
 
 if __name__ == "__main__":

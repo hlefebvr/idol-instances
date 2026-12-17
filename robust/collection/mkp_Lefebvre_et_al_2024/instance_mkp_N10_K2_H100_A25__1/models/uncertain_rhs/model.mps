@@ -197,64 +197,64 @@ COLUMNS
     y_9_1      capacity_1 539
     z_0_0      OBJ        0
     z_0_0      deviation_0_0 -1
-    z_0_0      capacity_0 819
+    z_0_0      capacity_0 198
     z_0_1      OBJ        0
     z_0_1      deviation_0_1 -1
-    z_0_1      capacity_1 819
+    z_0_1      capacity_1 198
     z_1_0      OBJ        0
     z_1_0      deviation_1_0 -1
-    z_1_0      capacity_0 67
+    z_1_0      capacity_0 1
     z_1_1      OBJ        0
     z_1_1      deviation_1_1 -1
-    z_1_1      capacity_1 67
+    z_1_1      capacity_1 1
     z_2_0      OBJ        0
     z_2_0      deviation_2_0 -1
-    z_2_0      capacity_0 1153
+    z_2_0      capacity_0 476
     z_2_1      OBJ        0
     z_2_1      deviation_2_1 -1
-    z_2_1      capacity_1 1153
+    z_2_1      capacity_1 476
     z_3_0      OBJ        0
     z_3_0      deviation_3_0 -1
-    z_3_0      capacity_0 539
+    z_3_0      capacity_0 104
     z_3_1      OBJ        0
     z_3_1      deviation_3_1 -1
-    z_3_1      capacity_1 539
+    z_3_1      capacity_1 104
     z_4_0      OBJ        0
     z_4_0      deviation_4_0 -1
-    z_4_0      capacity_0 566
+    z_4_0      capacity_0 160
     z_4_1      OBJ        0
     z_4_1      deviation_4_1 -1
-    z_4_1      capacity_1 566
+    z_4_1      capacity_1 160
     z_5_0      OBJ        0
     z_5_0      deviation_5_0 -1
-    z_5_0      capacity_0 1087
+    z_5_0      capacity_0 245
     z_5_1      OBJ        0
     z_5_1      deviation_5_1 -1
-    z_5_1      capacity_1 1087
+    z_5_1      capacity_1 245
     z_6_0      OBJ        0
     z_6_0      deviation_6_0 -1
-    z_6_0      capacity_0 168
+    z_6_0      capacity_0 83
     z_6_1      OBJ        0
     z_6_1      deviation_6_1 -1
-    z_6_1      capacity_1 168
+    z_6_1      capacity_1 83
     z_7_0      OBJ        0
     z_7_0      deviation_7_0 -1
-    z_7_0      capacity_0 41
+    z_7_0      capacity_0 9
     z_7_1      OBJ        0
     z_7_1      deviation_7_1 -1
-    z_7_1      capacity_1 41
+    z_7_1      capacity_1 9
     z_8_0      OBJ        0
     z_8_0      deviation_8_0 -1
-    z_8_0      capacity_0 1256
+    z_8_0      capacity_0 392
     z_8_1      OBJ        0
     z_8_1      deviation_8_1 -1
-    z_8_1      capacity_1 1256
+    z_8_1      capacity_1 392
     z_9_0      OBJ        0
     z_9_0      deviation_9_0 -1
-    z_9_0      capacity_0 627
+    z_9_0      capacity_0 88
     z_9_1      OBJ        0
     z_9_1      deviation_9_1 -1
-    z_9_1      capacity_1 627
+    z_9_1      capacity_1 88
     MARKER    'MARKER'                 'INTEND'
 RHS
     RHS       assignment_0 1

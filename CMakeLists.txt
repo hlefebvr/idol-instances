@@ -15,7 +15,7 @@ FetchContent_MakeAvailable(idol)
 
 add_subdirectory(robust/generate/uflp_Cheng_et_al_2021)
 add_subdirectory(robust/generate/cflp_Cheng_et_al_2021)
-add_subdirectory(robust/generate/cbp_Subramanyam_et_al_2020)
+add_subdirectory(robust/generate/cbp_Hanasusanto_et_al_2015)
 add_subdirectory(robust/generate/kp_Arslan_et_al_2021)
 add_subdirectory(robust/generate/ruc_Bertsimas_et_al_2013)
 add_subdirectory(robust/generate/rruflp_Alvarez_Miranda_et_al_2015)

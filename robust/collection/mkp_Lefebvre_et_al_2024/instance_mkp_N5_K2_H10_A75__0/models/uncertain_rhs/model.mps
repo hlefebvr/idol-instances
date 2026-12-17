@@ -102,34 +102,34 @@ COLUMNS
     y_4_1      capacity_1 102
     z_0_0      OBJ        0
     z_0_0      deviation_0_0 -1
-    z_0_0      capacity_0 617
+    z_0_0      capacity_0 24
     z_0_1      OBJ        0
     z_0_1      deviation_0_1 -1
-    z_0_1      capacity_1 617
+    z_0_1      capacity_1 24
     z_1_0      OBJ        0
     z_1_0      deviation_1_0 -1
-    z_1_0      capacity_0 245
+    z_1_0      capacity_0 5
     z_1_1      OBJ        0
     z_1_1      deviation_1_1 -1
-    z_1_1      capacity_1 245
+    z_1_1      capacity_1 5
     z_2_0      OBJ        0
     z_2_0      deviation_2_0 -1
-    z_2_0      capacity_0 187
+    z_2_0      capacity_0 9
     z_2_1      OBJ        0
     z_2_1      deviation_2_1 -1
-    z_2_1      capacity_1 187
+    z_2_1      capacity_1 9
     z_3_0      OBJ        0
     z_3_0      deviation_3_0 -1
-    z_3_0      capacity_0 755
+    z_3_0      capacity_0 56
     z_3_1      OBJ        0
     z_3_1      deviation_3_1 -1
-    z_3_1      capacity_1 755
+    z_3_1      capacity_1 56
     z_4_0      OBJ        0
     z_4_0      deviation_4_0 -1
-    z_4_0      capacity_0 111
+    z_4_0      capacity_0 9
     z_4_1      OBJ        0
     z_4_1      deviation_4_1 -1
-    z_4_1      capacity_1 111
+    z_4_1      capacity_1 9
     MARKER    'MARKER'                 'INTEND'
 RHS
     RHS       assignment_0 1

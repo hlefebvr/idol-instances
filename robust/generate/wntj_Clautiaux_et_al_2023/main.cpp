@@ -167,8 +167,11 @@ int main(int t_argc, const char** t_argv) {
     for (const auto& file : files) {
         const auto jobs = read_jobs(file);
         const auto folder = destination_folder / file.stem();
-        to_files(build_model(env, jobs, false), folder / "models" / "P");
+#ifdef ORDER_FIXING
         to_files(build_model(env, jobs, true), folder / "models" / "order_fixing");
+#else
+        to_files(build_model(env, jobs, false), folder / "models" / "P");
+#endif
         const unsigned int max_gamma = jobs.size() <= 5 ? 3 : jobs.size() <= 10 ? 7 : 10;
         std::list<double> gammas;
         for (unsigned int gamma = 1 ; gamma <= max_gamma ; ++gamma) { gammas.push_back(gamma); }

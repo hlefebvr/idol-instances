@@ -1,0 +1,20 @@
+title = "Weighted number of tardy jobs with uncertain penalties, order fixing (Clautiaux et al., 2023)"
+application = "wntjof"
+application_name = "Single-machine scheduling: weighted number of tardy jobs, order fixing"
+summary = "The on-time jobs and their sequence are fixed in the first stage; once the penalties of faulty jobs are revealed, each accepted job is executed as is, repaired (taking more time) or outsourced."
+data_provenance = "original"
+uncertainty_provenance = "original"
+provenance_note = "The 480 instances instance_n<N>_r<R1>_d<R2>_<k> of the authors (N in {5, 10, 15, 20, 30, 40}, R1, R2 in {5, 10, 20, 30}, 5 instances each), generated as in Section 5.2. The paper reports results for N in {5, 10, 15, 20, 25}; the 25-job instances are not among these files. Gamma in {1, 2, 3} for 5 jobs, {1, ..., 7} for 10 jobs and {1, ..., 10} otherwise. The same instances as wntj_Clautiaux_et_al_2023."
+
+[[references]]
+role = "source"
+authors = "F. Clautiaux, B. Detienne, H. Lefebvre"
+title = "A two-stage robust approach for minimizing the weighted number of tardy jobs with objective uncertainty"
+venue = "Journal of Scheduling"
+year = 2023
+doi = "10.1007/s10951-022-00775-1"
+
+[models.order_fixing]
+formulation = "original"
+description = "Problem $(\\tilde P)$: the job occurrences $x$, hence the sequence, are chosen in the first stage; the second stage can only execute ($y \\le x$), repair or outsource them. Uncertain penalties enter the objective."
+complete_recourse = true

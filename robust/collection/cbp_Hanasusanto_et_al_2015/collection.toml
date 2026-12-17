@@ -1,0 +1,28 @@
+title = "Capital budgeting (Hanasusanto et al., 2015)"
+application = "cbp"
+application_name = "Capital budgeting"
+summary = "Projects are invested in now or later, after the uncertain costs and profits, driven by four risk factors, are revealed."
+data_provenance = "new"
+uncertainty_provenance = "original"
+provenance_note = "Generated with a fixed seed (0) following Section 4.3 of Hanasusanto et al. (2015): 20 instances per N in {5, 10, ..., 30}."
+
+[[references]]
+role = "source"
+authors = "G. A. Hanasusanto, D. Kuhn, W. Wiesemann"
+title = "K-adaptability in two-stage robust binary programming"
+venue = "Operations Research 63(4), 877-891"
+year = 2015
+doi = "10.1287/opre.2015.1392"
+
+[[references]]
+role = "related"
+authors = "A. Subramanyam, C. E. Gounaris, W. Wiesemann"
+title = "K-adaptability in two-stage mixed-integer robust optimization"
+venue = "Mathematical Programming Computation 12, 193-224"
+year = 2020
+doi = "10.1007/s12532-019-00174-2"
+
+[models.uncertain_obj_and_matrix]
+formulation = "original"
+description = "$\\max_x \\min_u \\max_y \\{ r(u)^\\top (x + \\theta y) : c(u)^\\top (x + y) \\le B, x + y \\le e \\}$, negated; $u$ in the objective and in the budget constraint."
+complete_recourse = false

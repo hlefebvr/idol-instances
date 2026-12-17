@@ -1,0 +1,28 @@
+title = "Capital budgeting with loans (Subramanyam et al., 2020)"
+application = "cbpl"
+application_name = "Capital budgeting with loans"
+summary = "Projects are invested in now or later, after the uncertain costs and profits are revealed; loans can increase the budget before and after the revelation."
+data_provenance = "new"
+uncertainty_provenance = "original"
+provenance_note = "The instances of cbp_Hanasusanto_et_al_2015 (generated with seed 0 following Hanasusanto et al., 2015), as in the paper, which uses the same instances with and without loans."
+
+[[references]]
+role = "source"
+authors = "A. Subramanyam, C. E. Gounaris, W. Wiesemann"
+title = "K-adaptability in two-stage mixed-integer robust optimization"
+venue = "Mathematical Programming Computation 12, 193-224"
+year = 2020
+doi = "10.1007/s12532-019-00174-2"
+
+[[references]]
+role = "problem"
+authors = "G. A. Hanasusanto, D. Kuhn, W. Wiesemann"
+title = "K-adaptability in two-stage robust binary programming"
+venue = "Operations Research 63(4), 877-891"
+year = 2015
+doi = "10.1287/opre.2015.1392"
+
+[models.uncertain_obj_and_matrix_loans]
+formulation = "original"
+description = "$\\max_{x_0, x} \\min_u \\max_{y_0, y} \\{ r(u)^\\top (x + \\theta y) - \\lambda (x_0 + \\mu y_0) : c(u)^\\top x \\le B + x_0, c(u)^\\top (x + y) \\le B + x_0 + y_0, x + y \\le e \\}$, negated."
+complete_recourse = false
