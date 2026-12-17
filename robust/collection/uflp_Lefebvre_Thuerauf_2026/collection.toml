@@ -24,10 +24,10 @@ doi = "10.1287/ijoo.2021.0054"
 
 [models.uncertain_technology_matrix]
 formulation = "original"
-description = "Disruptions multiply the first-stage decision: y_ij <= x_i (1 - u_i), as in the paper. The follower is optimistic (ties are broken in favor of the leader)."
+description = "Disruptions multiply the first-stage decision: $y_{ij} \\le x_i (1 - u_i)$, as in the paper. The follower is optimistic (ties are broken in favor of the leader)."
 complete_recourse = true
 
 [models.uncertain_rhs]
 formulation = "equivalent"
-description = "Equivalent version with disruptions in the right-hand side: y_ij <= x_i and y_ij <= 1 - u_i (exact because x and u are binary). The follower is optimistic."
+description = "Equivalent version with disruptions in the right-hand side: $y_{ij} \\le x_i$ and $y_{ij} \\le 1 - u_i$ (exact because $x$ and $u$ are binary). The follower is optimistic."
 complete_recourse = true

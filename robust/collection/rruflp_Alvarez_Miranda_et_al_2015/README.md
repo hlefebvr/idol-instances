@@ -6,7 +6,7 @@ Recoverable robust uncapacitated facility location (RRUFL), from
 (Dis) group of Section 4.1 from the paper's description, with new random draws: they follow the same distribution
 but are not the paper's instances, and the paper's results cannot be compared with them.
 
-## Problem
+## Problem definition
 
 A finite set $K$ of scenarios is given. Scenario $k$ reveals the customers $R^k$ requiring service, the sites $J^k$
 where facilities can operate, the links $A^k = R^k \times J^k$, and the costs $c^k, r^k, f^k, p^k$. With
@@ -31,7 +31,9 @@ where the recovery cost $\rho(x^0, y^0, k)$ is the optimal value of (R.1)-(R.6) 
 \end{align}
 ```
 
-## Model
+## Models
+
+### `scenarios`
 
 The scenario is selected by binary parameters $u_k$ with $\sum_k u_k = 1$ (`uncertainty_sets/scenarios.mps`, the
 paper's finite set). With $a_j(u) = \sum_{k : j \in J^k} u_k$ (site $j$ available) and
@@ -80,12 +82,3 @@ The random draws are in `robust/generate/rruflp_Alvarez_Miranda_et_al_2015/src`,
   $\mathrm{round}(f\,|A|\,\rho_k)$ of that order, so the scenarios are shared by all values of the other parameters;
 - the paper writes the reallocation cost as $1.5\, d^k_{ij}$; it is read as 1.5 times the shortest path $c^k_{ij}$;
 - all costs are multiplied by 1000 and rounded to the nearest integer (the coordinates lie in the unit square).
-
-## Validation and reference values
-
-- For 24 random first-stage solutions and scenarios of four instances, the recovery problem (R.1)-(R.6), built
-  from the raw draws with independently recomputed costs, has the same optimal value as the second stage of the
-  library files with $u = e_k$; the first-stage costs coincide.
-- For a few small instances ($t = 25$, $|K| = 25$), the extensive formulation (1)-(2) of the paper (one copy of the
-  recovery variables per scenario), built from the raw draws, and the extensive form of the library files have the
-  same optimal value. No reference values are recorded.

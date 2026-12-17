@@ -4,7 +4,7 @@ application_name = "Network design with uncertain demands"
 summary = "Arc capacities are installed in the first stage; the multi-commodity flow must be feasible for every realization of the arc disruptions and of the demands."
 data_provenance = "original"
 uncertainty_provenance = "original"
-provenance_note = "SNDlib networks as provided in https://github.com/INFORMSJoC/2025.1491 (data/); giul39_5 is the subgraph of giul39 induced by 5 nodes. Instance <network>_K<K> keeps the K demands of largest value, selected as in the authors' code (checked against it with Julia); deviations are 40% of the nominal demands. Sets disruption_demand-G<Gamma>-D<Delta>: Gamma in {0, 1, 1.5} and Delta in {1, 1.5, ..., 4.5} (Delta = 1 for giul39_5). Reference values in best_known.csv are the optima published in the repository's results (imported, not recomputed). The sets with Gamma = 0 of janos-us_K20 to janos-us_K50 are the instances of Ayoub and Poss (2016) for their integer budgets (their optimal values coincide); their sun and giul39 instances differ (different optimal values), and their data are not available."
+provenance_note = "SNDlib networks as provided in https://github.com/INFORMSJoC/2025.1491 (data/); giul39_5 is the subgraph of giul39 induced by 5 nodes. Instance <network>_K<K> keeps the K demands of largest value, selected as in the authors' code (commit a2fba17); deviations are 40% of the nominal demands. Sets disruption_demand-G<Gamma>-D<Delta>: Gamma in {0, 1, 1.5} and Delta in {1, 1.5, ..., 4.5} (Delta = 1 for giul39_5). The sets with Gamma = 0 of janos-us_K20 to janos-us_K50 correspond to the instances of Ayoub and Poss (2016) for their integer budgets; their sun and giul39 instances differ, and their data are not available."
 
 [[references]]
 role = "source"
@@ -32,5 +32,5 @@ doi = "10.1002/net.20371"
 
 [models.uncertain_rhs_and_technology_matrix]
 formulation = "original"
-description = "Disruptions gamma reduce the installed capacities, sum_k y_ka <= x_a (1 - gamma_a) (technology matrix); demands dbar_k + dhat_k delta_k enter the right-hand side of the flow-conservation constraints. The second stage is a feasibility problem."
+description = "Disruptions reduce the installed capacities, $\\sum_k y_{ka} \\le x_a (1 - \\gamma_a)$ (technology matrix); the demands $\\bar d_k + \\hat d_k \\delta_k$ enter the right-hand sides of the flow-conservation constraints. The second stage is a feasibility problem."
 complete_recourse = false

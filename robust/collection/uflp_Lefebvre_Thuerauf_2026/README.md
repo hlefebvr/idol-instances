@@ -3,13 +3,13 @@ of [Lefebvre and Thürauf (2026)](https://optimization-online.org/?p=34583). It 
 of [Cheng et al. (2021)](https://doi.org/10.1287/ijoo.2021.0054). The instances are those of the paper's
 experiments (`wait-and-see-follower/uflp` of the authors' code).
 
-## Model
+## Problem definition
 
 There are facilities $i \in V_1$ and customers $j \in V_2$.
 
 - **Leader.** Opens the facilities $x \in \{0,1\}^{V_1}$.
 - **Uncertainty.** Up to $\Gamma$ facilities are disrupted:
-  $U = \{u \in \{0,1\}^{V_1} : \sum_i u_i \le \Gamma\}$ (`budgeted-<Gamma>.mps`).
+  $U = \{u \in \{0,1\}^{V_1} : \sum_i u_i \le \Gamma\}$.
 - **Follower.** Assigns the fractions $y_{ij} \ge 0$ of the customers' demands and the unmet fractions
   $z_j \ge 0$, by solving
 
@@ -28,9 +28,26 @@ The problem is **optimistic**: among the follower's optimal solutions, the one b
 The follower's objective is stored in `stages.aux`, and the leader's in `model.mps`. The follower is always feasible,
 since $z_j = 1$ is allowed.
 
-- `uncertain_technology_matrix`: $y_{ij} \le x_i - u_i x_i$, as in the paper (the coefficient of $x_i$ is
-  uncertain).
-- `uncertain_rhs`: $y_{ij} \le x_i$ and $y_{ij} \le 1 - u_i$. This is equivalent, because $x$ and $u$ are binary.
+## Models
+
+The two models write the follower's constraint $y_{ij} \le x_i (1 - u_i)$ in two ways, which are equivalent because
+$x$ and $u$ are binary.
+
+### `uncertain_technology_matrix`
+
+As in the paper, the coefficient of $x_i$ is uncertain:
+
+```math
+y_{ij} \le x_i - u_i x_i \qquad (i \in V_1, \ j \in V_2).
+```
+
+### `uncertain_rhs`
+
+The disruptions enter the right-hand sides:
+
+```math
+y_{ij} \le x_i, \qquad y_{ij} \le 1 - u_i \qquad (i \in V_1, \ j \in V_2).
+```
 
 ## Instances
 
@@ -52,9 +69,7 @@ as in the paper.
   - The seeds come from `std::random_device`, so they are not reproducible; the files are the ones of the
     experiments.
 
-## Differences between the paper's text and its experiments
-
-The library reproduces the experiments; two details differ from the description of Section 6.1.3.
+Two details of the experiments' instances differ from the description of Section 6.1.3:
 
 1. **Demand.** The paper sets $d_j = \lfloor P_j / 10^5 \rfloor$, with $P_j$ the population of customer $j$. The
    code (idol's `read_instance_2021_Cheng_et_al` with `t_is_symetric = false`) reads the location of customer $j$ in

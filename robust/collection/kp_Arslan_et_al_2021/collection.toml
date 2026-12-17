@@ -16,5 +16,5 @@ doi = "10.1287/ijoc.2021.1061"
 
 [models.uncertain_obj]
 formulation = "original"
-description = "Equation (43): the uncertain profit degradations enter the objective function (coefficients of y and r)."
+description = "Equation (43): the profit degradations $\\hat p_i \\xi_i$ enter the objective, as coefficients of $y_i$ and $r_i$."
 complete_recourse = true

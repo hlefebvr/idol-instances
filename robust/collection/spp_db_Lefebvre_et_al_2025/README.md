@@ -4,7 +4,7 @@ $U^{db}$, Sections 3.1, 4.1.1 and 5.5.1 of
 are the graphs of the [authors' repository](https://github.com/simstevens/ddro-via-bilevel)
 (`instances/shortest_path_discrete_budgeted`).
 
-## Model
+## Problem definition
 
 $G = (V, A)$ is a directed graph with a source $s$ and a target $t$. Arc $a$ has the nominal cost $\bar d_a$, the
 deviation $\hat d_a = 0.5\,\bar d_a$ and the hedging cost $h_a = 4$.
@@ -22,11 +22,25 @@ set, the reduction fraction $\gamma_a$ of the continuous set is 1; the `rate` 0.
 only used by the continuous set.
 
 The problem is static: $x$ and $y$ are chosen before the uncertainty is revealed. The set depends on $x$:
-`discrete_budgeted.lp` contains the variables `x_<i>_<j>` of the model besides `u_<i>_<j>`. Two equivalent models
-are given.
-- `uncertain_obj`: the products $\hat d_a u_a$ are objective coefficients of $y_a$.
-- `uncertain_matrix`: epigraph form, $\min \sum_a h_a x_a + z$ s.t. $z \ge \sum_a (\bar d_a + \hat d_a u_a) y_a$
-  for all $u \in U(x)$.
+`discrete_budgeted.lp` contains the variables `x_<i>_<j>` of the model besides `u_<i>_<j>`.
+
+## Models
+
+The two models are equivalent: the epigraph constraint holds for every $u \in U(x)$ if and only if it holds at the
+maximum.
+
+### `uncertain_obj`
+
+The problem above: the products $\hat d_a u_a$ are objective coefficients of $y_a$.
+
+### `uncertain_matrix`
+
+Epigraph form, in which the deviations are coefficients of the constraint matrix:
+
+```math
+\min_{x \in \{0,1\}^A, \, y \in Y, \, z} \ \sum_{a\in A} h_a x_a + z
+\quad \text{s.t.} \quad z \ge \sum_{a\in A} (\bar d_a + \hat d_a u_a) y_a \quad \forall u \in U(x).
+```
 
 ## Instances
 
@@ -36,6 +50,7 @@ in Section 5.2.1:
 - $s$ and $t$ are the two furthest nodes;
 - the 20% longest arcs of the complete graph are removed.
 
-The models were compared with the authors' `.mps` files for all 100 instances: nominal costs, hedging costs,
-deviations, budget and hedging constraints coincide. The `.kp` files of that folder of the repository are not
+The library builds the models from the `.graphml` files; the `.kp` files of that folder of the repository are not
 used by this problem.
+
+Uncertainty set: `discrete_budgeted.lp`, decision-dependent.

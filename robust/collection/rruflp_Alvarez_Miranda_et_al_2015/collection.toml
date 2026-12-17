@@ -16,5 +16,5 @@ url = "https://doi.org/10.1016/j.trb.2015.06.001"
 
 [models.scenarios]
 formulation = "equivalent"
-description = "First stage: y0, x0 (FS.1)-(FS.2). Second stage: the recovery problem (R.1)-(R.6) of the selected scenario k (u = e_k), written over J0 and A0 with availability and presence indicators of k in the right-hand sides and in the coefficients of x0 in (R.3); the opening cost f (y - y0) and the penalty p y0 are carried by the continuous variables o and q."
+description = "First stage: $y^0, x^0$ (FS.1)-(FS.2). Second stage: the recovery problem (R.1)-(R.6) of the selected scenario $k$ ($u = e_k$), written over $J^0$ and $A^0$ with availability and presence indicators of $k$ in the right-hand sides and in the coefficients of $x^0$ in (R.3); the opening cost $f (y - y^0)$ and the penalty $p\\, y^0$ are carried by the continuous variables $o$ and $q$."
 complete_recourse = true

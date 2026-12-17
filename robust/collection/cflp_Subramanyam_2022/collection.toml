@@ -32,10 +32,10 @@ url = "https://arxiv.org/abs/2411.04307"
 
 [models.uncertain_rhs]
 formulation = "equivalent"
-description = "Disruptions enter the right-hand side: sum_i y_ij <= C_j (1 - xi_j), in addition to sum_i y_ij <= C_j x_j (the indicator constraint xi_j = 1 => sum_i y_ij = 0 of the paper)."
+description = "Disruptions enter the right-hand side: $\\sum_i y_{ij} \\le C_j (1 - \\xi_j)$, in addition to $\\sum_i y_{ij} \\le C_j x_j$."
 complete_recourse = true
 
 [models.uncertain_technology_matrix]
 formulation = "equivalent"
-description = "Disruptions enter the technology matrix: sum_i y_ij <= C_j x_j (1 - xi_j)."
+description = "Disruptions enter the technology matrix: $\\sum_i y_{ij} \\le C_j x_j (1 - \\xi_j)$."
 complete_recourse = true

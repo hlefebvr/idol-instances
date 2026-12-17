@@ -4,7 +4,7 @@ application_name = "Shortest path"
 summary = "A path from the source to the target is chosen after the uncertain travel times, between 100% and 150% of the Euclidean arc lengths, are revealed. There are no first-stage decisions."
 data_provenance = "regenerated"
 uncertainty_provenance = "original"
-provenance_note = "Generated with the generator gen_SPP of Subramanyam et al. (2020), re-implemented with the random number generator of libstdc++ before GCC 16 (checked to be identical to the original code). 20 instances per N in {20, 25, ..., 50}; seeds without any path from the source to the target (7 of the first 140) are skipped. Instance names are spp_N<n>_<seed>, where seed is the seed of gen_SPP. The same instances are used by Hanasusanto et al. (2015, Section 4.2) and Subramanyam et al. (2020, Section 4.1); the seeds of the papers are not reported. Optimal values are exact: without first-stage decisions and with a totally unimodular recourse, the problem is the linear program max { pi_t - pi_s : pi_j - pi_i <= (1 + xi_ij / 2) d_ij, xi in Xi }."
+provenance_note = "Generated with the generator gen_SPP of Subramanyam et al. (2020), re-implemented with the random number generator of libstdc++ before GCC 16. 20 instances per N in {20, 25, ..., 50}; seeds without any path from the source to the target (7 of the first 140) are skipped. Instance names are spp_N<n>_<seed>, where seed is the seed of gen_SPP. The same generator is used by Hanasusanto et al. (2015, Section 4.2) and Subramanyam et al. (2020, Section 4.1); the seeds of the papers are not reported."
 
 [[references]]
 role = "source"
@@ -24,5 +24,5 @@ doi = "10.1007/s12532-019-00174-2"
 
 [models.uncertain_obj]
 formulation = "original"
-description = "Second-stage s-t path y (flow conservation), arc weights (1 + xi_ij / 2) d_ij in the objective. No first-stage decisions."
+description = "Second-stage $s$-$t$ path $y$ (flow conservation), arc weights $(1 + \\xi_{ij}/2)\\, d_{ij}$ in the objective. No first-stage decisions."
 complete_recourse = true

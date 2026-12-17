@@ -4,7 +4,7 @@ $U^{dk}$, Sections 4.1.2 and 5.5.2 of
 are those of the [authors' repository](https://github.com/simstevens/ddro-via-bilevel)
 (`instances/shortest_path_discrete_knapsack`).
 
-## Model
+## Problem definition
 
 $G = (V, A)$ is a directed graph with a source $s$ and a target $t$. Arc $a$ has the nominal cost $\bar d_a$ and the
 deviation $\hat d_a = 0.5\,\bar d_a$.
@@ -20,11 +20,23 @@ decisions $y$ are taken before the uncertainty is revealed. The uncertainty set 
 with the chosen arcs. `discrete_knapsack.lp` therefore contains the variables `y_<i>_<j>` of the model besides
 `u_<i>_<j>`.
 
-Two equivalent models are given.
-- `uncertain_obj`: the products $\hat d_a u_a$ are objective coefficients of $y_a$.
-- `uncertain_matrix`: epigraph form, $\min z$ s.t. $z \ge \sum_a (\bar d_a + \hat d_a u_a) y_a$ for all
-  $u \in U(y)$; the deviations are coefficients of the constraint matrix. Both have the same optimal value, since
-  the epigraph constraint holds for every $u \in U(y)$ if and only if it holds at the maximum.
+## Models
+
+The two models are equivalent: the epigraph constraint holds for every $u \in U(y)$ if and only if it holds at the
+maximum.
+
+### `uncertain_obj`
+
+The problem above: the products $\hat d_a u_a$ are objective coefficients of $y_a$.
+
+### `uncertain_matrix`
+
+Epigraph form, in which the deviations are coefficients of the constraint matrix:
+
+```math
+\min_{y \in Y, \, z} \ z
+\quad \text{s.t.} \quad z \ge \sum_{a\in A} (\bar d_a + \hat d_a u_a) y_a \quad \forall u \in U(y).
+```
 
 ## Instances
 
@@ -39,3 +51,5 @@ described in Section 5.2.1 of the paper:
 The library builds the models from the `.graphml` (graph, $\bar d$, $s$, $t$) and `.kp` (seed, $b$, $w$, $f$, in the
 arc order of the `.graphml`) files. The repository lacks the `.mps` file of `shortest_path_18_8`; the raw data of
 that instance are present.
+
+Uncertainty set: `discrete_knapsack.lp`, decision-dependent.

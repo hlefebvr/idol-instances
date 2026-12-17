@@ -4,7 +4,7 @@ application_name = "Resource-constrained project scheduling with uncertain durat
 summary = "A sufficient selection of precedences (resource flows) is chosen in the first stage; start times are scheduled once the activity durations are revealed, minimizing the makespan."
 data_provenance = "original"
 uncertainty_provenance = "original"
-provenance_note = "The 480 PSPLIB j30 instances (single mode), as in Bold and Goerigk (2021) and Bruni et al. (2017). Duration deviations are ceil(theta_i / 2) and Gamma in {3, 5, 7}. Model compared with code/basic_model.py of https://github.com/boldm1/two-stage-robust-RCPSP (commit 94e7bc2). Reference values in best_known.csv are the optimal makespans reported in its results/ (imported, not recomputed)."
+provenance_note = "The 480 PSPLIB j30 instances (single mode), as in Bold and Goerigk (2021) and Bruni et al. (2017). Duration deviations are ceil(theta_i / 2) and Gamma in {3, 5, 7}. The model follows code/basic_model.py of https://github.com/boldm1/two-stage-robust-RCPSP (commit 94e7bc2)."
 
 [[references]]
 role = "source"
@@ -32,5 +32,5 @@ doi = "10.1016/S0377-2217(96)00170-1"
 
 [models.uncertain_rhs]
 formulation = "equivalent"
-description = "Activity durations theta_i + thetahat_i u_i enter the right-hand side of the big-M precedence constraints S_j - S_i - M y_ij >= theta_i - M, with M = sum_i (theta_i + thetahat_i)."
+description = "Activity durations $\\theta_i + \\hat\\theta_i u_i$ enter the right-hand side of the big-M precedence constraints $S_j - S_i - M y_{ij} \\ge \\theta_i - M$, with $M = \\sum_i (\\theta_i + \\hat\\theta_i)$."
 complete_recourse = false

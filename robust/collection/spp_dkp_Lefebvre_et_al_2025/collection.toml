@@ -4,7 +4,7 @@ application_name = "Shortest path with decision-dependent uncertainty"
 summary = "Static robust shortest path in which the arc costs deviate; the set of possible deviations is a discrete knapsack set whose capacity grows with the chosen arcs."
 data_provenance = "original"
 uncertainty_provenance = "original"
-provenance_note = "The 100 instances shortest_path_<n>_<k> (n in {2, 4, ..., 20} nodes) with discrete knapsack uncertainty of Section 5.5.2, from https://github.com/simstevens/ddro-via-bilevel (instances/shortest_path_discrete_knapsack). Models are built from the .graphml and .kp files: dhat_a = 0.5 dbar_a and U(y) = { u in {0,1}^A : f^T u <= b + w^T y }. The nominal costs, the deviations and the knapsack row (coefficients of u and y, right-hand side) were compared with the authors' .mps files for the 99 instances that have one (December 2026): all coincide. The .mps file of shortest_path_18_8 is missing from their repository."
+provenance_note = "The 100 instances shortest_path_<n>_<k> (n in {2, 4, ..., 20} nodes) with discrete knapsack uncertainty of Section 5.5.2, from https://github.com/simstevens/ddro-via-bilevel (instances/shortest_path_discrete_knapsack). Models are built from the .graphml and .kp files: dhat_a = 0.5 dbar_a and U(y) = { u in {0,1}^A : f^T u <= b + w^T y }. The .mps file of shortest_path_18_8 is missing from their repository; its raw data are present."
 
 [[references]]
 role = "source"
@@ -16,8 +16,8 @@ url = "https://arxiv.org/abs/2503.01559"
 
 [models.uncertain_obj]
 formulation = "original"
-description = "The arc-cost deviations dhat_a u_a enter the objective function."
+description = "The arc-cost deviations $\\hat d_a u_a$ enter the objective function."
 
 [models.uncertain_matrix]
 formulation = "equivalent"
-description = "Epigraph reformulation: min z s.t. z >= sum_a (dbar_a + dhat_a u_a) y_a, so that the deviations enter the constraint matrix."
+description = "Epigraph reformulation: $\\min z$ s.t. $z \\ge \\sum_a (\\bar d_a + \\hat d_a u_a) y_a$, so that the deviations enter the constraint matrix."

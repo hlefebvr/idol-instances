@@ -4,7 +4,7 @@ application_name = "Staff rostering with uncertain demand"
 summary = "Regular staff are rostered in the first stage; once the demand is revealed, part-time staff are hired (fixed and hourly wages) and unmet demand is penalized."
 data_provenance = "regenerated"
 uncertainty_provenance = "extended"
-provenance_note = "Generated with the authors' code (https://github.com/Subramanyam-Lab/RobustOptLagrangianDual.jl, commit cd5bfcb, Rostering type) under Julia 1.13.5, seeds 0 to 9 (the paper's seeds are not reported), see generate.jl. Sizes (I, J, T) = (12, 3, 21) and (24, 6, 42) as in the paper. The paper uses k in {3, 6, 9}; k in {1, 2} are additions of the library. Until December 2026 the demand deviations were rounded to integers; they are now exact (0.05 d0). Instance names are srp_I<I>_J<J>_T<T>_<seed>."
+provenance_note = "Generated with the authors' code (https://github.com/Subramanyam-Lab/RobustOptLagrangianDual.jl, commit cd5bfcb, Rostering type) under Julia 1.13.5, seeds 0 to 9 (the paper's seeds are not reported), see generate.jl. Sizes (I, J, T) = (12, 3, 21) and (24, 6, 42) as in the paper. The paper uses k in {3, 6, 9}; k in {1, 2} are additions of the library. Instance names are srp_I<I>_J<J>_T<T>_<seed>."
 
 [[references]]
 role = "source"
@@ -32,5 +32,5 @@ url = "https://arxiv.org/abs/2411.04307"
 
 [models.uncertain_rhs]
 formulation = "original"
-description = "The uncertain demand d0_t + dbar_t xi_t enters the right-hand side of the demand constraints; part-time hiring y and hours v (z in the files) and unmet demand w are second-stage decisions."
+description = "The uncertain demand $d^0_t + \\bar d_t \\xi_t$ enters the right-hand side of the demand constraints; part-time hiring $y$, hours $v$ (`z` in the files) and unmet demand $w$ are second-stage decisions."
 complete_recourse = true

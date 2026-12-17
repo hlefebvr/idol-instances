@@ -24,5 +24,5 @@ doi = "10.1287/ijoc.2022.0086"
 
 [models.uncertain_rhs]
 formulation = "equivalent"
-description = "The product u_j y_jk is replaced by a follower variable z_jk with z_jk <= y_jk and z_jk >= y_jk + u_j - 1 (u enters right-hand sides only). The McCormick inequality z_jk <= u_j is omitted; this is exact because z has no cost and only enters the capacity constraints with a nonnegative coefficient."
+description = "The product $u_j y_{jk}$ is replaced by a follower variable $z_{jk}$ with $z_{jk} \\le y_{jk}$ and $z_{jk} \\ge y_{jk} + u_j - 1$ ($u$ enters right-hand sides only). The McCormick inequality $z_{jk} \\le u_j$ is omitted; this is exact because $z$ has no cost and only enters the capacity constraints with a nonnegative coefficient."
 complete_recourse = true

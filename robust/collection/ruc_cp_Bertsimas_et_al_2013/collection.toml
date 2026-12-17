@@ -32,5 +32,5 @@ url = "https://ieeexplore.ieee.org/document/8753693"
 
 [models.copper_plate]
 formulation = "adapted"
-description = "PGLib-UC unit commitment model, commitment variables in the first stage and dispatch in the second stage as in the paper; one system-wide energy balance per period; load shedding, over-generation and reserve shortfall at 5000 $/MWh. With all deviations zero, the model is the PGLib-UC model (uc_model.py) plus unused slacks."
+description = "PGLib-UC unit commitment model, commitment variables in the first stage and dispatch in the second stage as in the paper; one system-wide energy balance per period; load shedding, over-generation and reserve shortfall at 5000 $/MWh. With all deviations zero, the model is the PGLib-UC model (uc_model.py) plus slack variables."
 complete_recourse = true

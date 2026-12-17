@@ -24,5 +24,5 @@ doi = "10.1007/978-3-642-13036-6_21"
 
 [models.uncertain_rhs]
 formulation = "adapted"
-description = "The uncertain demands enter the right-hand side: sum_i mu_ij y_ij >= dbar_j + dtilde_j xi_j, with sum_j y_ij <= x_i. The second stage is a feasibility problem."
+description = "The uncertain demands enter the right-hand side: $\\sum_i \\mu_{ij} y_{ij} \\ge \\bar d_j + \\tilde d_j \\xi_j$, with $\\sum_j y_{ij} \\le x_i$. The second stage is a feasibility problem."
 complete_recourse = false

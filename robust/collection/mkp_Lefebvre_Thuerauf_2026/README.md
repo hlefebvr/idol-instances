@@ -2,7 +2,7 @@ Robust bilevel multiple knapsack problem with a wait-and-see follower, from
 [Lefebvre and Thürauf (2026)](https://optimization-online.org/?p=34583), *Robust bilevel optimization with a
 wait-and-see follower: a column-and-constraint generation approach*, Section 6.2.
 
-## Problem
+## Problem definition
 
 There are $n$ items and $K$ knapsacks of capacity $W$. Item $j$ has a nominal weight $\bar w_j$, a weight increase
 $\hat w_j$, a leader profit $\bar p_j$ and a follower profit $p_j$. The leader assigns every item to one knapsack
@@ -29,7 +29,9 @@ The leader maximizes its own profit, i.e., minimizes $-\bar p^\top y$, as in the
 writes the leader's objective as $\min \sum \bar p_{ij} y_{ij}$, where $\bar p_{ij}$ denotes the objective
 coefficients.
 
-## Formulation in the files (`uncertain_rhs`)
+## Models
+
+### `uncertain_rhs`
 
 The product $u_j y_{jk}$ in the capacity constraints is replaced by a follower variable $z_{jk} \in [0, 1]$ with
 
