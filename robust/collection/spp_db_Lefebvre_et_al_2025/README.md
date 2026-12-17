@@ -17,8 +17,7 @@ U(x) = \Big\{ u \in \{0,1\}^{A} : \sum_{a\in A} u_a \le \Gamma, \ u_a \le 1 - x_
 ```
 
 where $Y$ is the set of $s$-$t$ paths, and $\Gamma = 0.1\,|A|$, as in the authors' files. Since $u$ is binary, this
-is equivalent to $\lfloor 0.1 |A| \rfloor$. For the 10 instances with 2 nodes, $|A| = 2$ and $\Gamma = 0.2$: no arc can
-deviate, as in the authors' files. Hedging an arc ($x_a = 1$) removes its uncertainty. In the discrete
+is equivalent to $\lfloor 0.1 |A| \rfloor$. Hedging an arc ($x_a = 1$) removes its uncertainty. In the discrete
 set, the reduction fraction $\gamma_a$ of the continuous set is 1; the `rate` 0.2 stored in the `.graphml` files is
 only used by the continuous set.
 
@@ -45,8 +44,9 @@ Epigraph form, in which the deviations are coefficients of the constraint matrix
 
 ## Instances
 
-There are 100 instances, `shortest_path_<n>_<k>`, with $n \in \{2, 4, \dots, 20\}$ nodes and $k = 1, \dots, 10$. As
-in Section 5.2.1:
+There are 90 instances, `shortest_path_<n>_<k>`, with $n \in \{4, 6, \dots, 20\}$ nodes and $k = 1, \dots, 10$. The
+repository also has 10 graphs with 2 nodes, which are left out: they have 2 arcs, so $\Gamma = 0.2$ and no arc can
+deviate. The graphs are generated as in Section 5.2.1:
 - nodes are uniform points on a $100\times100$ grid, and $\bar d_a$ is the Euclidean distance;
 - $s$ and $t$ are the two furthest nodes;
 - the 20% longest arcs of the complete graph are removed.

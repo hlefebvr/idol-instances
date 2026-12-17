@@ -5,7 +5,7 @@
 //
 // The raw data are the graphs shortest_path_<n>_<k>.graphml (n in {2, 4, ..., 20} nodes, k in 1..10) of
 // https://github.com/simstevens/ddro-via-bilevel (instances/shortest_path_discrete_budgeted): arc costs dbar_a,
-// source and target nodes.
+// source and target nodes. The 2-node graphs are skipped: they have 2 arcs, so Gamma = 0.2 and no arc can deviate.
 //
 //   min_{x,y}  sum_a h_a x_a + sum_a dbar_a y_a + max_{u in U(x)} sum_a dhat_a u_a y_a,
 //              y in {0,1}^A an s-t path, x in {0,1}^A,
@@ -173,7 +173,9 @@ int main(int t_argc, const char** t_argv) {
 
     std::set<std::filesystem::path> files;
     for (const auto& entry : std::filesystem::directory_iterator(src_folder)) {
-        if (entry.path().extension() == ".graphml") { files.insert(entry.path()); }
+        if (entry.path().extension() != ".graphml") { continue; }
+        if (entry.path().stem().string().rfind("shortest_path_2_", 0) == 0) { continue; }  // no uncertainty (Gamma = 0.2)
+        files.insert(entry.path());
     }
 
     Env env;

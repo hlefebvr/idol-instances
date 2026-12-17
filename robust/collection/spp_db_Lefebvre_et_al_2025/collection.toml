@@ -4,7 +4,7 @@ application_name = "Shortest path with decision-dependent uncertainty"
 summary = "Static robust shortest path in which arc costs deviate; the decision maker may pay to hedge arcs, which removes their uncertainty (discrete decision-dependent budgeted set)."
 data_provenance = "original"
 uncertainty_provenance = "original"
-provenance_note = "The 100 instances shortest_path_<n>_<k> (n in {2, 4, ..., 20} nodes) with discrete budgeted uncertainty of Section 5.5.1, from https://github.com/simstevens/ddro-via-bilevel (instances/shortest_path_discrete_budgeted). Models are built from the .graphml files: h_a = 4, dhat_a = 0.5 dbar_a and U(x) = { u in {0,1}^A : sum_a u_a <= 0.1 |A|, u_a <= 1 - x_a }."
+provenance_note = "The 90 instances shortest_path_<n>_<k> (n in {4, 6, ..., 20} nodes) with discrete budgeted uncertainty of Section 5.5.1, from https://github.com/simstevens/ddro-via-bilevel (instances/shortest_path_discrete_budgeted). Models are built from the .graphml files: h_a = 4, dhat_a = 0.5 dbar_a and U(x) = { u in {0,1}^A : sum_a u_a <= 0.1 |A|, u_a <= 1 - x_a }. The 10 graphs with 2 nodes of the repository are left out: with 2 arcs, Gamma = 0.2 and no arc can deviate."
 
 [[references]]
 role = "source"
