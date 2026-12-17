@@ -1,6 +1,6 @@
 title = "Shortest path with uncertain arc weights (Hanasusanto et al., 2015)"
-application = "spp"
-application_name = "Shortest path"
+family = "shortest_path"
+family_name = "Shortest path"
 summary = "A path from the source to the target is chosen after the uncertain travel times, between 100% and 150% of the Euclidean arc lengths, are revealed. There are no first-stage decisions."
 data_provenance = "regenerated"
 uncertainty_provenance = "original"

@@ -1,6 +1,6 @@
 title = "Network design with arc disruptions and uncertain demands (Flambard et al., 2026)"
-application = "ndp"
-application_name = "Network design with uncertain demands"
+family = "network_design"
+family_name = "Network design"
 summary = "Arc capacities are installed in the first stage; the multi-commodity flow must be feasible for every realization of the arc disruptions and of the demands."
 data_provenance = "original"
 uncertainty_provenance = "original"

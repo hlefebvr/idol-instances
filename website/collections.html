@@ -13,7 +13,7 @@
     <div class="eyebrow">Sources</div>
     <h1>Collections</h1>
     <p class="lead">
-      A collection gathers the instances of one paper and one application. Each instance comes with one or several
+      A collection gathers the instances of one paper and one problem; collections are grouped in problem families. Each instance comes with one or several
       models (where the uncertainty enters the problem) and one or several uncertainty sets. For a given instance and
       uncertainty set, all models of a collection have the same optimal value.
     </p>
@@ -23,10 +23,10 @@
 <script>
 loadIndex().then(index => {
   document.getElementById("toc").innerHTML = `<table class="plain">
-    <thead><tr><th>Collection</th><th>Application</th><th>Class</th><th>Models</th><th class="num">Instances</th><th>Provenance (data, sets)</th><th></th></tr></thead>
+    <thead><tr><th>Collection</th><th>Problem family</th><th>Class</th><th>Models</th><th class="num">Instances</th><th>Provenance (data, sets)</th><th></th></tr></thead>
     <tbody>${index.collections.map(c => `<tr>
       <td><a class="mono" style="font-size:.85rem" href="${collectionUrl(c.name)}">${escapeHtml(c.name)}</a></td>
-      <td>${escapeHtml(c.application_name || c.application)}</td>
+      <td>${escapeHtml(c.family_name || c.family)}</td>
       <td>${c.classes.map(classBadge).join(" ")}</td>
       <td>${Object.keys(c.models).map(m => `<code>${escapeHtml(m)}</code>`).join(" ")}</td>
       <td class="num"><a href="instances.html#collection=${encodeURIComponent(c.name)}">${c.n_instances}</a></td>

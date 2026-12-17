@@ -1,6 +1,6 @@
 title = "UFLP with facility disruptions (Cheng et al., 2021)"
-application = "uflp"
-application_name = "Uncapacitated facility location with facility disruptions"
+family = "facility_location"
+family_name = "Facility location"
 summary = "Facilities are opened in the first stage; up to $\\Gamma$ of them are disrupted; customers are then served by open, non-disrupted facilities or penalized."
 data_provenance = "original"
 uncertainty_provenance = "extended"

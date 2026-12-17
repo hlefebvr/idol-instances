@@ -1,6 +1,6 @@
 title = "Shortest path with decision-dependent budgeted uncertainty (Lefebvre et al., 2025)"
-application = "spp"
-application_name = "Shortest path with decision-dependent uncertainty"
+family = "shortest_path"
+family_name = "Shortest path"
 summary = "Static robust shortest path in which arc costs deviate; the decision maker may pay to hedge arcs, which removes their uncertainty (discrete decision-dependent budgeted set)."
 data_provenance = "original"
 uncertainty_provenance = "original"

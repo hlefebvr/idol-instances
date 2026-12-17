@@ -108,7 +108,7 @@ Promise.all([loadIndex(), loadInstances()]).then(([index, instances]) => {
 
     <div class="card">
       <dl class="kv">
-        <dt>Application</dt><dd>${escapeHtml(coll.application_name || coll.application)}</dd>
+        <dt>Problem family</dt><dd>${escapeHtml(coll.family_name || coll.family)}</dd>
         <dt>Collection</dt><dd><a href="${collectionUrl(collName)}">${escapeHtml(coll.title)}</a> <span class="hint">(problem definition and models)</span></dd>
         <dt>Provenance</dt><dd>${provenanceDetails(coll)}</dd>
         <dt>References</dt><dd><ul class="refs">${coll.references.map(ref => `<li>${formatReference(ref)} <span class="hint">(${escapeHtml(ref.role)})</span></li>`).join("") || '<li class="na">to be added</li>'}</ul></dd>

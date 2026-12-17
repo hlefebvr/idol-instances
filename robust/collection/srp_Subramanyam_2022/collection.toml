@@ -1,6 +1,6 @@
 title = "Staff rostering (Subramanyam, 2022)"
-application = "srp"
-application_name = "Staff rostering with uncertain demand"
+family = "staff_rostering"
+family_name = "Staff rostering"
 summary = "Regular staff are rostered in the first stage; once the demand is revealed, part-time staff are hired (fixed and hourly wages) and unmet demand is penalized."
 data_provenance = "regenerated"
 uncertainty_provenance = "extended"

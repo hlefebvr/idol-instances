@@ -1,6 +1,6 @@
 title = "Capital budgeting with loans (Subramanyam et al., 2020)"
-application = "cbpl"
-application_name = "Capital budgeting with loans"
+family = "capital_budgeting"
+family_name = "Capital budgeting"
 summary = "Projects are invested in now or later, after the uncertain costs and profits are revealed; loans can increase the budget before and after the revelation."
 data_provenance = "new"
 uncertainty_provenance = "original"

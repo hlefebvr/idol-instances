@@ -1,6 +1,6 @@
 title = "Multiple knapsack with a wait-and-see follower (Lefebvre & Thürauf, 2026)"
-application = "mkp"
-application_name = "Multiple knapsack with uncertain weights"
+family = "knapsack"
+family_name = "Knapsack"
 summary = "Robust bilevel multiple knapsack: the leader assigns items to knapsacks, the weights deviate, then a follower with its own profits packs the items."
 data_provenance = "original"
 uncertainty_provenance = "original"

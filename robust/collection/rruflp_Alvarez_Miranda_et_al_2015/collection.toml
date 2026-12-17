@@ -1,6 +1,6 @@
 title = "Recoverable robust uncapacitated facility location (Álvarez-Miranda et al., 2015)"
-application = "rruflp"
-application_name = "Recoverable robust facility location"
+family = "facility_location"
+family_name = "Facility location"
 summary = "Facilities are opened and customers allocated in the first stage; once a scenario reveals the customers requiring service, the available sites and the (interdicted) network costs, facilities can be opened and customers allocated or re-allocated in the second stage. Discrete scenario-based uncertainty."
 data_provenance = "regenerated"
 uncertainty_provenance = "original"

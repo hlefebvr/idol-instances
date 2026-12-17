@@ -1,6 +1,6 @@
 title = "Multiple knapsack with uncertain weights (Lefebvre et al., 2024)"
-application = "mkp"
-application_name = "Multiple knapsack with uncertain weights"
+family = "knapsack"
+family_name = "Knapsack"
 summary = "Items are assigned to knapsacks in the first stage; once the weight deviations are revealed, items are packed in the second stage."
 data_provenance = "original"
 uncertainty_provenance = "extended"

@@ -1,6 +1,6 @@
 title = "Location-transportation with disruptions and uncertain demands (Flambard et al., 2026)"
-application = "fltp"
-application_name = "Facility location-transportation problem"
+family = "facility_location"
+family_name = "Facility location"
 summary = "Warehouses are built and their capacity is installed in the first stage; the transportation plan is decided once warehouse disruptions and customer demands are revealed. Unmet demand is penalized."
 data_provenance = "original"
 uncertainty_provenance = "original"

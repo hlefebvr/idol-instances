@@ -1,6 +1,6 @@
 title = "Weighted number of tardy jobs with uncertain penalties (Clautiaux et al., 2023)"
-application = "wntj"
-application_name = "Single-machine scheduling: weighted number of tardy jobs"
+family = "scheduling"
+family_name = "Scheduling"
 summary = "Jobs to be executed on time are accepted in the first stage; once the penalties of faulty jobs are revealed, the accepted jobs are sequenced and each is executed as is, repaired (taking more time) or outsourced."
 data_provenance = "original"
 uncertainty_provenance = "original"

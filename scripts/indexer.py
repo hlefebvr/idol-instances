@@ -12,7 +12,7 @@ for every (instance, model, uncertainty-set family), the statistics shown on the
                   recourse matrix), decision dependence
   - big_m: whether valid big-M values for the KKT reformulation of a continuous second stage are
            available (a dual_bounds.txt file in the model folder); None if the second stage is not continuous
-  - metadata from collection.toml: application, references, provenance (data, uncertainty sets, formulation
+  - metadata from collection.toml: problem family, references, provenance (data, uncertainty sets, formulation
     of each model), complete recourse
   - best-known objective and status from robust/results/best_known.csv
 
@@ -524,7 +524,7 @@ def clean_number(x):
 # --------------------------------------------------------------------------------------------- #
 
 COLUMNS = [
-    "id", "collection", "application", "instance", "model", "class",
+    "id", "collection", "family", "instance", "model", "class",
     "n_x", "n_x_c", "n_x_b", "n_x_i", "m_x", "m_x_eq",
     "n_y", "n_y_c", "n_y_b", "n_y_i", "m_y", "m_y_eq", "n_link", "nnz",
     "unc_obj", "unc_rhs", "unc_mat_x", "unc_mat_y",
@@ -642,7 +642,7 @@ def build_index(root: Path) -> dict:
                     row = {
                         "id": f"{inst_id}/{model_name}/{family}",
                         "collection": coll_dir.name,
-                        "application": meta.get("application", ""),
+                        "family": meta.get("family", ""),
                         "instance": inst_dir.name,
                         "model": model_name,
                         **{k: v for k, v in stats.items() if not k.startswith("_")},
@@ -680,8 +680,8 @@ def build_index(root: Path) -> dict:
         collections.append({
             "name": coll_dir.name,
             "title": meta.get("title", coll_dir.name),
-            "application": meta.get("application", ""),
-            "application_name": meta.get("application_name", ""),
+            "family": meta.get("family", ""),
+            "family_name": meta.get("family_name", ""),
             "summary": meta.get("summary", ""),
             "data_provenance": data_provenance,
             "data_provenance_label": DATA_PROVENANCE.get(data_provenance, data_provenance),

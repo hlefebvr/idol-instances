@@ -1,6 +1,6 @@
 title = "Capital budgeting (Hanasusanto et al., 2015)"
-application = "cbp"
-application_name = "Capital budgeting"
+family = "capital_budgeting"
+family_name = "Capital budgeting"
 summary = "Projects are invested in now or later, after the uncertain costs and profits, driven by four risk factors, are revealed."
 data_provenance = "new"
 uncertainty_provenance = "original"

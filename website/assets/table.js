@@ -11,7 +11,7 @@ const COLUMNS = [
   { key: "instance", label: "Instance", group: "Instance", type: "text", first: true,
     render: r => `<button type="button" class="set-toggle" data-id="${escapeHtml(r.id)}" title="one line per uncertainty set" aria-expanded="${OPEN.has(r.id)}">${OPEN.has(r.id) ? "▾" : "▸"}</button><a href="instance.html#${encodeURIComponent(r.collection + "/" + r.instance)}">${escapeHtml(r.instance)}</a>` },
   { key: "collection", label: "Collection", group: "Instance", type: "text", hidden: true },
-  { key: "application", label: "App.", group: "Instance", type: "text", title: "application" },
+  { key: "family", label: "Family", group: "Instance", type: "text", title: "problem family" },
   { key: "model", label: "Model", group: "Instance", type: "text" },
   { key: "class", label: "Class", group: "Instance", type: "text", render: r => classBadge(r.class) },
 
@@ -58,7 +58,7 @@ const COLUMNS = [
 ];
 
 const FILTER_LABELS = {
-  q: "Search", class: "Class", application: "Application", collection: "Collection", unc_in: "Uncertainty",
+  q: "Search", class: "Class", family: "Problem family", collection: "Collection", unc_in: "Uncertainty",
   family: "Set", u_type: "Parameters", decision_dependent: "Decision-dependent", y_type: "Second stage",
   y_eq: "Second-stage equalities", complete_recourse: "Complete recourse", big_m: "Big-M", data_provenance: "Data", uncertainty_provenance: "Uncertainty sets", formulation: "Formulation", status: "Status",
 };
@@ -110,9 +110,9 @@ function parseMask(text, type) {
 
 // ---------- panel filters ----------
 const FILTERS = {
-  q: (r, v) => `${r.instance} ${r.collection} ${r.model} ${r.application}`.toLowerCase().includes(v.toLowerCase()),
+  q: (r, v) => `${r.instance} ${r.collection} ${r.model} ${r.family}`.toLowerCase().includes(v.toLowerCase()),
   class: (r, v) => r.class === v,
-  application: (r, v) => r.application === v,
+  family: (r, v) => r.family === v,
   collection: (r, v) => r.collection === v,
   unc_in: (r, v) => ({
     only_obj: r.unc_obj && !r.unc_rhs && !r.unc_mat_x && !r.unc_mat_y,
@@ -396,7 +396,7 @@ loadIndex().then(index => {
     const select = f.elements[name];
     for (const v of values) select.insertAdjacentHTML("beforeend", `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`);
   };
-  fill("application", [...new Set(index.records.map(r => r.application))].sort());
+  fill("family", [...new Set(index.records.map(r => r.family))].sort());
   fill("collection", index.collections.map(c => c.name));
   buildSegments();
 

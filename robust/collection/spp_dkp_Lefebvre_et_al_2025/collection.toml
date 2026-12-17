@@ -1,6 +1,6 @@
 title = "Shortest path with decision-dependent knapsack uncertainty (Lefebvre et al., 2025)"
-application = "spp"
-application_name = "Shortest path with decision-dependent uncertainty"
+family = "shortest_path"
+family_name = "Shortest path"
 summary = "Static robust shortest path in which the arc costs deviate; the set of possible deviations is a discrete knapsack set whose capacity grows with the chosen arcs."
 data_provenance = "original"
 uncertainty_provenance = "original"

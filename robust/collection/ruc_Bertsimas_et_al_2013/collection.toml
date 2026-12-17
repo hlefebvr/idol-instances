@@ -1,6 +1,6 @@
 title = "Robust unit commitment with a DC network (after Bertsimas et al., 2013)"
-application = "ruc"
-application_name = "Unit commitment with uncertain loads"
+family = "unit_commitment"
+family_name = "Unit commitment"
 summary = "Commitment decisions are taken in the first stage; once the nodal loads are revealed, generation, reserves and DC power flows are dispatched in the second stage. Budgeted uncertainty on the nodal loads, per period."
 data_provenance = "new"
 uncertainty_provenance = "adapted"

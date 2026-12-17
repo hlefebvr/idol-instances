@@ -1,6 +1,6 @@
 title = "CFLP with facility disruptions (Subramanyam, 2022)"
-application = "cflp"
-application_name = "Capacitated facility location with facility disruptions"
+family = "facility_location"
+family_name = "Facility location"
 summary = "Facilities are opened in the first stage; up to k of them may be disrupted, after which customers are served from the remaining open facilities or their demand is penalized."
 data_provenance = "original"
 uncertainty_provenance = "original"

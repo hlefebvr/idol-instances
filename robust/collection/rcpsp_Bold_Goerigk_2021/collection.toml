@@ -1,6 +1,6 @@
 title = "Two-stage robust RCPSP (Bold and Goerigk, 2021)"
-application = "rcpsp"
-application_name = "Resource-constrained project scheduling with uncertain durations"
+family = "scheduling"
+family_name = "Scheduling"
 summary = "A sufficient selection of precedences (resource flows) is chosen in the first stage; start times are scheduled once the activity durations are revealed, minimizing the makespan."
 data_provenance = "original"
 uncertainty_provenance = "original"

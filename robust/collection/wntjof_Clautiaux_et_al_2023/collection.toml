@@ -1,6 +1,6 @@
 title = "Weighted number of tardy jobs with uncertain penalties, order fixing (Clautiaux et al., 2023)"
-application = "wntjof"
-application_name = "Single-machine scheduling: weighted number of tardy jobs, order fixing"
+family = "scheduling"
+family_name = "Scheduling"
 summary = "The on-time jobs and their sequence are fixed in the first stage; once the penalties of faulty jobs are revealed, each accepted job is executed as is, repaired (taking more time) or outsourced."
 data_provenance = "original"
 uncertainty_provenance = "original"

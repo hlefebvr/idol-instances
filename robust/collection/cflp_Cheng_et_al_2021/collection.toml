@@ -1,6 +1,6 @@
 title = "CFLP with facility disruptions (Cheng et al., 2021)"
-application = "cflp"
-application_name = "Capacitated facility location with facility disruptions"
+family = "facility_location"
+family_name = "Facility location"
 summary = "Capacitated version of the facility location problem with facility disruptions: open facilities have a limited capacity."
 data_provenance = "original"
 uncertainty_provenance = "extended"

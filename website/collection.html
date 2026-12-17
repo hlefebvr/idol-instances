@@ -45,7 +45,7 @@ loadIndex().then(index => {
       <p style="margin-top:1rem">${escapeHtml(c.summary)}</p>
       <div class="card">
         <dl class="kv">
-          <dt>Application</dt><dd>${escapeHtml(c.application_name || c.application)}</dd>
+          <dt>Problem family</dt><dd>${escapeHtml(c.family_name || c.family)}</dd>
           <dt>Uncertainty sets</dt><dd>${c.uncertainty_families.map(escapeHtml).join(", ")}</dd>
           <dt>Provenance</dt><dd>${provenanceDetails(c)}</dd>
           <dt>References</dt><dd><ul class="refs">${c.references.map(r => `<li>${formatReference(r)} <span class="hint">(${escapeHtml(r.role)})</span></li>`).join("") || '<li class="na">to be added</li>'}</ul></dd>

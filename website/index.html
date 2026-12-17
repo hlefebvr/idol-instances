@@ -117,7 +117,7 @@
       </p>
       <form class="search-big" id="search" role="search">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input name="q" placeholder="Search an instance, a collection or an application (e.g. uflp, knapsack)…" aria-label="search">
+        <input name="q" placeholder="Search an instance, a collection or a problem family (e.g. uflp, knapsack)…" aria-label="search">
         <button class="btn primary" type="submit">Search</button>
       </form>
       <div class="quick">
@@ -195,7 +195,7 @@ loadIndex().then(index => {
   const instances = new Set(rows.map(key)).size;
   const counts = {};
   for (const cls of Object.keys(CLASS_COLORS)) counts[cls] = new Set(rows.filter(r => r.class === cls).map(key)).size;
-  const apps = new Set(index.collections.map(c => c.application)).size;
+  const apps = new Set(index.collections.map(c => c.family)).size;
 
   document.getElementById("meta-line").textContent =
     `${instances.toLocaleString()} instances · updated ${String(index.meta.built).slice(0, 10)}`;
@@ -203,7 +203,7 @@ loadIndex().then(index => {
   document.getElementById("numbers").innerHTML = [
     [instances, "instances"],
     [index.collections.length, "collections"],
-    [apps, "applications"],
+    [apps, "problem families"],
     [rows.reduce((n, r) => n + (Array.isArray(r.unc_params) && r.unc_params.length ? r.unc_params.length : 1), 0), "configurations (instance × model × uncertainty set)"],
   ].map(([v, l]) => `<div><div class="v">${v.toLocaleString()}</div><div class="l">${l}</div></div>`).join("");
 
@@ -225,13 +225,13 @@ loadIndex().then(index => {
     if (rs.every(r => r.status === "optimal")) solved[rs[0].collection] = (solved[rs[0].collection] || 0) + 1;
   }
   document.getElementById("collections").innerHTML =
-    `<div class="coll-row head"><div>Application</div><div>Collection</div><div>Class</div><div>Optimal value known</div></div>` +
+    `<div class="coll-row head"><div>Problem family</div><div>Collection</div><div>Class</div><div>Optimal value known</div></div>` +
     index.collections.map(c => {
     const ref = c.references[0];
     const color = CLASS_COLORS[c.classes[0]] || "#64748b";
     const k = solved[c.name] || 0;
     return `<a class="coll-row" href="${collectionUrl(c.name)}">
-      <div><div class="t">${escapeHtml(c.application_name || c.application)}</div>
+      <div><div class="t">${escapeHtml(c.family_name || c.family)}</div>
         <div class="a">${escapeHtml(ref ? `${ref.authors} (${ref.year})` : c.title)}</div></div>
       <div class="mono a" style="font-size:.8rem">${escapeHtml(c.name)}</div>
       <div>${c.classes.map(classBadge).join(" ")}</div>

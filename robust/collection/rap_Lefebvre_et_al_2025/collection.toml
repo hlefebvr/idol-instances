@@ -1,6 +1,6 @@
 title = "Resource allocation with uncertain demands (Lefebvre et al., 2025)"
-application = "rap"
-application_name = "Resource allocation problem"
+family = "resource_allocation"
+family_name = "Resource allocation"
 summary = "Resource capacities are bought in the first stage; once the customers' demands are revealed, resources are allocated to customers so that every demand is satisfied."
 data_provenance = "original"
 uncertainty_provenance = "extended"

@@ -1,6 +1,6 @@
 title = "Supply chain design with uncertain demands (Hanasusanto et al., 2015)"
-application = "scd"
-application_name = "Supply chain design"
+family = "facility_location"
+family_name = "Facility location"
 summary = "Factories are opened at candidate sites in the first stage; once the customer demands are revealed, each customer is assigned to a single open factory with limited capacity, minimizing transportation costs. Only the breakdown of the total demand among customers is uncertain."
 data_provenance = "new"
 uncertainty_provenance = "original"

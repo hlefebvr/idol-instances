@@ -6,7 +6,7 @@ They can be browsed on the [website](https://henrilefebvre.com/idol-instances/).
 
 ```
 robust/
-├── collection/<collection>/            one folder per paper, named <application>_<authors>_<year>
+├── collection/<collection>/            one folder per paper and problem, named <problem>_<authors>_<year>
 │   ├── README.md                       description of the models
 │   ├── collection.toml                 metadata: references, provenance, complete recourse, ...
 │   └── <instance>/
@@ -30,9 +30,11 @@ Any model of an instance can be combined with any of its uncertainty sets. The c
 
 ## Naming conventions
 
-- Collections: `<application>_<authors>_<year>`, e.g. `uflp_Cheng_et_al_2021`, `mkp_Lefebvre_Thuerauf_2026`.
+- Collections: `<problem>_<authors>_<year>`, where `<problem>` is a short name of the problem, e.g.
+  `uflp_Cheng_et_al_2021`, `mkp_Lefebvre_Thuerauf_2026`. Each collection belongs to a problem family (`family` and
+  `family_name` in its `collection.toml`, e.g. `facility_location`, `knapsack`).
 - Instances keep their name from the paper when they are exactly the instances of the paper. Otherwise, they are named
-  `<application>_<KEY><value>_..._<index>`, e.g. `cbp_N10_0`.
+  `<problem>_<KEY><value>_..._<index>`, e.g. `cbp_N10_0`.
 - Uncertainty sets: `<family>-<parameter>` (e.g. `budgeted-<Gamma>`, `knapsack-<Gamma>`), `box-l<lb>-u<ub>`,
   `<family>-G<Gamma>-D<Delta>` for sets with two budgets (e.g. `disruption_demand-G2-D3`), or a descriptive name.
   Sets that only depend on the dimensions of the instance are `.mps` files; sets that depend on the instance's data

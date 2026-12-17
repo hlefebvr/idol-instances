@@ -1,6 +1,6 @@
 title = "Knapsack with repair (Arslan & Detienne, 2021)"
-application = "kp"
-application_name = "Knapsack with uncertain profits and repair"
+family = "knapsack"
+family_name = "Knapsack"
 summary = "Items are selected in the first stage; after the profit degradations are revealed, each selected item is produced as is (degraded profit), repaired (more capacity, nominal profit) or outsourced (nominal profit minus an outsourcing cost)."
 data_provenance = "original"
 uncertainty_provenance = "extended"

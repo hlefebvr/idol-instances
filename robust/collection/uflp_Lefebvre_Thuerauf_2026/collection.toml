@@ -1,6 +1,6 @@
 title = "UFLP with a wait-and-see follower (Lefebvre & Thürauf, 2026)"
-application = "uflp"
-application_name = "Uncapacitated facility location with facility disruptions"
+family = "facility_location"
+family_name = "Facility location"
 summary = "Robust bilevel facility location: the leader opens facilities, up to Gamma of them are disrupted, then a follower with its own costs assigns customers to open, non-disrupted facilities."
 data_provenance = "original"
 uncertainty_provenance = "original"
