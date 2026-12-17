@@ -98,7 +98,7 @@ Promise.all([loadIndex(), loadInstances()]).then(([index, instances]) => {
         <div style="display:flex;gap:.4rem;flex-wrap:wrap">${classes.map(classBadge).join("")} ${provenanceBadges(coll)}</div>
       </div>
       <div class="actions">
-        <a class="btn primary" href="downloads/instances/${encodeURIComponent(collName)}/${encodeURIComponent(instName)}.zip">Download .zip</a>
+        <button type="button" class="btn primary" id="download-script" title="Shell script downloading the files of this instance">Download script</button>
         <a class="btn" href="${folder}">View on GitHub</a>
       </div>
     </div>
@@ -130,6 +130,9 @@ Promise.all([loadIndex(), loadInstances()]).then(([index, instances]) => {
       <tbody>${results}</tbody>
     </table></div>
   `;
+  document.getElementById("download-script").addEventListener("click", () => {
+    download(`download-${instName}.sh`, instanceScript(meta, [id], instances, location.href), "text/x-shellscript");
+  });
 });
 </script>
 </body>

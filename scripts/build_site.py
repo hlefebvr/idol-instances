@@ -8,7 +8,6 @@
     data/downloads.json             archive sizes
     downloads/<collection>.tar.gz   one archive per collection
     downloads/robust.tar.gz         every collection
-    downloads/instances/<collection>/<instance>.zip
 
 Archives are deterministic (sorted entries, fixed timestamps), so rebuilding from the same commit
 gives the same bytes.
@@ -21,14 +20,12 @@ from __future__ import annotations
 
 import argparse
 import gzip
-import io
 import json
 import os
 import shutil
 import subprocess
 import sys
 import tarfile
-import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -44,9 +41,11 @@ def sorted_files(folder: Path):
 
 
 def write_tar_gz(target: Path, folders: list[tuple[Path, str]]) -> None:
-    """folders: (folder, name of the folder inside the archive)."""
-    buffer = io.BytesIO()
-    with tarfile.open(fileobj=buffer, mode="w", format=tarfile.PAX_FORMAT) as tar:
+    """folders: (folder, name of the folder inside the archive). The tar stream is compressed on the fly."""
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with target.open("wb") as raw, \
+            gzip.GzipFile(filename="", mode="wb", fileobj=raw, mtime=0, compresslevel=9) as gz, \
+            tarfile.open(fileobj=gz, mode="w", format=tarfile.PAX_FORMAT) as tar:
         for folder, arcname in folders:
             for path in sorted_files(folder):
                 info = tar.gettarinfo(str(path), arcname=f"{arcname}/{path.relative_to(folder).as_posix()}")
@@ -56,19 +55,6 @@ def write_tar_gz(target: Path, folders: list[tuple[Path, str]]) -> None:
                 info.mode = 0o644
                 with path.open("rb") as f:
                     tar.addfile(info, f)
-    target.parent.mkdir(parents=True, exist_ok=True)
-    with target.open("wb") as raw, gzip.GzipFile(filename="", mode="wb", fileobj=raw, mtime=0, compresslevel=9) as gz:
-        gz.write(buffer.getvalue())
-
-
-def write_zip(target: Path, folder: Path, arcname: str) -> None:
-    target.parent.mkdir(parents=True, exist_ok=True)
-    with zipfile.ZipFile(target, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as z:
-        for path in sorted_files(folder):
-            info = zipfile.ZipInfo(f"{arcname}/{path.relative_to(folder).as_posix()}", date_time=(1980, 1, 1, 0, 0, 0))
-            info.compress_type = zipfile.ZIP_DEFLATED
-            info.external_attr = 0o644 << 16
-            z.writestr(info, path.read_bytes())
 
 
 def git_commit() -> str:
@@ -121,8 +107,6 @@ def main(argv=None) -> int:
             target = out / "downloads" / f"{coll.name}.tar.gz"
             write_tar_gz(target, [(coll, coll.name)])
             downloads["collections"][coll.name] = target.stat().st_size
-            for inst in sorted(p for p in coll.iterdir() if p.is_dir()):
-                write_zip(out / "downloads" / "instances" / coll.name / f"{inst.name}.zip", inst, inst.name)
             print(f"archived {coll.name}", file=sys.stderr)
         target = out / "downloads" / "robust.tar.gz"
         write_tar_gz(target, [(coll, f"robust/{coll.name}") for coll in folders])

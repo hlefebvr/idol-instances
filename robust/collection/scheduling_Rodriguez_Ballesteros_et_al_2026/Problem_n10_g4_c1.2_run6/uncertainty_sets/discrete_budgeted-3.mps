@@ -1,0 +1,1691 @@
+NAME discrete_budgeted-3
+ROWS
+ N  OBJ
+ L  budget
+COLUMNS
+    MARKER    'MARKER'                 'INTORG'
+    u_0_0      OBJ        0
+    u_0_0      budget     1
+    u_0_1      OBJ        0
+    u_0_1      budget     1
+    u_0_2      OBJ        0
+    u_0_2      budget     1
+    u_0_3      OBJ        0
+    u_0_3      budget     1
+    u_0_4      OBJ        0
+    u_0_4      budget     1
+    u_0_5      OBJ        0
+    u_0_5      budget     1
+    u_0_6      OBJ        0
+    u_0_6      budget     1
+    u_0_7      OBJ        0
+    u_0_7      budget     1
+    u_0_8      OBJ        0
+    u_0_8      budget     1
+    u_0_9      OBJ        0
+    u_0_9      budget     1
+    u_0_10     OBJ        0
+    u_0_10     budget     1
+    u_0_11     OBJ        0
+    u_0_11     budget     1
+    u_0_12     OBJ        0
+    u_0_12     budget     1
+    u_0_13     OBJ        0
+    u_0_13     budget     1
+    u_0_14     OBJ        0
+    u_0_14     budget     1
+    u_0_15     OBJ        0
+    u_0_15     budget     1
+    u_0_16     OBJ        0
+    u_0_16     budget     1
+    u_0_17     OBJ        0
+    u_0_17     budget     1
+    u_0_18     OBJ        0
+    u_0_18     budget     1
+    u_0_19     OBJ        0
+    u_0_19     budget     1
+    u_0_20     OBJ        0
+    u_0_20     budget     1
+    u_0_21     OBJ        0
+    u_0_21     budget     1
+    u_0_22     OBJ        0
+    u_0_22     budget     1
+    u_0_23     OBJ        0
+    u_0_23     budget     1
+    u_0_24     OBJ        0
+    u_0_24     budget     1
+    u_0_25     OBJ        0
+    u_0_25     budget     1
+    u_0_26     OBJ        0
+    u_0_26     budget     1
+    u_0_27     OBJ        0
+    u_0_27     budget     1
+    u_0_28     OBJ        0
+    u_0_28     budget     1
+    u_0_29     OBJ        0
+    u_0_29     budget     1
+    u_0_30     OBJ        0
+    u_0_30     budget     1
+    u_0_31     OBJ        0
+    u_0_31     budget     1
+    u_0_32     OBJ        0
+    u_0_32     budget     1
+    u_0_33     OBJ        0
+    u_0_33     budget     1
+    u_0_34     OBJ        0
+    u_0_34     budget     1
+    u_0_35     OBJ        0
+    u_0_35     budget     1
+    u_0_36     OBJ        0
+    u_0_36     budget     1
+    u_0_37     OBJ        0
+    u_0_37     budget     1
+    u_0_38     OBJ        0
+    u_0_38     budget     1
+    u_0_39     OBJ        0
+    u_0_39     budget     1
+    u_0_40     OBJ        0
+    u_0_40     budget     1
+    u_0_41     OBJ        0
+    u_0_41     budget     1
+    u_1_0      OBJ        0
+    u_1_0      budget     1
+    u_1_1      OBJ        0
+    u_1_1      budget     1
+    u_1_2      OBJ        0
+    u_1_2      budget     1
+    u_1_3      OBJ        0
+    u_1_3      budget     1
+    u_1_4      OBJ        0
+    u_1_4      budget     1
+    u_1_5      OBJ        0
+    u_1_5      budget     1
+    u_1_6      OBJ        0
+    u_1_6      budget     1
+    u_1_7      OBJ        0
+    u_1_7      budget     1
+    u_1_8      OBJ        0
+    u_1_8      budget     1
+    u_1_9      OBJ        0
+    u_1_9      budget     1
+    u_1_10     OBJ        0
+    u_1_10     budget     1
+    u_1_11     OBJ        0
+    u_1_11     budget     1
+    u_1_12     OBJ        0
+    u_1_12     budget     1
+    u_1_13     OBJ        0
+    u_1_13     budget     1
+    u_1_14     OBJ        0
+    u_1_14     budget     1
+    u_1_15     OBJ        0
+    u_1_15     budget     1
+    u_1_16     OBJ        0
+    u_1_16     budget     1
+    u_1_17     OBJ        0
+    u_1_17     budget     1
+    u_1_18     OBJ        0
+    u_1_18     budget     1
+    u_1_19     OBJ        0
+    u_1_19     budget     1
+    u_1_20     OBJ        0
+    u_1_20     budget     1
+    u_1_21     OBJ        0
+    u_1_21     budget     1
+    u_1_22     OBJ        0
+    u_1_22     budget     1
+    u_1_23     OBJ        0
+    u_1_23     budget     1
+    u_1_24     OBJ        0
+    u_1_24     budget     1
+    u_1_25     OBJ        0
+    u_1_25     budget     1
+    u_1_26     OBJ        0
+    u_1_26     budget     1
+    u_1_27     OBJ        0
+    u_1_27     budget     1
+    u_1_28     OBJ        0
+    u_1_28     budget     1
+    u_1_29     OBJ        0
+    u_1_29     budget     1
+    u_1_30     OBJ        0
+    u_1_30     budget     1
+    u_1_31     OBJ        0
+    u_1_31     budget     1
+    u_1_32     OBJ        0
+    u_1_32     budget     1
+    u_1_33     OBJ        0
+    u_1_33     budget     1
+    u_1_34     OBJ        0
+    u_1_34     budget     1
+    u_1_35     OBJ        0
+    u_1_35     budget     1
+    u_1_36     OBJ        0
+    u_1_36     budget     1
+    u_1_37     OBJ        0
+    u_1_37     budget     1
+    u_1_38     OBJ        0
+    u_1_38     budget     1
+    u_1_39     OBJ        0
+    u_1_39     budget     1
+    u_1_40     OBJ        0
+    u_1_40     budget     1
+    u_1_41     OBJ        0
+    u_1_41     budget     1
+    u_2_0      OBJ        0
+    u_2_0      budget     1
+    u_2_1      OBJ        0
+    u_2_1      budget     1
+    u_2_2      OBJ        0
+    u_2_2      budget     1
+    u_2_3      OBJ        0
+    u_2_3      budget     1
+    u_2_4      OBJ        0
+    u_2_4      budget     1
+    u_2_5      OBJ        0
+    u_2_5      budget     1
+    u_2_6      OBJ        0
+    u_2_6      budget     1
+    u_2_7      OBJ        0
+    u_2_7      budget     1
+    u_2_8      OBJ        0
+    u_2_8      budget     1
+    u_2_9      OBJ        0
+    u_2_9      budget     1
+    u_2_10     OBJ        0
+    u_2_10     budget     1
+    u_2_11     OBJ        0
+    u_2_11     budget     1
+    u_2_12     OBJ        0
+    u_2_12     budget     1
+    u_2_13     OBJ        0
+    u_2_13     budget     1
+    u_2_14     OBJ        0
+    u_2_14     budget     1
+    u_2_15     OBJ        0
+    u_2_15     budget     1
+    u_2_16     OBJ        0
+    u_2_16     budget     1
+    u_2_17     OBJ        0
+    u_2_17     budget     1
+    u_2_18     OBJ        0
+    u_2_18     budget     1
+    u_2_19     OBJ        0
+    u_2_19     budget     1
+    u_2_20     OBJ        0
+    u_2_20     budget     1
+    u_2_21     OBJ        0
+    u_2_21     budget     1
+    u_2_22     OBJ        0
+    u_2_22     budget     1
+    u_2_23     OBJ        0
+    u_2_23     budget     1
+    u_2_24     OBJ        0
+    u_2_24     budget     1
+    u_2_25     OBJ        0
+    u_2_25     budget     1
+    u_2_26     OBJ        0
+    u_2_26     budget     1
+    u_2_27     OBJ        0
+    u_2_27     budget     1
+    u_2_28     OBJ        0
+    u_2_28     budget     1
+    u_2_29     OBJ        0
+    u_2_29     budget     1
+    u_2_30     OBJ        0
+    u_2_30     budget     1
+    u_2_31     OBJ        0
+    u_2_31     budget     1
+    u_2_32     OBJ        0
+    u_2_32     budget     1
+    u_2_33     OBJ        0
+    u_2_33     budget     1
+    u_2_34     OBJ        0
+    u_2_34     budget     1
+    u_2_35     OBJ        0
+    u_2_35     budget     1
+    u_2_36     OBJ        0
+    u_2_36     budget     1
+    u_2_37     OBJ        0
+    u_2_37     budget     1
+    u_2_38     OBJ        0
+    u_2_38     budget     1
+    u_2_39     OBJ        0
+    u_2_39     budget     1
+    u_2_40     OBJ        0
+    u_2_40     budget     1
+    u_2_41     OBJ        0
+    u_2_41     budget     1
+    u_3_0      OBJ        0
+    u_3_0      budget     1
+    u_3_1      OBJ        0
+    u_3_1      budget     1
+    u_3_2      OBJ        0
+    u_3_2      budget     1
+    u_3_3      OBJ        0
+    u_3_3      budget     1
+    u_3_4      OBJ        0
+    u_3_4      budget     1
+    u_3_5      OBJ        0
+    u_3_5      budget     1
+    u_3_6      OBJ        0
+    u_3_6      budget     1
+    u_3_7      OBJ        0
+    u_3_7      budget     1
+    u_3_8      OBJ        0
+    u_3_8      budget     1
+    u_3_9      OBJ        0
+    u_3_9      budget     1
+    u_3_10     OBJ        0
+    u_3_10     budget     1
+    u_3_11     OBJ        0
+    u_3_11     budget     1
+    u_3_12     OBJ        0
+    u_3_12     budget     1
+    u_3_13     OBJ        0
+    u_3_13     budget     1
+    u_3_14     OBJ        0
+    u_3_14     budget     1
+    u_3_15     OBJ        0
+    u_3_15     budget     1
+    u_3_16     OBJ        0
+    u_3_16     budget     1
+    u_3_17     OBJ        0
+    u_3_17     budget     1
+    u_3_18     OBJ        0
+    u_3_18     budget     1
+    u_3_19     OBJ        0
+    u_3_19     budget     1
+    u_3_20     OBJ        0
+    u_3_20     budget     1
+    u_3_21     OBJ        0
+    u_3_21     budget     1
+    u_3_22     OBJ        0
+    u_3_22     budget     1
+    u_3_23     OBJ        0
+    u_3_23     budget     1
+    u_3_24     OBJ        0
+    u_3_24     budget     1
+    u_3_25     OBJ        0
+    u_3_25     budget     1
+    u_3_26     OBJ        0
+    u_3_26     budget     1
+    u_3_27     OBJ        0
+    u_3_27     budget     1
+    u_3_28     OBJ        0
+    u_3_28     budget     1
+    u_3_29     OBJ        0
+    u_3_29     budget     1
+    u_3_30     OBJ        0
+    u_3_30     budget     1
+    u_3_31     OBJ        0
+    u_3_31     budget     1
+    u_3_32     OBJ        0
+    u_3_32     budget     1
+    u_3_33     OBJ        0
+    u_3_33     budget     1
+    u_3_34     OBJ        0
+    u_3_34     budget     1
+    u_3_35     OBJ        0
+    u_3_35     budget     1
+    u_3_36     OBJ        0
+    u_3_36     budget     1
+    u_3_37     OBJ        0
+    u_3_37     budget     1
+    u_3_38     OBJ        0
+    u_3_38     budget     1
+    u_3_39     OBJ        0
+    u_3_39     budget     1
+    u_3_40     OBJ        0
+    u_3_40     budget     1
+    u_3_41     OBJ        0
+    u_3_41     budget     1
+    u_4_0      OBJ        0
+    u_4_0      budget     1
+    u_4_1      OBJ        0
+    u_4_1      budget     1
+    u_4_2      OBJ        0
+    u_4_2      budget     1
+    u_4_3      OBJ        0
+    u_4_3      budget     1
+    u_4_4      OBJ        0
+    u_4_4      budget     1
+    u_4_5      OBJ        0
+    u_4_5      budget     1
+    u_4_6      OBJ        0
+    u_4_6      budget     1
+    u_4_7      OBJ        0
+    u_4_7      budget     1
+    u_4_8      OBJ        0
+    u_4_8      budget     1
+    u_4_9      OBJ        0
+    u_4_9      budget     1
+    u_4_10     OBJ        0
+    u_4_10     budget     1
+    u_4_11     OBJ        0
+    u_4_11     budget     1
+    u_4_12     OBJ        0
+    u_4_12     budget     1
+    u_4_13     OBJ        0
+    u_4_13     budget     1
+    u_4_14     OBJ        0
+    u_4_14     budget     1
+    u_4_15     OBJ        0
+    u_4_15     budget     1
+    u_4_16     OBJ        0
+    u_4_16     budget     1
+    u_4_17     OBJ        0
+    u_4_17     budget     1
+    u_4_18     OBJ        0
+    u_4_18     budget     1
+    u_4_19     OBJ        0
+    u_4_19     budget     1
+    u_4_20     OBJ        0
+    u_4_20     budget     1
+    u_4_21     OBJ        0
+    u_4_21     budget     1
+    u_4_22     OBJ        0
+    u_4_22     budget     1
+    u_4_23     OBJ        0
+    u_4_23     budget     1
+    u_4_24     OBJ        0
+    u_4_24     budget     1
+    u_4_25     OBJ        0
+    u_4_25     budget     1
+    u_4_26     OBJ        0
+    u_4_26     budget     1
+    u_4_27     OBJ        0
+    u_4_27     budget     1
+    u_4_28     OBJ        0
+    u_4_28     budget     1
+    u_4_29     OBJ        0
+    u_4_29     budget     1
+    u_4_30     OBJ        0
+    u_4_30     budget     1
+    u_4_31     OBJ        0
+    u_4_31     budget     1
+    u_4_32     OBJ        0
+    u_4_32     budget     1
+    u_4_33     OBJ        0
+    u_4_33     budget     1
+    u_4_34     OBJ        0
+    u_4_34     budget     1
+    u_4_35     OBJ        0
+    u_4_35     budget     1
+    u_4_36     OBJ        0
+    u_4_36     budget     1
+    u_4_37     OBJ        0
+    u_4_37     budget     1
+    u_4_38     OBJ        0
+    u_4_38     budget     1
+    u_4_39     OBJ        0
+    u_4_39     budget     1
+    u_4_40     OBJ        0
+    u_4_40     budget     1
+    u_4_41     OBJ        0
+    u_4_41     budget     1
+    u_5_0      OBJ        0
+    u_5_0      budget     1
+    u_5_1      OBJ        0
+    u_5_1      budget     1
+    u_5_2      OBJ        0
+    u_5_2      budget     1
+    u_5_3      OBJ        0
+    u_5_3      budget     1
+    u_5_4      OBJ        0
+    u_5_4      budget     1
+    u_5_5      OBJ        0
+    u_5_5      budget     1
+    u_5_6      OBJ        0
+    u_5_6      budget     1
+    u_5_7      OBJ        0
+    u_5_7      budget     1
+    u_5_8      OBJ        0
+    u_5_8      budget     1
+    u_5_9      OBJ        0
+    u_5_9      budget     1
+    u_5_10     OBJ        0
+    u_5_10     budget     1
+    u_5_11     OBJ        0
+    u_5_11     budget     1
+    u_5_12     OBJ        0
+    u_5_12     budget     1
+    u_5_13     OBJ        0
+    u_5_13     budget     1
+    u_5_14     OBJ        0
+    u_5_14     budget     1
+    u_5_15     OBJ        0
+    u_5_15     budget     1
+    u_5_16     OBJ        0
+    u_5_16     budget     1
+    u_5_17     OBJ        0
+    u_5_17     budget     1
+    u_5_18     OBJ        0
+    u_5_18     budget     1
+    u_5_19     OBJ        0
+    u_5_19     budget     1
+    u_5_20     OBJ        0
+    u_5_20     budget     1
+    u_5_21     OBJ        0
+    u_5_21     budget     1
+    u_5_22     OBJ        0
+    u_5_22     budget     1
+    u_5_23     OBJ        0
+    u_5_23     budget     1
+    u_5_24     OBJ        0
+    u_5_24     budget     1
+    u_5_25     OBJ        0
+    u_5_25     budget     1
+    u_5_26     OBJ        0
+    u_5_26     budget     1
+    u_5_27     OBJ        0
+    u_5_27     budget     1
+    u_5_28     OBJ        0
+    u_5_28     budget     1
+    u_5_29     OBJ        0
+    u_5_29     budget     1
+    u_5_30     OBJ        0
+    u_5_30     budget     1
+    u_5_31     OBJ        0
+    u_5_31     budget     1
+    u_5_32     OBJ        0
+    u_5_32     budget     1
+    u_5_33     OBJ        0
+    u_5_33     budget     1
+    u_5_34     OBJ        0
+    u_5_34     budget     1
+    u_5_35     OBJ        0
+    u_5_35     budget     1
+    u_5_36     OBJ        0
+    u_5_36     budget     1
+    u_5_37     OBJ        0
+    u_5_37     budget     1
+    u_5_38     OBJ        0
+    u_5_38     budget     1
+    u_5_39     OBJ        0
+    u_5_39     budget     1
+    u_5_40     OBJ        0
+    u_5_40     budget     1
+    u_5_41     OBJ        0
+    u_5_41     budget     1
+    u_6_0      OBJ        0
+    u_6_0      budget     1
+    u_6_1      OBJ        0
+    u_6_1      budget     1
+    u_6_2      OBJ        0
+    u_6_2      budget     1
+    u_6_3      OBJ        0
+    u_6_3      budget     1
+    u_6_4      OBJ        0
+    u_6_4      budget     1
+    u_6_5      OBJ        0
+    u_6_5      budget     1
+    u_6_6      OBJ        0
+    u_6_6      budget     1
+    u_6_7      OBJ        0
+    u_6_7      budget     1
+    u_6_8      OBJ        0
+    u_6_8      budget     1
+    u_6_9      OBJ        0
+    u_6_9      budget     1
+    u_6_10     OBJ        0
+    u_6_10     budget     1
+    u_6_11     OBJ        0
+    u_6_11     budget     1
+    u_6_12     OBJ        0
+    u_6_12     budget     1
+    u_6_13     OBJ        0
+    u_6_13     budget     1
+    u_6_14     OBJ        0
+    u_6_14     budget     1
+    u_6_15     OBJ        0
+    u_6_15     budget     1
+    u_6_16     OBJ        0
+    u_6_16     budget     1
+    u_6_17     OBJ        0
+    u_6_17     budget     1
+    u_6_18     OBJ        0
+    u_6_18     budget     1
+    u_6_19     OBJ        0
+    u_6_19     budget     1
+    u_6_20     OBJ        0
+    u_6_20     budget     1
+    u_6_21     OBJ        0
+    u_6_21     budget     1
+    u_6_22     OBJ        0
+    u_6_22     budget     1
+    u_6_23     OBJ        0
+    u_6_23     budget     1
+    u_6_24     OBJ        0
+    u_6_24     budget     1
+    u_6_25     OBJ        0
+    u_6_25     budget     1
+    u_6_26     OBJ        0
+    u_6_26     budget     1
+    u_6_27     OBJ        0
+    u_6_27     budget     1
+    u_6_28     OBJ        0
+    u_6_28     budget     1
+    u_6_29     OBJ        0
+    u_6_29     budget     1
+    u_6_30     OBJ        0
+    u_6_30     budget     1
+    u_6_31     OBJ        0
+    u_6_31     budget     1
+    u_6_32     OBJ        0
+    u_6_32     budget     1
+    u_6_33     OBJ        0
+    u_6_33     budget     1
+    u_6_34     OBJ        0
+    u_6_34     budget     1
+    u_6_35     OBJ        0
+    u_6_35     budget     1
+    u_6_36     OBJ        0
+    u_6_36     budget     1
+    u_6_37     OBJ        0
+    u_6_37     budget     1
+    u_6_38     OBJ        0
+    u_6_38     budget     1
+    u_6_39     OBJ        0
+    u_6_39     budget     1
+    u_6_40     OBJ        0
+    u_6_40     budget     1
+    u_6_41     OBJ        0
+    u_6_41     budget     1
+    u_7_0      OBJ        0
+    u_7_0      budget     1
+    u_7_1      OBJ        0
+    u_7_1      budget     1
+    u_7_2      OBJ        0
+    u_7_2      budget     1
+    u_7_3      OBJ        0
+    u_7_3      budget     1
+    u_7_4      OBJ        0
+    u_7_4      budget     1
+    u_7_5      OBJ        0
+    u_7_5      budget     1
+    u_7_6      OBJ        0
+    u_7_6      budget     1
+    u_7_7      OBJ        0
+    u_7_7      budget     1
+    u_7_8      OBJ        0
+    u_7_8      budget     1
+    u_7_9      OBJ        0
+    u_7_9      budget     1
+    u_7_10     OBJ        0
+    u_7_10     budget     1
+    u_7_11     OBJ        0
+    u_7_11     budget     1
+    u_7_12     OBJ        0
+    u_7_12     budget     1
+    u_7_13     OBJ        0
+    u_7_13     budget     1
+    u_7_14     OBJ        0
+    u_7_14     budget     1
+    u_7_15     OBJ        0
+    u_7_15     budget     1
+    u_7_16     OBJ        0
+    u_7_16     budget     1
+    u_7_17     OBJ        0
+    u_7_17     budget     1
+    u_7_18     OBJ        0
+    u_7_18     budget     1
+    u_7_19     OBJ        0
+    u_7_19     budget     1
+    u_7_20     OBJ        0
+    u_7_20     budget     1
+    u_7_21     OBJ        0
+    u_7_21     budget     1
+    u_7_22     OBJ        0
+    u_7_22     budget     1
+    u_7_23     OBJ        0
+    u_7_23     budget     1
+    u_7_24     OBJ        0
+    u_7_24     budget     1
+    u_7_25     OBJ        0
+    u_7_25     budget     1
+    u_7_26     OBJ        0
+    u_7_26     budget     1
+    u_7_27     OBJ        0
+    u_7_27     budget     1
+    u_7_28     OBJ        0
+    u_7_28     budget     1
+    u_7_29     OBJ        0
+    u_7_29     budget     1
+    u_7_30     OBJ        0
+    u_7_30     budget     1
+    u_7_31     OBJ        0
+    u_7_31     budget     1
+    u_7_32     OBJ        0
+    u_7_32     budget     1
+    u_7_33     OBJ        0
+    u_7_33     budget     1
+    u_7_34     OBJ        0
+    u_7_34     budget     1
+    u_7_35     OBJ        0
+    u_7_35     budget     1
+    u_7_36     OBJ        0
+    u_7_36     budget     1
+    u_7_37     OBJ        0
+    u_7_37     budget     1
+    u_7_38     OBJ        0
+    u_7_38     budget     1
+    u_7_39     OBJ        0
+    u_7_39     budget     1
+    u_7_40     OBJ        0
+    u_7_40     budget     1
+    u_7_41     OBJ        0
+    u_7_41     budget     1
+    u_8_0      OBJ        0
+    u_8_0      budget     1
+    u_8_1      OBJ        0
+    u_8_1      budget     1
+    u_8_2      OBJ        0
+    u_8_2      budget     1
+    u_8_3      OBJ        0
+    u_8_3      budget     1
+    u_8_4      OBJ        0
+    u_8_4      budget     1
+    u_8_5      OBJ        0
+    u_8_5      budget     1
+    u_8_6      OBJ        0
+    u_8_6      budget     1
+    u_8_7      OBJ        0
+    u_8_7      budget     1
+    u_8_8      OBJ        0
+    u_8_8      budget     1
+    u_8_9      OBJ        0
+    u_8_9      budget     1
+    u_8_10     OBJ        0
+    u_8_10     budget     1
+    u_8_11     OBJ        0
+    u_8_11     budget     1
+    u_8_12     OBJ        0
+    u_8_12     budget     1
+    u_8_13     OBJ        0
+    u_8_13     budget     1
+    u_8_14     OBJ        0
+    u_8_14     budget     1
+    u_8_15     OBJ        0
+    u_8_15     budget     1
+    u_8_16     OBJ        0
+    u_8_16     budget     1
+    u_8_17     OBJ        0
+    u_8_17     budget     1
+    u_8_18     OBJ        0
+    u_8_18     budget     1
+    u_8_19     OBJ        0
+    u_8_19     budget     1
+    u_8_20     OBJ        0
+    u_8_20     budget     1
+    u_8_21     OBJ        0
+    u_8_21     budget     1
+    u_8_22     OBJ        0
+    u_8_22     budget     1
+    u_8_23     OBJ        0
+    u_8_23     budget     1
+    u_8_24     OBJ        0
+    u_8_24     budget     1
+    u_8_25     OBJ        0
+    u_8_25     budget     1
+    u_8_26     OBJ        0
+    u_8_26     budget     1
+    u_8_27     OBJ        0
+    u_8_27     budget     1
+    u_8_28     OBJ        0
+    u_8_28     budget     1
+    u_8_29     OBJ        0
+    u_8_29     budget     1
+    u_8_30     OBJ        0
+    u_8_30     budget     1
+    u_8_31     OBJ        0
+    u_8_31     budget     1
+    u_8_32     OBJ        0
+    u_8_32     budget     1
+    u_8_33     OBJ        0
+    u_8_33     budget     1
+    u_8_34     OBJ        0
+    u_8_34     budget     1
+    u_8_35     OBJ        0
+    u_8_35     budget     1
+    u_8_36     OBJ        0
+    u_8_36     budget     1
+    u_8_37     OBJ        0
+    u_8_37     budget     1
+    u_8_38     OBJ        0
+    u_8_38     budget     1
+    u_8_39     OBJ        0
+    u_8_39     budget     1
+    u_8_40     OBJ        0
+    u_8_40     budget     1
+    u_8_41     OBJ        0
+    u_8_41     budget     1
+    u_9_0      OBJ        0
+    u_9_0      budget     1
+    u_9_1      OBJ        0
+    u_9_1      budget     1
+    u_9_2      OBJ        0
+    u_9_2      budget     1
+    u_9_3      OBJ        0
+    u_9_3      budget     1
+    u_9_4      OBJ        0
+    u_9_4      budget     1
+    u_9_5      OBJ        0
+    u_9_5      budget     1
+    u_9_6      OBJ        0
+    u_9_6      budget     1
+    u_9_7      OBJ        0
+    u_9_7      budget     1
+    u_9_8      OBJ        0
+    u_9_8      budget     1
+    u_9_9      OBJ        0
+    u_9_9      budget     1
+    u_9_10     OBJ        0
+    u_9_10     budget     1
+    u_9_11     OBJ        0
+    u_9_11     budget     1
+    u_9_12     OBJ        0
+    u_9_12     budget     1
+    u_9_13     OBJ        0
+    u_9_13     budget     1
+    u_9_14     OBJ        0
+    u_9_14     budget     1
+    u_9_15     OBJ        0
+    u_9_15     budget     1
+    u_9_16     OBJ        0
+    u_9_16     budget     1
+    u_9_17     OBJ        0
+    u_9_17     budget     1
+    u_9_18     OBJ        0
+    u_9_18     budget     1
+    u_9_19     OBJ        0
+    u_9_19     budget     1
+    u_9_20     OBJ        0
+    u_9_20     budget     1
+    u_9_21     OBJ        0
+    u_9_21     budget     1
+    u_9_22     OBJ        0
+    u_9_22     budget     1
+    u_9_23     OBJ        0
+    u_9_23     budget     1
+    u_9_24     OBJ        0
+    u_9_24     budget     1
+    u_9_25     OBJ        0
+    u_9_25     budget     1
+    u_9_26     OBJ        0
+    u_9_26     budget     1
+    u_9_27     OBJ        0
+    u_9_27     budget     1
+    u_9_28     OBJ        0
+    u_9_28     budget     1
+    u_9_29     OBJ        0
+    u_9_29     budget     1
+    u_9_30     OBJ        0
+    u_9_30     budget     1
+    u_9_31     OBJ        0
+    u_9_31     budget     1
+    u_9_32     OBJ        0
+    u_9_32     budget     1
+    u_9_33     OBJ        0
+    u_9_33     budget     1
+    u_9_34     OBJ        0
+    u_9_34     budget     1
+    u_9_35     OBJ        0
+    u_9_35     budget     1
+    u_9_36     OBJ        0
+    u_9_36     budget     1
+    u_9_37     OBJ        0
+    u_9_37     budget     1
+    u_9_38     OBJ        0
+    u_9_38     budget     1
+    u_9_39     OBJ        0
+    u_9_39     budget     1
+    u_9_40     OBJ        0
+    u_9_40     budget     1
+    u_9_41     OBJ        0
+    u_9_41     budget     1
+    MARKER    'MARKER'                 'INTEND'
+RHS
+    RHS       budget     3
+BOUNDS
+ LI BND       u_0_0      0
+ UI BND       u_0_0      1
+ LI BND       u_0_1      0
+ UI BND       u_0_1      1
+ LI BND       u_0_2      0
+ UI BND       u_0_2      1
+ LI BND       u_0_3      0
+ UI BND       u_0_3      1
+ LI BND       u_0_4      0
+ UI BND       u_0_4      1
+ LI BND       u_0_5      0
+ UI BND       u_0_5      1
+ LI BND       u_0_6      0
+ UI BND       u_0_6      1
+ LI BND       u_0_7      0
+ UI BND       u_0_7      1
+ LI BND       u_0_8      0
+ UI BND       u_0_8      1
+ LI BND       u_0_9      0
+ UI BND       u_0_9      1
+ LI BND       u_0_10     0
+ UI BND       u_0_10     1
+ LI BND       u_0_11     0
+ UI BND       u_0_11     1
+ LI BND       u_0_12     0
+ UI BND       u_0_12     1
+ LI BND       u_0_13     0
+ UI BND       u_0_13     1
+ LI BND       u_0_14     0
+ UI BND       u_0_14     1
+ LI BND       u_0_15     0
+ UI BND       u_0_15     1
+ LI BND       u_0_16     0
+ UI BND       u_0_16     1
+ LI BND       u_0_17     0
+ UI BND       u_0_17     1
+ LI BND       u_0_18     0
+ UI BND       u_0_18     1
+ LI BND       u_0_19     0
+ UI BND       u_0_19     1
+ LI BND       u_0_20     0
+ UI BND       u_0_20     1
+ LI BND       u_0_21     0
+ UI BND       u_0_21     1
+ LI BND       u_0_22     0
+ UI BND       u_0_22     1
+ LI BND       u_0_23     0
+ UI BND       u_0_23     1
+ LI BND       u_0_24     0
+ UI BND       u_0_24     1
+ LI BND       u_0_25     0
+ UI BND       u_0_25     1
+ LI BND       u_0_26     0
+ UI BND       u_0_26     1
+ LI BND       u_0_27     0
+ UI BND       u_0_27     1
+ LI BND       u_0_28     0
+ UI BND       u_0_28     1
+ LI BND       u_0_29     0
+ UI BND       u_0_29     1
+ LI BND       u_0_30     0
+ UI BND       u_0_30     1
+ LI BND       u_0_31     0
+ UI BND       u_0_31     1
+ LI BND       u_0_32     0
+ UI BND       u_0_32     1
+ LI BND       u_0_33     0
+ UI BND       u_0_33     1
+ LI BND       u_0_34     0
+ UI BND       u_0_34     1
+ LI BND       u_0_35     0
+ UI BND       u_0_35     1
+ LI BND       u_0_36     0
+ UI BND       u_0_36     1
+ LI BND       u_0_37     0
+ UI BND       u_0_37     1
+ LI BND       u_0_38     0
+ UI BND       u_0_38     1
+ LI BND       u_0_39     0
+ UI BND       u_0_39     1
+ LI BND       u_0_40     0
+ UI BND       u_0_40     1
+ LI BND       u_0_41     0
+ UI BND       u_0_41     1
+ LI BND       u_1_0      0
+ UI BND       u_1_0      1
+ LI BND       u_1_1      0
+ UI BND       u_1_1      1
+ LI BND       u_1_2      0
+ UI BND       u_1_2      1
+ LI BND       u_1_3      0
+ UI BND       u_1_3      1
+ LI BND       u_1_4      0
+ UI BND       u_1_4      1
+ LI BND       u_1_5      0
+ UI BND       u_1_5      1
+ LI BND       u_1_6      0
+ UI BND       u_1_6      1
+ LI BND       u_1_7      0
+ UI BND       u_1_7      1
+ LI BND       u_1_8      0
+ UI BND       u_1_8      1
+ LI BND       u_1_9      0
+ UI BND       u_1_9      1
+ LI BND       u_1_10     0
+ UI BND       u_1_10     1
+ LI BND       u_1_11     0
+ UI BND       u_1_11     1
+ LI BND       u_1_12     0
+ UI BND       u_1_12     1
+ LI BND       u_1_13     0
+ UI BND       u_1_13     1
+ LI BND       u_1_14     0
+ UI BND       u_1_14     1
+ LI BND       u_1_15     0
+ UI BND       u_1_15     1
+ LI BND       u_1_16     0
+ UI BND       u_1_16     1
+ LI BND       u_1_17     0
+ UI BND       u_1_17     1
+ LI BND       u_1_18     0
+ UI BND       u_1_18     1
+ LI BND       u_1_19     0
+ UI BND       u_1_19     1
+ LI BND       u_1_20     0
+ UI BND       u_1_20     1
+ LI BND       u_1_21     0
+ UI BND       u_1_21     1
+ LI BND       u_1_22     0
+ UI BND       u_1_22     1
+ LI BND       u_1_23     0
+ UI BND       u_1_23     1
+ LI BND       u_1_24     0
+ UI BND       u_1_24     1
+ LI BND       u_1_25     0
+ UI BND       u_1_25     1
+ LI BND       u_1_26     0
+ UI BND       u_1_26     1
+ LI BND       u_1_27     0
+ UI BND       u_1_27     1
+ LI BND       u_1_28     0
+ UI BND       u_1_28     1
+ LI BND       u_1_29     0
+ UI BND       u_1_29     1
+ LI BND       u_1_30     0
+ UI BND       u_1_30     1
+ LI BND       u_1_31     0
+ UI BND       u_1_31     1
+ LI BND       u_1_32     0
+ UI BND       u_1_32     1
+ LI BND       u_1_33     0
+ UI BND       u_1_33     1
+ LI BND       u_1_34     0
+ UI BND       u_1_34     1
+ LI BND       u_1_35     0
+ UI BND       u_1_35     1
+ LI BND       u_1_36     0
+ UI BND       u_1_36     1
+ LI BND       u_1_37     0
+ UI BND       u_1_37     1
+ LI BND       u_1_38     0
+ UI BND       u_1_38     1
+ LI BND       u_1_39     0
+ UI BND       u_1_39     1
+ LI BND       u_1_40     0
+ UI BND       u_1_40     1
+ LI BND       u_1_41     0
+ UI BND       u_1_41     1
+ LI BND       u_2_0      0
+ UI BND       u_2_0      1
+ LI BND       u_2_1      0
+ UI BND       u_2_1      1
+ LI BND       u_2_2      0
+ UI BND       u_2_2      1
+ LI BND       u_2_3      0
+ UI BND       u_2_3      1
+ LI BND       u_2_4      0
+ UI BND       u_2_4      1
+ LI BND       u_2_5      0
+ UI BND       u_2_5      1
+ LI BND       u_2_6      0
+ UI BND       u_2_6      1
+ LI BND       u_2_7      0
+ UI BND       u_2_7      1
+ LI BND       u_2_8      0
+ UI BND       u_2_8      1
+ LI BND       u_2_9      0
+ UI BND       u_2_9      1
+ LI BND       u_2_10     0
+ UI BND       u_2_10     1
+ LI BND       u_2_11     0
+ UI BND       u_2_11     1
+ LI BND       u_2_12     0
+ UI BND       u_2_12     1
+ LI BND       u_2_13     0
+ UI BND       u_2_13     1
+ LI BND       u_2_14     0
+ UI BND       u_2_14     1
+ LI BND       u_2_15     0
+ UI BND       u_2_15     1
+ LI BND       u_2_16     0
+ UI BND       u_2_16     1
+ LI BND       u_2_17     0
+ UI BND       u_2_17     1
+ LI BND       u_2_18     0
+ UI BND       u_2_18     1
+ LI BND       u_2_19     0
+ UI BND       u_2_19     1
+ LI BND       u_2_20     0
+ UI BND       u_2_20     1
+ LI BND       u_2_21     0
+ UI BND       u_2_21     1
+ LI BND       u_2_22     0
+ UI BND       u_2_22     1
+ LI BND       u_2_23     0
+ UI BND       u_2_23     1
+ LI BND       u_2_24     0
+ UI BND       u_2_24     1
+ LI BND       u_2_25     0
+ UI BND       u_2_25     1
+ LI BND       u_2_26     0
+ UI BND       u_2_26     1
+ LI BND       u_2_27     0
+ UI BND       u_2_27     1
+ LI BND       u_2_28     0
+ UI BND       u_2_28     1
+ LI BND       u_2_29     0
+ UI BND       u_2_29     1
+ LI BND       u_2_30     0
+ UI BND       u_2_30     1
+ LI BND       u_2_31     0
+ UI BND       u_2_31     1
+ LI BND       u_2_32     0
+ UI BND       u_2_32     1
+ LI BND       u_2_33     0
+ UI BND       u_2_33     1
+ LI BND       u_2_34     0
+ UI BND       u_2_34     1
+ LI BND       u_2_35     0
+ UI BND       u_2_35     1
+ LI BND       u_2_36     0
+ UI BND       u_2_36     1
+ LI BND       u_2_37     0
+ UI BND       u_2_37     1
+ LI BND       u_2_38     0
+ UI BND       u_2_38     1
+ LI BND       u_2_39     0
+ UI BND       u_2_39     1
+ LI BND       u_2_40     0
+ UI BND       u_2_40     1
+ LI BND       u_2_41     0
+ UI BND       u_2_41     1
+ LI BND       u_3_0      0
+ UI BND       u_3_0      1
+ LI BND       u_3_1      0
+ UI BND       u_3_1      1
+ LI BND       u_3_2      0
+ UI BND       u_3_2      1
+ LI BND       u_3_3      0
+ UI BND       u_3_3      1
+ LI BND       u_3_4      0
+ UI BND       u_3_4      1
+ LI BND       u_3_5      0
+ UI BND       u_3_5      1
+ LI BND       u_3_6      0
+ UI BND       u_3_6      1
+ LI BND       u_3_7      0
+ UI BND       u_3_7      1
+ LI BND       u_3_8      0
+ UI BND       u_3_8      1
+ LI BND       u_3_9      0
+ UI BND       u_3_9      1
+ LI BND       u_3_10     0
+ UI BND       u_3_10     1
+ LI BND       u_3_11     0
+ UI BND       u_3_11     1
+ LI BND       u_3_12     0
+ UI BND       u_3_12     1
+ LI BND       u_3_13     0
+ UI BND       u_3_13     1
+ LI BND       u_3_14     0
+ UI BND       u_3_14     1
+ LI BND       u_3_15     0
+ UI BND       u_3_15     1
+ LI BND       u_3_16     0
+ UI BND       u_3_16     1
+ LI BND       u_3_17     0
+ UI BND       u_3_17     1
+ LI BND       u_3_18     0
+ UI BND       u_3_18     1
+ LI BND       u_3_19     0
+ UI BND       u_3_19     1
+ LI BND       u_3_20     0
+ UI BND       u_3_20     1
+ LI BND       u_3_21     0
+ UI BND       u_3_21     1
+ LI BND       u_3_22     0
+ UI BND       u_3_22     1
+ LI BND       u_3_23     0
+ UI BND       u_3_23     1
+ LI BND       u_3_24     0
+ UI BND       u_3_24     1
+ LI BND       u_3_25     0
+ UI BND       u_3_25     1
+ LI BND       u_3_26     0
+ UI BND       u_3_26     1
+ LI BND       u_3_27     0
+ UI BND       u_3_27     1
+ LI BND       u_3_28     0
+ UI BND       u_3_28     1
+ LI BND       u_3_29     0
+ UI BND       u_3_29     1
+ LI BND       u_3_30     0
+ UI BND       u_3_30     1
+ LI BND       u_3_31     0
+ UI BND       u_3_31     1
+ LI BND       u_3_32     0
+ UI BND       u_3_32     1
+ LI BND       u_3_33     0
+ UI BND       u_3_33     1
+ LI BND       u_3_34     0
+ UI BND       u_3_34     1
+ LI BND       u_3_35     0
+ UI BND       u_3_35     1
+ LI BND       u_3_36     0
+ UI BND       u_3_36     1
+ LI BND       u_3_37     0
+ UI BND       u_3_37     1
+ LI BND       u_3_38     0
+ UI BND       u_3_38     1
+ LI BND       u_3_39     0
+ UI BND       u_3_39     1
+ LI BND       u_3_40     0
+ UI BND       u_3_40     1
+ LI BND       u_3_41     0
+ UI BND       u_3_41     1
+ LI BND       u_4_0      0
+ UI BND       u_4_0      1
+ LI BND       u_4_1      0
+ UI BND       u_4_1      1
+ LI BND       u_4_2      0
+ UI BND       u_4_2      1
+ LI BND       u_4_3      0
+ UI BND       u_4_3      1
+ LI BND       u_4_4      0
+ UI BND       u_4_4      1
+ LI BND       u_4_5      0
+ UI BND       u_4_5      1
+ LI BND       u_4_6      0
+ UI BND       u_4_6      1
+ LI BND       u_4_7      0
+ UI BND       u_4_7      1
+ LI BND       u_4_8      0
+ UI BND       u_4_8      1
+ LI BND       u_4_9      0
+ UI BND       u_4_9      1
+ LI BND       u_4_10     0
+ UI BND       u_4_10     1
+ LI BND       u_4_11     0
+ UI BND       u_4_11     1
+ LI BND       u_4_12     0
+ UI BND       u_4_12     1
+ LI BND       u_4_13     0
+ UI BND       u_4_13     1
+ LI BND       u_4_14     0
+ UI BND       u_4_14     1
+ LI BND       u_4_15     0
+ UI BND       u_4_15     1
+ LI BND       u_4_16     0
+ UI BND       u_4_16     1
+ LI BND       u_4_17     0
+ UI BND       u_4_17     1
+ LI BND       u_4_18     0
+ UI BND       u_4_18     1
+ LI BND       u_4_19     0
+ UI BND       u_4_19     1
+ LI BND       u_4_20     0
+ UI BND       u_4_20     1
+ LI BND       u_4_21     0
+ UI BND       u_4_21     1
+ LI BND       u_4_22     0
+ UI BND       u_4_22     1
+ LI BND       u_4_23     0
+ UI BND       u_4_23     1
+ LI BND       u_4_24     0
+ UI BND       u_4_24     1
+ LI BND       u_4_25     0
+ UI BND       u_4_25     1
+ LI BND       u_4_26     0
+ UI BND       u_4_26     1
+ LI BND       u_4_27     0
+ UI BND       u_4_27     1
+ LI BND       u_4_28     0
+ UI BND       u_4_28     1
+ LI BND       u_4_29     0
+ UI BND       u_4_29     1
+ LI BND       u_4_30     0
+ UI BND       u_4_30     1
+ LI BND       u_4_31     0
+ UI BND       u_4_31     1
+ LI BND       u_4_32     0
+ UI BND       u_4_32     1
+ LI BND       u_4_33     0
+ UI BND       u_4_33     1
+ LI BND       u_4_34     0
+ UI BND       u_4_34     1
+ LI BND       u_4_35     0
+ UI BND       u_4_35     1
+ LI BND       u_4_36     0
+ UI BND       u_4_36     1
+ LI BND       u_4_37     0
+ UI BND       u_4_37     1
+ LI BND       u_4_38     0
+ UI BND       u_4_38     1
+ LI BND       u_4_39     0
+ UI BND       u_4_39     1
+ LI BND       u_4_40     0
+ UI BND       u_4_40     1
+ LI BND       u_4_41     0
+ UI BND       u_4_41     1
+ LI BND       u_5_0      0
+ UI BND       u_5_0      1
+ LI BND       u_5_1      0
+ UI BND       u_5_1      1
+ LI BND       u_5_2      0
+ UI BND       u_5_2      1
+ LI BND       u_5_3      0
+ UI BND       u_5_3      1
+ LI BND       u_5_4      0
+ UI BND       u_5_4      1
+ LI BND       u_5_5      0
+ UI BND       u_5_5      1
+ LI BND       u_5_6      0
+ UI BND       u_5_6      1
+ LI BND       u_5_7      0
+ UI BND       u_5_7      1
+ LI BND       u_5_8      0
+ UI BND       u_5_8      1
+ LI BND       u_5_9      0
+ UI BND       u_5_9      1
+ LI BND       u_5_10     0
+ UI BND       u_5_10     1
+ LI BND       u_5_11     0
+ UI BND       u_5_11     1
+ LI BND       u_5_12     0
+ UI BND       u_5_12     1
+ LI BND       u_5_13     0
+ UI BND       u_5_13     1
+ LI BND       u_5_14     0
+ UI BND       u_5_14     1
+ LI BND       u_5_15     0
+ UI BND       u_5_15     1
+ LI BND       u_5_16     0
+ UI BND       u_5_16     1
+ LI BND       u_5_17     0
+ UI BND       u_5_17     1
+ LI BND       u_5_18     0
+ UI BND       u_5_18     1
+ LI BND       u_5_19     0
+ UI BND       u_5_19     1
+ LI BND       u_5_20     0
+ UI BND       u_5_20     1
+ LI BND       u_5_21     0
+ UI BND       u_5_21     1
+ LI BND       u_5_22     0
+ UI BND       u_5_22     1
+ LI BND       u_5_23     0
+ UI BND       u_5_23     1
+ LI BND       u_5_24     0
+ UI BND       u_5_24     1
+ LI BND       u_5_25     0
+ UI BND       u_5_25     1
+ LI BND       u_5_26     0
+ UI BND       u_5_26     1
+ LI BND       u_5_27     0
+ UI BND       u_5_27     1
+ LI BND       u_5_28     0
+ UI BND       u_5_28     1
+ LI BND       u_5_29     0
+ UI BND       u_5_29     1
+ LI BND       u_5_30     0
+ UI BND       u_5_30     1
+ LI BND       u_5_31     0
+ UI BND       u_5_31     1
+ LI BND       u_5_32     0
+ UI BND       u_5_32     1
+ LI BND       u_5_33     0
+ UI BND       u_5_33     1
+ LI BND       u_5_34     0
+ UI BND       u_5_34     1
+ LI BND       u_5_35     0
+ UI BND       u_5_35     1
+ LI BND       u_5_36     0
+ UI BND       u_5_36     1
+ LI BND       u_5_37     0
+ UI BND       u_5_37     1
+ LI BND       u_5_38     0
+ UI BND       u_5_38     1
+ LI BND       u_5_39     0
+ UI BND       u_5_39     1
+ LI BND       u_5_40     0
+ UI BND       u_5_40     1
+ LI BND       u_5_41     0
+ UI BND       u_5_41     1
+ LI BND       u_6_0      0
+ UI BND       u_6_0      1
+ LI BND       u_6_1      0
+ UI BND       u_6_1      1
+ LI BND       u_6_2      0
+ UI BND       u_6_2      1
+ LI BND       u_6_3      0
+ UI BND       u_6_3      1
+ LI BND       u_6_4      0
+ UI BND       u_6_4      1
+ LI BND       u_6_5      0
+ UI BND       u_6_5      1
+ LI BND       u_6_6      0
+ UI BND       u_6_6      1
+ LI BND       u_6_7      0
+ UI BND       u_6_7      1
+ LI BND       u_6_8      0
+ UI BND       u_6_8      1
+ LI BND       u_6_9      0
+ UI BND       u_6_9      1
+ LI BND       u_6_10     0
+ UI BND       u_6_10     1
+ LI BND       u_6_11     0
+ UI BND       u_6_11     1
+ LI BND       u_6_12     0
+ UI BND       u_6_12     1
+ LI BND       u_6_13     0
+ UI BND       u_6_13     1
+ LI BND       u_6_14     0
+ UI BND       u_6_14     1
+ LI BND       u_6_15     0
+ UI BND       u_6_15     1
+ LI BND       u_6_16     0
+ UI BND       u_6_16     1
+ LI BND       u_6_17     0
+ UI BND       u_6_17     1
+ LI BND       u_6_18     0
+ UI BND       u_6_18     1
+ LI BND       u_6_19     0
+ UI BND       u_6_19     1
+ LI BND       u_6_20     0
+ UI BND       u_6_20     1
+ LI BND       u_6_21     0
+ UI BND       u_6_21     1
+ LI BND       u_6_22     0
+ UI BND       u_6_22     1
+ LI BND       u_6_23     0
+ UI BND       u_6_23     1
+ LI BND       u_6_24     0
+ UI BND       u_6_24     1
+ LI BND       u_6_25     0
+ UI BND       u_6_25     1
+ LI BND       u_6_26     0
+ UI BND       u_6_26     1
+ LI BND       u_6_27     0
+ UI BND       u_6_27     1
+ LI BND       u_6_28     0
+ UI BND       u_6_28     1
+ LI BND       u_6_29     0
+ UI BND       u_6_29     1
+ LI BND       u_6_30     0
+ UI BND       u_6_30     1
+ LI BND       u_6_31     0
+ UI BND       u_6_31     1
+ LI BND       u_6_32     0
+ UI BND       u_6_32     1
+ LI BND       u_6_33     0
+ UI BND       u_6_33     1
+ LI BND       u_6_34     0
+ UI BND       u_6_34     1
+ LI BND       u_6_35     0
+ UI BND       u_6_35     1
+ LI BND       u_6_36     0
+ UI BND       u_6_36     1
+ LI BND       u_6_37     0
+ UI BND       u_6_37     1
+ LI BND       u_6_38     0
+ UI BND       u_6_38     1
+ LI BND       u_6_39     0
+ UI BND       u_6_39     1
+ LI BND       u_6_40     0
+ UI BND       u_6_40     1
+ LI BND       u_6_41     0
+ UI BND       u_6_41     1
+ LI BND       u_7_0      0
+ UI BND       u_7_0      1
+ LI BND       u_7_1      0
+ UI BND       u_7_1      1
+ LI BND       u_7_2      0
+ UI BND       u_7_2      1
+ LI BND       u_7_3      0
+ UI BND       u_7_3      1
+ LI BND       u_7_4      0
+ UI BND       u_7_4      1
+ LI BND       u_7_5      0
+ UI BND       u_7_5      1
+ LI BND       u_7_6      0
+ UI BND       u_7_6      1
+ LI BND       u_7_7      0
+ UI BND       u_7_7      1
+ LI BND       u_7_8      0
+ UI BND       u_7_8      1
+ LI BND       u_7_9      0
+ UI BND       u_7_9      1
+ LI BND       u_7_10     0
+ UI BND       u_7_10     1
+ LI BND       u_7_11     0
+ UI BND       u_7_11     1
+ LI BND       u_7_12     0
+ UI BND       u_7_12     1
+ LI BND       u_7_13     0
+ UI BND       u_7_13     1
+ LI BND       u_7_14     0
+ UI BND       u_7_14     1
+ LI BND       u_7_15     0
+ UI BND       u_7_15     1
+ LI BND       u_7_16     0
+ UI BND       u_7_16     1
+ LI BND       u_7_17     0
+ UI BND       u_7_17     1
+ LI BND       u_7_18     0
+ UI BND       u_7_18     1
+ LI BND       u_7_19     0
+ UI BND       u_7_19     1
+ LI BND       u_7_20     0
+ UI BND       u_7_20     1
+ LI BND       u_7_21     0
+ UI BND       u_7_21     1
+ LI BND       u_7_22     0
+ UI BND       u_7_22     1
+ LI BND       u_7_23     0
+ UI BND       u_7_23     1
+ LI BND       u_7_24     0
+ UI BND       u_7_24     1
+ LI BND       u_7_25     0
+ UI BND       u_7_25     1
+ LI BND       u_7_26     0
+ UI BND       u_7_26     1
+ LI BND       u_7_27     0
+ UI BND       u_7_27     1
+ LI BND       u_7_28     0
+ UI BND       u_7_28     1
+ LI BND       u_7_29     0
+ UI BND       u_7_29     1
+ LI BND       u_7_30     0
+ UI BND       u_7_30     1
+ LI BND       u_7_31     0
+ UI BND       u_7_31     1
+ LI BND       u_7_32     0
+ UI BND       u_7_32     1
+ LI BND       u_7_33     0
+ UI BND       u_7_33     1
+ LI BND       u_7_34     0
+ UI BND       u_7_34     1
+ LI BND       u_7_35     0
+ UI BND       u_7_35     1
+ LI BND       u_7_36     0
+ UI BND       u_7_36     1
+ LI BND       u_7_37     0
+ UI BND       u_7_37     1
+ LI BND       u_7_38     0
+ UI BND       u_7_38     1
+ LI BND       u_7_39     0
+ UI BND       u_7_39     1
+ LI BND       u_7_40     0
+ UI BND       u_7_40     1
+ LI BND       u_7_41     0
+ UI BND       u_7_41     1
+ LI BND       u_8_0      0
+ UI BND       u_8_0      1
+ LI BND       u_8_1      0
+ UI BND       u_8_1      1
+ LI BND       u_8_2      0
+ UI BND       u_8_2      1
+ LI BND       u_8_3      0
+ UI BND       u_8_3      1
+ LI BND       u_8_4      0
+ UI BND       u_8_4      1
+ LI BND       u_8_5      0
+ UI BND       u_8_5      1
+ LI BND       u_8_6      0
+ UI BND       u_8_6      1
+ LI BND       u_8_7      0
+ UI BND       u_8_7      1
+ LI BND       u_8_8      0
+ UI BND       u_8_8      1
+ LI BND       u_8_9      0
+ UI BND       u_8_9      1
+ LI BND       u_8_10     0
+ UI BND       u_8_10     1
+ LI BND       u_8_11     0
+ UI BND       u_8_11     1
+ LI BND       u_8_12     0
+ UI BND       u_8_12     1
+ LI BND       u_8_13     0
+ UI BND       u_8_13     1
+ LI BND       u_8_14     0
+ UI BND       u_8_14     1
+ LI BND       u_8_15     0
+ UI BND       u_8_15     1
+ LI BND       u_8_16     0
+ UI BND       u_8_16     1
+ LI BND       u_8_17     0
+ UI BND       u_8_17     1
+ LI BND       u_8_18     0
+ UI BND       u_8_18     1
+ LI BND       u_8_19     0
+ UI BND       u_8_19     1
+ LI BND       u_8_20     0
+ UI BND       u_8_20     1
+ LI BND       u_8_21     0
+ UI BND       u_8_21     1
+ LI BND       u_8_22     0
+ UI BND       u_8_22     1
+ LI BND       u_8_23     0
+ UI BND       u_8_23     1
+ LI BND       u_8_24     0
+ UI BND       u_8_24     1
+ LI BND       u_8_25     0
+ UI BND       u_8_25     1
+ LI BND       u_8_26     0
+ UI BND       u_8_26     1
+ LI BND       u_8_27     0
+ UI BND       u_8_27     1
+ LI BND       u_8_28     0
+ UI BND       u_8_28     1
+ LI BND       u_8_29     0
+ UI BND       u_8_29     1
+ LI BND       u_8_30     0
+ UI BND       u_8_30     1
+ LI BND       u_8_31     0
+ UI BND       u_8_31     1
+ LI BND       u_8_32     0
+ UI BND       u_8_32     1
+ LI BND       u_8_33     0
+ UI BND       u_8_33     1
+ LI BND       u_8_34     0
+ UI BND       u_8_34     1
+ LI BND       u_8_35     0
+ UI BND       u_8_35     1
+ LI BND       u_8_36     0
+ UI BND       u_8_36     1
+ LI BND       u_8_37     0
+ UI BND       u_8_37     1
+ LI BND       u_8_38     0
+ UI BND       u_8_38     1
+ LI BND       u_8_39     0
+ UI BND       u_8_39     1
+ LI BND       u_8_40     0
+ UI BND       u_8_40     1
+ LI BND       u_8_41     0
+ UI BND       u_8_41     1
+ LI BND       u_9_0      0
+ UI BND       u_9_0      1
+ LI BND       u_9_1      0
+ UI BND       u_9_1      1
+ LI BND       u_9_2      0
+ UI BND       u_9_2      1
+ LI BND       u_9_3      0
+ UI BND       u_9_3      1
+ LI BND       u_9_4      0
+ UI BND       u_9_4      1
+ LI BND       u_9_5      0
+ UI BND       u_9_5      1
+ LI BND       u_9_6      0
+ UI BND       u_9_6      1
+ LI BND       u_9_7      0
+ UI BND       u_9_7      1
+ LI BND       u_9_8      0
+ UI BND       u_9_8      1
+ LI BND       u_9_9      0
+ UI BND       u_9_9      1
+ LI BND       u_9_10     0
+ UI BND       u_9_10     1
+ LI BND       u_9_11     0
+ UI BND       u_9_11     1
+ LI BND       u_9_12     0
+ UI BND       u_9_12     1
+ LI BND       u_9_13     0
+ UI BND       u_9_13     1
+ LI BND       u_9_14     0
+ UI BND       u_9_14     1
+ LI BND       u_9_15     0
+ UI BND       u_9_15     1
+ LI BND       u_9_16     0
+ UI BND       u_9_16     1
+ LI BND       u_9_17     0
+ UI BND       u_9_17     1
+ LI BND       u_9_18     0
+ UI BND       u_9_18     1
+ LI BND       u_9_19     0
+ UI BND       u_9_19     1
+ LI BND       u_9_20     0
+ UI BND       u_9_20     1
+ LI BND       u_9_21     0
+ UI BND       u_9_21     1
+ LI BND       u_9_22     0
+ UI BND       u_9_22     1
+ LI BND       u_9_23     0
+ UI BND       u_9_23     1
+ LI BND       u_9_24     0
+ UI BND       u_9_24     1
+ LI BND       u_9_25     0
+ UI BND       u_9_25     1
+ LI BND       u_9_26     0
+ UI BND       u_9_26     1
+ LI BND       u_9_27     0
+ UI BND       u_9_27     1
+ LI BND       u_9_28     0
+ UI BND       u_9_28     1
+ LI BND       u_9_29     0
+ UI BND       u_9_29     1
+ LI BND       u_9_30     0
+ UI BND       u_9_30     1
+ LI BND       u_9_31     0
+ UI BND       u_9_31     1
+ LI BND       u_9_32     0
+ UI BND       u_9_32     1
+ LI BND       u_9_33     0
+ UI BND       u_9_33     1
+ LI BND       u_9_34     0
+ UI BND       u_9_34     1
+ LI BND       u_9_35     0
+ UI BND       u_9_35     1
+ LI BND       u_9_36     0
+ UI BND       u_9_36     1
+ LI BND       u_9_37     0
+ UI BND       u_9_37     1
+ LI BND       u_9_38     0
+ UI BND       u_9_38     1
+ LI BND       u_9_39     0
+ UI BND       u_9_39     1
+ LI BND       u_9_40     0
+ UI BND       u_9_40     1
+ LI BND       u_9_41     0
+ UI BND       u_9_41     1
+ENDATA

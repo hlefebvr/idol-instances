@@ -71,6 +71,35 @@ function loadInstances() {
   return fetch("data/instances.json").then(r => r.json());
 }
 
+function download(name, text, type) {
+  const blob = new Blob([text], { type });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+// Shell script fetching the files of the given instances ("collection/instance") from the raw sources
+// of the commit the site was built from; the files of an instance go to <collection>/<instance>/.
+function instanceScript(meta, ids, details, origin) {
+  const quote = s => `'${String(s).replace(/'/g, "'\\''")}'`;
+  const lines = [
+    "#!/bin/sh",
+    `# ${ids.length} instance(s) selected on ${origin}`,
+    `# Files of commit ${meta.commit} of ${meta.repository}`,
+    "set -e",
+  ];
+  for (const id of ids) {
+    for (const f of (details[id] && details[id].files) || []) {
+      const path = `${id}/${f}`;
+      const url = `${meta.raw_url}/${path.split("/").map(encodeURIComponent).join("/")}`;
+      lines.push(`curl -fsSL --create-dirs -o ${quote(path)} ${quote(url)}`);
+    }
+  }
+  return lines.join("\n") + "\n";
+}
+
 function escapeHtml(s) {
   return String(s ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
 }

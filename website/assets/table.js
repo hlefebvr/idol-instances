@@ -334,15 +334,6 @@ function update(rebuildHead) {
 }
 
 // ---------- exports ----------
-function download(name, text, type) {
-  const blob = new Blob([text], { type });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = name;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-}
-
 function exportCsv() {
   const cols = INDEX.columns.filter(c => c !== "id");
   const quote = v => {
@@ -354,19 +345,10 @@ function exportCsv() {
 }
 
 function exportScript() {
-  const base = new URL("downloads/instances/", location.href).href;
   const instances = [...new Set(FILTERED.map(r => `${r.collection}/${r.instance}`))].sort();
-  const lines = [
-    "#!/bin/sh",
-    `# ${instances.length} instances selected on ${location.href}`,
-    "# Each archive contains all the models and uncertainty sets of an instance.",
-    "set -e",
-    ...instances.map(id => {
-      const [coll, inst] = id.split("/");
-      return `mkdir -p '${coll}' && curl -fsSL '${base}${coll}/${encodeURIComponent(inst)}.zip' -o '${coll}/${inst}.zip' && unzip -oq '${coll}/${inst}.zip' -d '${coll}' && rm '${coll}/${inst}.zip'`;
-    }),
-  ];
-  download("download-instances.sh", lines.join("\n") + "\n", "text/x-shellscript");
+  loadInstances().then(details => {
+    download("download-instances.sh", instanceScript(INDEX.meta, instances, details, location.href), "text/x-shellscript");
+  });
 }
 
 // ---------- init ----------

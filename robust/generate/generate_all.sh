@@ -28,6 +28,7 @@ COLLECTIONS=(
   "kp_Arslan_et_al_2021|kp_Arslan_et_al_2021/kp_Arslan_et_al_2021|$HERE/kp_Arslan_et_al_2021/src"
   "mkp_Lefebvre_et_al_2024|mkp_Lefebvre_et_al_2024/mkp_Lefebvre_et_al_2024|$HERE/mkp_Lefebvre_et_al_2024/src"
   "srp_Subramanyam_2022|srp_Subramanyam_2022/srp_Subramanyam_2022|$HERE/srp_Subramanyam_2022/src"
+  "scheduling_Rodriguez_Ballesteros_et_al_2026|scheduling_Rodriguez_Ballesteros_et_al_2026/scheduling_Rodriguez_Ballesteros_et_al_2026|$HERE/scheduling_Rodriguez_Ballesteros_et_al_2026/src"
   "spp_db_Lefebvre_et_al_2025|spp_db_Lefebvre_et_al_2025/spp_db_Lefebvre_et_al_2025|$HERE/spp_db_Lefebvre_et_al_2025/src"
   "spp_dkp_Lefebvre_et_al_2025|spp_dkp_Lefebvre_et_al_2025/spp_dkp_Lefebvre_et_al_2025|$HERE/spp_dkp_Lefebvre_et_al_2025/src"
   "uflp_Lefebvre_Thuerauf_2026|uflp_Lefebvre_Thuerauf_2026/uflp_Lefebvre_Thuerauf_2026|$HERE/uflp_Lefebvre_Thuerauf_2026/src"
