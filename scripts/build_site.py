@@ -12,7 +12,7 @@
 Archives are deterministic (sorted entries, fixed timestamps), so rebuilding from the same commit
 gives the same bytes.
 
-Usage: python3 scripts/build_site.py [--out _site] [--no-archives]
+Usage: python3 scripts/build_site.py [--out _site] [--no-archives | --keep-archives]
 Environment: GITHUB_REPOSITORY (owner/repo), GITHUB_SHA (commit), used for links to the sources.
 """
 
@@ -70,12 +70,24 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--out", type=Path, default=ROOT / "_site")
     parser.add_argument("--no-archives", action="store_true", help="skip building the archives (faster, for development)")
+    parser.add_argument("--keep-archives", action="store_true",
+                        help="reuse the archives already in <out>/downloads instead of rebuilding them (they may be outdated)")
     args = parser.parse_args(argv)
 
     out: Path = args.out
+    kept = None
+    if args.keep_archives and (out / "downloads").is_dir():
+        kept = out.parent / f".{out.name}-downloads"
+        if kept.exists():
+            shutil.rmtree(kept)
+        (out / "downloads").rename(kept)
+    elif args.keep_archives:
+        print(f"warning: no archives in {out / 'downloads'} to keep; the site has no archives", file=sys.stderr)
     if out.exists():
         shutil.rmtree(out)
     shutil.copytree(ROOT / "website", out)
+    if kept is not None:
+        kept.rename(out / "downloads")
 
     index = indexer.build_index(ROOT)
     for error in index["errors"]:
@@ -100,7 +112,14 @@ def main(argv=None) -> int:
         json.dump(index["instances"], f, separators=(",", ":"))
 
     downloads = {"collections": {}, "all": None}
-    if not args.no_archives:
+    if args.keep_archives:
+        for archive in sorted((out / "downloads").glob("*.tar.xz")):
+            name = archive.name[:-len(".tar.xz")]
+            if name == "robust":
+                downloads["all"] = archive.stat().st_size
+            else:
+                downloads["collections"][name] = archive.stat().st_size
+    elif not args.no_archives:
         collection_root = ROOT / "robust" / "collection"
         folders = sorted(p for p in collection_root.iterdir() if p.is_dir())
         for coll in folders:

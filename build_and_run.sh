@@ -1,13 +1,21 @@
 #!/usr/bin/env bash
 # Builds the website into _site/ and serves it locally.
 #
-# Usage: ./build_and_run.sh [port]        (default port: 8000)
+# Usage: ./build_and_run.sh [--no-build] [port]   (default port: 8000)
 #        PYTHON=/path/to/python3 ./build_and_run.sh
+#
+#   --no-build   do not rebuild the archives (downloads/*.tar.xz, slow): the pages and the index are rebuilt,
+#                and the archives of the previous build in _site/downloads are kept as they are (possibly outdated)
 #
 # Requires Python 3.11 or later (standard library only). Can be run from any directory.
 
 set -euo pipefail
 
+ARCHIVES="build"
+if [ "${1:-}" = "--no-build" ]; then
+  ARCHIVES="keep"
+  shift
+fi
 PORT="${1:-8000}"
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
@@ -31,8 +39,13 @@ cd "$ROOT"
 echo "== Checking the collections"
 "$PYTHON" scripts/indexer.py --strict
 
-echo "== Building the site into _site/"
-"$PYTHON" scripts/build_site.py --out _site
+if [ "$ARCHIVES" = "keep" ]; then
+  echo "== Building the site into _site/ (keeping the existing archives)"
+  "$PYTHON" scripts/build_site.py --out _site --keep-archives
+else
+  echo "== Building the site into _site/"
+  "$PYTHON" scripts/build_site.py --out _site
+fi
 
 echo "== Serving on http://127.0.0.1:$PORT (Ctrl-C to stop)"
 exec "$PYTHON" -m http.server "$PORT" --bind 127.0.0.1 --directory _site
